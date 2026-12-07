@@ -5,6 +5,7 @@
 # HT2 não dispara (critério hierárquico). HT3 não dispara (emissores sem precedência).
 # HT4 não dispara R88 (níveis diferentes, relação de outro tipo) e dispara R36, o alerta de nível inferior que revoga superior.
 # Nenhum teste dispara R63, porque todas as Resoluções vêm de órgãos colegiados.
+# Licença: CC BY 4.0. Dados autorais, inventados para ilustrar o modelo. https://creativecommons.org/licenses/by/4.0/
 
 @prefix olb:  <https://w3id.org/olb#> .
 @prefix olbv: <https://w3id.org/olb/vocab#> .

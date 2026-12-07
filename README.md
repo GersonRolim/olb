@@ -3,7 +3,8 @@
 Artefatos da Ontologia da Legislação Brasileira (OLB). Identificadores persistentes: https://w3id.org/olb
 
 - `docs/` é o que o GitHub Pages publica (Settings, Pages, branch `main`, pasta `/docs`).
-- Licença: CC BY 4.0 para o vocabulário e as regras (`olb.ttl`, `vocab.ttl`, `shapes.ttl`) e CC0 1.0 para os dados de exemplo (`caso`, `comunidades`, `cf`, `mh`, `testes-negativos`, `decisoes-judiciais`, `producao-da-norma`, `hi`, `ht`). Ver `LICENSE.md`.
+- Licença, em duas frases: cite os autores e diga se houve modificação. Os dados reais são fatos sobre atos oficiais, e não exigem nada.
+- Em detalhe: CC BY 4.0 para o que os autores escreveram (`olb.ttl`, `vocab.ttl`, `shapes.ttl`, `caso`, `comunidades`, `decisoes-judiciais`, `testes-negativos`, `ht`), CC0 1.0 para os fatos sobre atos oficiais (`cf`, `mh`, `pr`, `hi`) e Apache 2.0 para o código. Ver `LICENSE.md` e `NOTICE`.
 - Contato: Gerson Rolim.
 
 ## Como citar

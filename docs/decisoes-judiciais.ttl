@@ -3,6 +3,7 @@
 # CASO FICTÍCIO: tribunal, acórdãos, teses, súmula, datas e textos inventados. Aproveita as normas e as versões do caso
 # fictício principal (Lei A, art. 5º, caput: cinco anos até 18/09/2022, oito anos depois). É o caso do Capítulo 12.
 # Resultado esperado: a ABox conforma com um único aviso, R82, no Acórdão 1, que interpretou a redação já superada.
+# Licença: CC BY 4.0. Dados autorais, inventados para ilustrar o modelo. https://creativecommons.org/licenses/by/4.0/
 
 @prefix olb:  <https://w3id.org/olb#> .
 @prefix olbv: <https://w3id.org/olb/vocab#> .

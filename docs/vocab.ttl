@@ -1,5 +1,5 @@
 # LEX-CAT · Catálogo de relações normativas e vocabulários controlados
-# Ontologia da Legislação Brasileira (OLB) · v0.14 · 11 de novembro de 2026 (nome de arquivo mantido)
+# Ontologia da Legislação Brasileira (OLB) · v0.15 · 5 de dezembro de 2026 (nome de arquivo mantido)
 # Gerson Rolim e Sueli Rolim · documento de trabalho
 # Namespace: https://w3id.org/olb/vocab# (decisão 5 do plano). Licença: CC BY 4.0.
 # Os doze tipos marcados como vocabulário oficial reproduzem valores do TipoRelacionamentoType do esquema
@@ -12,6 +12,7 @@
 # O vocabulário do SIGEN não tem licença declarada no conjunto de dados (Capítulo 17, seção 17.5).
 # v0.12 · 7 de novembro de 2026 · produção da norma: dois tipos de relação (converte_em_lei e alteracao_vetada) e o caráter do efeito, como extensões dos autores em esquemas à parte.
 # Os catorze tipos do esquema base não mudam.
+# v0.15 · 5 de dezembro de 2026 · licenças declaradas por origem em cada arquivo. Nenhuma mudança de vocabulário.
 
 @prefix olb:  <https://w3id.org/olb#> .
 @prefix olbv: <https://w3id.org/olb/vocab#> .
@@ -24,8 +25,9 @@
 
 <https://w3id.org/olb/vocab> a owl:Ontology ;
     rdfs:label "OLB, catálogo de relações e vocabulários controlados"@pt ;
-    owl:versionInfo "0.14" ;
+    owl:versionInfo "0.15" ;
     dcterms:created "2026-10-02"^^xsd:date ;
+    dcterms:modified "2026-12-05"^^xsd:date ;
     dcterms:creator "Gerson Rolim", "Sueli Rolim" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
 

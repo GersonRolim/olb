@@ -3,6 +3,7 @@
 # Camada 3 do modelo em três camadas: o que é verdadeiro em cada data.
 # CASO FICTÍCIO: normas, números, textos, datas e pessoas inventados para ilustrar o modelo.
 # É o mesmo caso da Figura 9.1 e do exemplo de contagem do Capítulo 8.
+# Licença: CC BY 4.0. Dados autorais, inventados para ilustrar o modelo. https://creativecommons.org/licenses/by/4.0/
 
 @prefix olb:  <https://w3id.org/olb#> .
 @prefix olbv: <https://w3id.org/olb/vocab#> .

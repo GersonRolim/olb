@@ -6,6 +6,7 @@
 # Resolução CNSP 496/2026: DOU de 18.08.2026, Edição 155-B, Seção 1 Extra B, a partir da pág. 7. SHA-256 do PDF: 6dd6bbded4d5da37bd0893677d82d0c4facb2d98591f5b0eecde18a5173aa0f7.
 # Resolução SUSEP 081/2026: DOU de 30.03.2026, Edição 60, Seção 1, a partir da pág. 98. SHA-256 do PDF: 79deee698d086f532b86d3c0b9b4349361f1c9ae73a3a582e0fd436d8c8193cf.
 # Órgão no DOU das duas: Ministério da Fazenda/Superintendência de Seguros Privados.
+# Licença: CC0 1.0. Fatos sobre atos oficiais, que a Lei 9.610/1998, art. 8º, IV, exclui da proteção autoral. Os autores não reivindicam direitos sobre eles. https://creativecommons.org/publicdomain/zero/1.0/
 
 @prefix olb:  <https://w3id.org/olb#> .
 @prefix olbv: <https://w3id.org/olb/vocab#> .
