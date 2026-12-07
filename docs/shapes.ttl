@@ -1,5 +1,5 @@
 # LEX-SHP · Regras em SHACL · Ontologia da Legislação Brasileira (OLB)
-# v0.14 · 11 de novembro de 2026 (hierarquia infralegal entre emissores: R88, sobre a v0.12 publicada) · Gerson Rolim e Sueli Rolim · documento de trabalho
+# v0.15 · 5 de dezembro de 2026 (licenças por origem; nenhuma regra alterada, sobre a v0.14 publicada) · Gerson Rolim e Sueli Rolim · documento de trabalho
 # Camada 2 do modelo em três camadas: o que é aceitável (mundo fechado).
 # 87 regras numeradas, R01 a R88, com R57 reservada, nove delas de aviso (R36, R37, R63, R68, R74, R75, R82, R87 e R88).
 # Severidade Violation bloqueia; Warning alerta sem bloquear.
@@ -16,7 +16,10 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 <https://w3id.org/olb/shapes> a owl:Ontology ;
-    rdfs:label "OLB, regras SHACL"@pt ; owl:versionInfo "0.14" ;
+    rdfs:label "OLB, regras SHACL"@pt ; owl:versionInfo "0.15" ;
+    dcterms:created "2026-10-02"^^xsd:date ;
+    dcterms:modified "2026-12-05"^^xsd:date ;
+    dcterms:creator "Gerson Rolim", "Sueli Rolim" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     sh:declare
         [ sh:prefix "olb" ;  sh:namespace "https://w3id.org/olb#"^^xsd:anyURI ] ,
@@ -135,7 +138,7 @@ olbs:RelacaoShape a sh:NodeShape ; sh:targetClass olb:RelacaoNormativa ;
                 olbv:declara_inconstitucional_dispositivo olbv:conflita_com olbv:revoga_tacitamente
                 olbv:interpreta olbv:aplica olbv:distingue olbv:supera
                 olbv:converte_em_lei olbv:alteracao_vetada ) ;
-        sh:message "R26. O tipo vem do catálogo LEX-CAT."@pt ] ;
+        sh:message "R26. O tipo vem do catálogo de relações normativas."@pt ] ;
     sh:property [ sh:path olb:camadaOrigem ; sh:minCount 1 ; sh:maxCount 1 ;
         sh:in ( olbv:camadaDeclarada olbv:camadaInferidaRegra olbv:camadaInferidaIA olbv:camadaMista olbv:camadaDoutrinaria olbv:camadaComunidade ) ;
         sh:message "R27. A relação declara sua camada de origem."@pt ] ;

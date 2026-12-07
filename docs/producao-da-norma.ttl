@@ -2,6 +2,7 @@
 # OLB · v0.1 · 7 de novembro de 2026 · Gerson Rolim e Sueli Rolim · documento de trabalho
 # DADOS REAIS, conferidos pelo Opus em 7 de novembro de 2026 no portal da Presidência da República e no sistema de legislação do Senado Federal.
 # Só a data da epígrafe é registrada. Publicação, vigência e início de efeito ficam como pendência (regra R49 e R30): nenhuma data é estimada.
+# Licença: CC0 1.0. Fatos sobre atos oficiais, que a Lei 9.610/1998, art. 8º, IV, exclui da proteção autoral. Os autores não reivindicam direitos sobre eles. https://creativecommons.org/publicdomain/zero/1.0/
 
 @prefix olb:  <https://w3id.org/olb#> .
 @prefix olbv: <https://w3id.org/olb/vocab#> .

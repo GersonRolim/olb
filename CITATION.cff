@@ -8,9 +8,12 @@ authors:
    orcid: "https://orcid.org/0009-0009-8108-5280"
  - family-names: Rolim
    given-names: Sueli
-version: "0.14"
-date-released: "2026-11-11"
-license: CC-BY-4.0
+version: "0.15"
+date-released: "2026-12-05"
+license:
+ - CC-BY-4.0
+ - CC0-1.0
+ - Apache-2.0
 doi: "10.5281/zenodo.24085121"
 url: "https://w3id.org/olb"
 repository-code: "https://github.com/GersonRolim/olb"
