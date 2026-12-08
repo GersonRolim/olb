@@ -8,8 +8,8 @@ authors:
    orcid: "https://orcid.org/0009-0009-8108-5280"
  - family-names: Rolim
    given-names: Sueli
-version: "0.15"
-date-released: "2026-12-05"
+version: "0.15.1"
+date-released: "2026-12-08"
 license:
  - CC-BY-4.0
  - CC0-1.0

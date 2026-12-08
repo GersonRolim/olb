@@ -15,7 +15,7 @@
 
 <https://w3id.org/olb> a owl:Ontology ;
     rdfs:label "Ontologia da Legislação Brasileira (OLB), TBox"@pt ;
-    owl:versionInfo "0.15" ;
+    owl:versionInfo "0.15.1" ;
     owl:imports <https://w3id.org/olb/vocab> ;
     dcterms:created "2026-10-02"^^xsd:date ;
     dcterms:modified "2026-12-05"^^xsd:date ;
