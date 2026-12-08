@@ -26,7 +26,7 @@
 
 <https://w3id.org/olb/vocab> a owl:Ontology ;
     rdfs:label "OLB, catálogo de relações e vocabulários controlados"@pt ;
-    owl:versionInfo "0.15.1" ;
+    owl:versionInfo "0.15.2" ;
     dcterms:created "2026-10-02"^^xsd:date ;
     dcterms:modified "2026-12-05"^^xsd:date ;
     dcterms:creator "Gerson Rolim", "Sueli Rolim" ;
