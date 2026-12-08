@@ -17,7 +17,7 @@ license:
 doi: "10.5281/zenodo.24085121"
 url: "https://w3id.org/olb"
 repository-code: "https://github.com/GersonRolim/olb"
-abstract: "TBox em OWL 2, regras SHACL, catálogo de relações em SKOS e conjuntos de dados de exemplo da Ontologia da Legislação Brasileira. Vocabulário e regras sob CC BY 4.0, dados de exemplo sob CC0 1.0."
+abstract: "TBox em OWL 2, regras SHACL, catálogo de relações em SKOS e conjuntos de dados de exemplo da Ontologia da Legislação Brasileira. Licenças por origem: arquivos escritos pelos autores sob CC BY 4.0, fatos sobre atos oficiais sob CC0 1.0 e código sob Apache 2.0."
 keywords:
  - ontologia
  - legislação brasileira
