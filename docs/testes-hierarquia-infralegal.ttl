@@ -1,5 +1,5 @@
-# LEX-ABX-HIT · testes da R88 · hierarquia infralegal entre emissores
-# CASO FICTÍCIO: órgãos, atos, números e datas inventados. Nada aqui é afirmação sobre norma real.
+# OLB · testes da R88 · hierarquia infralegal entre emissores
+# CASO SINTÉTICO: órgãos, atos, números e datas inventados. Nada aqui é afirmação sobre norma real.
 # Espelha a estrutura real: Conselho X precede Agência Y, e a Resolução da Agência Y é editada por uma diretoria colegiada vinculada a ela.
 # HT1 dispara R88 (precedência ignorada, critério de competência), com o emissor sendo o órgão interno, por precedência explícita.
 # HT2 não dispara (critério hierárquico). HT3 não dispara (emissores sem precedência).
@@ -13,11 +13,11 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 ht:Uniao a olb:EnteFederativo ; olb:esfera olbv:esferaFederal ; olb:rotulo "União" .
-ht:ConselhoX a olb:OrgaoColegiado ; olb:orgaoDe ht:Uniao ; olb:rotulo "Conselho X (fictício)" .
-ht:AgenciaY a olb:Orgao ; olb:orgaoDe ht:Uniao ; olb:rotulo "Agência Y (fictícia)" .
-ht:DiretoriaY a olb:OrgaoColegiado ; olb:orgaoDe ht:Uniao ; olb:vinculadoA ht:AgenciaY ; olb:rotulo "Diretoria colegiada da Agência Y (fictícia)" .
-ht:AgenciaZ a olb:OrgaoColegiado ; olb:orgaoDe ht:Uniao ; olb:rotulo "Diretoria colegiada da Agência Z (fictícia)" .
-ht:CongressoFicticio a olb:OrgaoColegiado ; olb:orgaoDe ht:Uniao ; olb:rotulo "Congresso fictício" .
+ht:ConselhoX a olb:OrgaoColegiado ; olb:orgaoDe ht:Uniao ; olb:rotulo "Conselho X (sintético)" .
+ht:AgenciaY a olb:Orgao ; olb:orgaoDe ht:Uniao ; olb:rotulo "Agência Y (sintética)" .
+ht:DiretoriaY a olb:OrgaoColegiado ; olb:orgaoDe ht:Uniao ; olb:vinculadoA ht:AgenciaY ; olb:rotulo "Diretoria colegiada da Agência Y (sintética)" .
+ht:AgenciaZ a olb:OrgaoColegiado ; olb:orgaoDe ht:Uniao ; olb:rotulo "Diretoria colegiada da Agência Z (sintética)" .
+ht:CongressoSintetico a olb:OrgaoColegiado ; olb:orgaoDe ht:Uniao ; olb:rotulo "Congresso sintético" .
 ht:ConselhoX olb:precedeNormativamente ht:AgenciaY .
 # Precedência explícita sobre o órgão interno que edita a Resolução Y.
 ht:ConselhoX olb:precedeNormativamente ht:DiretoriaY .
@@ -28,7 +28,7 @@ ht:ResY a olb:Resolucao ; olb:emitidaPor ht:DiretoriaY ; olb:tornadaPublicaPor h
     olb:dataEpigrafe "2025-06-01"^^xsd:date ; olb:dataPublicacao "2025-06-02"^^xsd:date ; olb:inicioVigencia "2025-06-02"^^xsd:date .
 ht:ResZ a olb:Resolucao ; olb:emitidaPor ht:AgenciaZ ; olb:urn "urn:lex:br:federal:resolucao:2025-06-05;3003" ;
     olb:dataEpigrafe "2025-06-05"^^xsd:date ; olb:dataPublicacao "2025-06-06"^^xsd:date ; olb:inicioVigencia "2025-06-06"^^xsd:date .
-ht:LeiW a olb:LeiOrdinaria ; olb:emitidaPor ht:CongressoFicticio ; olb:urn "urn:lex:br:federal:lei:2024-01-10;9009" ;
+ht:LeiW a olb:LeiOrdinaria ; olb:emitidaPor ht:CongressoSintetico ; olb:urn "urn:lex:br:federal:lei:2024-01-10;9009" ;
     olb:dataEpigrafe "2024-01-10"^^xsd:date ; olb:dataPublicacao "2024-01-11"^^xsd:date ; olb:inicioVigencia "2024-01-11"^^xsd:date .
 ht:CompY a olb:Competencia ; olb:orgaoCompetente ht:AgenciaY ; olb:materiaCompetencia olbv:matMetrologia ;
     olb:espacoCompetencia ht:Uniao ; olb:fundamentoCompetencia ht:ResY ; olb:tipoCompetencia olbv:compPrivativa ;
@@ -37,19 +37,19 @@ ht:CompY a olb:Competencia ; olb:orgaoCompetente ht:AgenciaY ; olb:materiaCompet
 # HT1 · R88
 ht:HT1 a olb:RelacaoNormativa ; olb:origem ht:ResY ; olb:destino ht:ResX ; olb:tipoRelacao olbv:conflita_com ;
     olb:camadaOrigem olbv:camadaInferidaRegra ; olb:estado olbv:proposta ; olb:criterio olbv:criterioCompetencia ;
-    olb:competenciaInvocada ht:CompY ; olb:inicioEfeito "2025-06-02"^^xsd:date ; olb:fundamentoLegal "fictício" ;
+    olb:competenciaInvocada ht:CompY ; olb:inicioEfeito "2025-06-02"^^xsd:date ; olb:fundamentoLegal "sintético" ;
     olb:evidencia "Texto inventado do ato, apenas para o teste." .
 # HT2 · sem alerta
 ht:HT2 a olb:RelacaoNormativa ; olb:origem ht:ResY ; olb:destino ht:ResX ; olb:tipoRelacao olbv:conflita_com ;
     olb:camadaOrigem olbv:camadaInferidaRegra ; olb:estado olbv:proposta ; olb:criterio olbv:criterioHierarquico ;
-    olb:inicioEfeito "2025-06-02"^^xsd:date ; olb:fundamentoLegal "fictício" ;
+    olb:inicioEfeito "2025-06-02"^^xsd:date ; olb:fundamentoLegal "sintético" ;
     olb:evidencia "Texto inventado do ato, apenas para o teste." .
 # HT3 · sem alerta
 ht:HT3 a olb:RelacaoNormativa ; olb:origem ht:ResY ; olb:destino ht:ResZ ; olb:tipoRelacao olbv:conflita_com ;
     olb:camadaOrigem olbv:camadaInferidaRegra ; olb:estado olbv:proposta ; olb:criterio olbv:criterioCronologico ;
-    olb:inicioEfeito "2025-06-06"^^xsd:date ; olb:fundamentoLegal "fictício" ;
+    olb:inicioEfeito "2025-06-06"^^xsd:date ; olb:fundamentoLegal "sintético" ;
     olb:evidencia "Texto inventado do ato, apenas para o teste." .
 # HT4 · R36, sem R88: Resolução (nível 4) revoga Lei (nível 2)
 ht:HT4 a olb:RelacaoNormativa ; olb:origem ht:ResY ; olb:destino ht:LeiW ; olb:tipoRelacao olbv:revoga ;
     olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:declarada ;
-    olb:inicioEfeito "2025-06-02"^^xsd:date ; olb:fundamentoLegal "Resolução Y fictícia" .
+    olb:inicioEfeito "2025-06-02"^^xsd:date ; olb:fundamentoLegal "Resolução Y sintética" .

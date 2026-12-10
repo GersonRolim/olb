@@ -1,7 +1,7 @@
-# LEX-ABX · ABox temporal · caso fictício de ponta a ponta
+# OLB · ABox temporal · caso sintético de ponta a ponta
 # Ontologia da Legislação Brasileira (OLB) · v0.1 · 2 de outubro de 2026 · Gerson Rolim e Sueli Rolim
 # Camada 3 do modelo em três camadas: o que é verdadeiro em cada data.
-# CASO FICTÍCIO: normas, números, textos, datas e pessoas inventados para ilustrar o modelo.
+# CASO SINTÉTICO: normas, números, textos, datas e pessoas inventados para ilustrar o modelo.
 # É o mesmo caso da Figura 9.1 e do exemplo de contagem do Capítulo 8.
 # Licença: CC BY 4.0. Dados autorais, inventados para ilustrar o modelo. https://creativecommons.org/licenses/by/4.0/
 
@@ -13,40 +13,40 @@
 # ============================================================ NORMAS
 ex:LeiA a olb:LeiOrdinaria ;
     olb:urn "urn:lex:br:federal:lei:2015-05-12;0001" ;
-    olb:rotulo "Lei A (fictícia)" ;
-    olb:ementa "Dispõe sobre o registro de embarcações de recreio (texto fictício)." ;
+    olb:rotulo "Lei A (sintética)" ;
+    olb:ementa "Dispõe sobre o registro de embarcações de recreio (texto sintético)." ;
     olb:dataEpigrafe "2015-05-12"^^xsd:date ; olb:dataPublicacao "2015-05-12"^^xsd:date ;
     olb:inicioVigencia "2015-05-12"^^xsd:date ; olb:inicioVigenciaCalculado false .
 
 ex:LeiB a olb:LeiOrdinaria ;
     olb:urn "urn:lex:br:federal:lei:2022-06-17;0002" ;
-    olb:rotulo "Lei B (fictícia)" ;
-    olb:ementa "Altera a Lei A e a Lei C (texto fictício)." ;
+    olb:rotulo "Lei B (sintética)" ;
+    olb:ementa "Altera a Lei A e a Lei C (texto sintético)." ;
     olb:dataEpigrafe "2022-06-17"^^xsd:date ; olb:dataPublicacao "2022-06-20"^^xsd:date ;
     olb:prazoVacatioDias 90 ;
     olb:inicioVigencia "2022-09-18"^^xsd:date ; olb:inicioVigenciaCalculado true .
 
 ex:LeiC a olb:LeiOrdinaria ;
     olb:urn "urn:lex:br:federal:lei:2010-03-02;0003" ;
-    olb:rotulo "Lei C (fictícia)" ;
+    olb:rotulo "Lei C (sintética)" ;
     olb:dataEpigrafe "2010-03-02"^^xsd:date ; olb:dataPublicacao "2010-03-03"^^xsd:date ;
     olb:inicioVigencia "2010-03-03"^^xsd:date .
 
 ex:DecretoD a olb:Decreto ;
     olb:urn "urn:lex:br:federal:decreto:2016-03-01;0004" ;
-    olb:rotulo "Decreto D (fictício)" ;
-    olb:ementa "Regulamenta a Lei A (texto fictício)." ;
+    olb:rotulo "Decreto D (sintético)" ;
+    olb:ementa "Regulamenta a Lei A (texto sintético)." ;
     olb:fundamentoNaEdicao ex:LeiA ; olb:fundamentoLegalAtual ex:LeiA ;
     olb:dataEpigrafe "2016-03-01"^^xsd:date ; olb:dataPublicacao "2016-03-02"^^xsd:date ;
     olb:inicioVigencia "2016-03-02"^^xsd:date .
 
 # ============================================================ DOCUMENTOS DA LEI A (Capítulo 5)
 ex:LeiA_dou a olb:Documento ; olb:documentoDe ex:LeiA ; olb:tipoDocumento olbv:publicacaoOficial ;
-    olb:fonte "Diário Oficial da União (fictício), 12/05/2015" .
+    olb:fonte "Diário Oficial da União (sintético), 12/05/2015" .
 ex:LeiA_compilada a olb:Documento ; olb:documentoDe ex:LeiA ; olb:tipoDocumento olbv:compilacao ;
-    olb:fonte "Portal de legislação (fictício)" ; olb:dataCompilacao "2022-10-01"^^xsd:date .
+    olb:fonte "Portal de legislação (sintético)" ; olb:dataCompilacao "2022-10-01"^^xsd:date .
 ex:LeiA_ficha a olb:Documento ; olb:documentoDe ex:LeiA ; olb:tipoDocumento olbv:fichaMetadados ;
-    olb:fonte "Ficha de metadados do portal (fictícia)" .
+    olb:fonte "Ficha de metadados do portal (sintética)" .
 ex:LeiA olb:temDocumento ex:LeiA_dou , ex:LeiA_compilada , ex:LeiA_ficha .
 
 # ============================================================ LEI A: AGRUPADOR E DISPOSITIVOS
@@ -173,10 +173,10 @@ ex:R7 a olb:RelacaoNormativa ; olb:origem ex:LeiA_art6_cpt ; olb:destino ex:LeiA
     olb:evidencia "“o cadastro de que trata o art. 5º”" .
 
 # ============================================================ DECISÕES HUMANAS
-ex:Dec1 a olb:Decisao ; olb:autor "Revisora fictícia 1" ; olb:cargo "Analista jurídica (fictício)" ;
+ex:Dec1 a olb:Decisao ; olb:autor "Revisora do caso sintético 1" ; olb:cargo "Analista jurídica (do caso sintético)" ;
     olb:dataDecisao "2022-10-03T10:15:00"^^xsd:dateTime ; olb:resultado olbv:aprovada ;
     olb:justificativa "A remissão ao art. 5º é literal e o alvo é inequívoco." .
-ex:Dec2 a olb:Decisao ; olb:autor "Revisor fictício 2" ; olb:cargo "Coordenador jurídico (fictício)" ;
+ex:Dec2 a olb:Decisao ; olb:autor "Revisor do caso sintético 2" ; olb:cargo "Coordenador jurídico (do caso sintético)" ;
     olb:dataDecisao "2022-10-04T16:40:00"^^xsd:dateTime ; olb:resultado olbv:rejeitada ;
     olb:justificativa "Matérias distintas: recreio e pesca artesanal. Não há incompatibilidade nem regulação integral." .
 
@@ -203,12 +203,12 @@ ex:v_art5_par1u_1 olb:hashTexto "5b9dee8339ac89ea4693c59b4412b11dc40a5a66264c5e8
 ex:v_art6_cpt_1 olb:hashTexto "2c769ec58e3239683033350764f8d001322d35e95d912c713f352d5f9ba296f9479b988bfd231b9612147901823089ab" .
 ex:v_art7_cpt_1 olb:hashTexto "99d6777a06b166788592ee8345f3c395d7ba635660bd425ff92a5579383d07e21b5b62796a3004fddb56edf4cb33335a" .
 ex:v_art7_cpt_2 olb:hashTexto "7cdd13a4e3548c342c1170bf64ca36e1b46385c07d61ccb3207a4af7c1eed41069100a5859c64a02418c85a5ddab879a" .
-ex:Dec1 olb:hashDecisao "87bdb31ad5184f21f06c985fbf9ea3a296b79988512143ccecb9b7cefec7ce996af148d4bd14bf59da7500d93debd3ea" .
-ex:Dec2 olb:decisaoAnterior ex:Dec1 ; olb:hashAnterior "87bdb31ad5184f21f06c985fbf9ea3a296b79988512143ccecb9b7cefec7ce996af148d4bd14bf59da7500d93debd3ea" ; olb:hashDecisao "400dd2753a9500c8b2da0eb5180fce8aad5d39015ed87b11dd3a9104fd519f9480ef28347151499db9a75e5aaa69b6d6" .
+ex:Dec1 olb:hashDecisao "98c2ab1e5df6397e0e727c7c08ec26aacb36d5413aa3cc631fff8f75a063aae64282a41f1e7aa790bd98205d5138dc78" .
+ex:Dec2 olb:decisaoAnterior ex:Dec1 ; olb:hashAnterior "98c2ab1e5df6397e0e727c7c08ec26aacb36d5413aa3cc631fff8f75a063aae64282a41f1e7aa790bd98205d5138dc78" ; olb:hashDecisao "5d897a2582389ced0bfd8ed319394c330e07d3bef679b1f91f29a2d1f1c12d6be9e0ce0d88807618845d9f2c97a26024" .
 ex:Raiz0 a olb:RaizDiaria ; olb:dataRaiz "2022-10-02"^^xsd:date ; olb:carimboSistema "2022-10-02T23:59:00-03:00"^^xsd:dateTime ; olb:algoritmoHash "SHA-384" ; olb:algoritmoAssinatura "SLH-DSA-SHA2-192f (FIPS 205), chave do projeto; assinatura gerada na operação" ;
     olb:incluiItem ex:v_B_art1 , ex:v_B_art2 , ex:v_B_art3 , ex:v_B_art4 , ex:v_C_art4 , ex:v_D_art1 , ex:v_D_art2 , ex:v_art5_ali1_1 , ex:v_art5_ali2_1 , ex:v_art5_cpt_1 , ex:v_art5_cpt_2 , ex:v_art5_inc1_1 , ex:v_art5_inc2_1 , ex:v_art5_par1u_1 , ex:v_art6_cpt_1 , ex:v_art7_cpt_1 , ex:v_art7_cpt_2 ;
     olb:valorRaiz "710f937f1dbcce2111f94238c3a65978c2c532e50c6b393c87edc90a1ad901b391972a00f8fc2cb56c05e1566717e121" .
 ex:Raiz1 a olb:RaizDiaria ; olb:dataRaiz "2022-10-03"^^xsd:date ; olb:raizAnterior ex:Raiz0 ; olb:carimboSistema "2022-10-03T23:59:00-03:00"^^xsd:dateTime ; olb:algoritmoHash "SHA-384" ; olb:algoritmoAssinatura "SLH-DSA-SHA2-192f (FIPS 205), chave do projeto; assinatura gerada na operação" ;
-    olb:incluiItem ex:Dec1 ; olb:valorRaiz "a160dd490b63c45f14fa4b260d3924a66972398538fcb1b1e680de5c3323d493f14d13ab3cabc3f88372d7671eb4b69a" .
+    olb:incluiItem ex:Dec1 ; olb:valorRaiz "89f5cac944467b274bab4ea5fafad1bc5b758e26e2371ae8f2acf730bb845482bdaf9e52ecf4fbce19f83d6af8b91a2d" .
 ex:Raiz2 a olb:RaizDiaria ; olb:dataRaiz "2022-10-04"^^xsd:date ; olb:raizAnterior ex:Raiz1 ; olb:carimboSistema "2022-10-04T23:59:00-03:00"^^xsd:dateTime ; olb:algoritmoHash "SHA-384" ; olb:algoritmoAssinatura "SLH-DSA-SHA2-192f (FIPS 205), chave do projeto; assinatura gerada na operação" ;
-    olb:incluiItem ex:Dec2 ; olb:valorRaiz "90c78e0d418938293cfb919e02c3e147b7bedff8d87a31296ef4f7e685828fda89649652d43a5b07c700d0ae55c4fa14" .
+    olb:incluiItem ex:Dec2 ; olb:valorRaiz "e3f72a0b689a3bc4edd63d1dbf0ebd6e8c6b3f3d18fa6106d47106cec1121ca84d54df3c6f578402d64cbdb1af393385" .

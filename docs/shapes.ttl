@@ -1,5 +1,5 @@
-# LEX-SHP · Regras em SHACL · Ontologia da Legislação Brasileira (OLB)
-# v0.15 · 5 de dezembro de 2026 (licenças por origem; nenhuma regra alterada, sobre a v0.14 publicada) · Gerson Rolim e Sueli Rolim · documento de trabalho
+# OLB · Regras em SHACL · Ontologia da Legislação Brasileira (OLB)
+# v0.16 · 10 de dezembro de 2026 (dados sintéticos e cabeçalhos corrigidos, sobre a v0.15.2 publicada). Nenhuma regra alterada. · Gerson Rolim e Sueli Rolim · documento de trabalho
 # Camada 2 do modelo em três camadas: o que é aceitável (mundo fechado).
 # 87 regras numeradas, R01 a R88, com R57 reservada, nove delas de aviso (R36, R37, R63, R68, R74, R75, R82, R87 e R88).
 # Severidade Violation bloqueia; Warning alerta sem bloquear.
@@ -16,9 +16,9 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 <https://w3id.org/olb/shapes> a owl:Ontology ;
-    rdfs:label "OLB, regras SHACL"@pt ; owl:versionInfo "0.15.2" ;
+    rdfs:label "OLB, regras SHACL"@pt ; owl:versionInfo "0.16" ;
     dcterms:created "2026-10-02"^^xsd:date ;
-    dcterms:modified "2026-12-05"^^xsd:date ;
+    dcterms:modified "2026-12-10"^^xsd:date ;
     dcterms:creator "Gerson Rolim", "Sueli Rolim" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     sh:declare

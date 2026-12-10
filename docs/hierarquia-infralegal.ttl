@@ -1,4 +1,4 @@
-# LEX-ABX-HI · ABox de exemplo · hierarquia infralegal entre emissores (CNSP e SUSEP)
+# OLB · ABox de exemplo · hierarquia infralegal entre emissores (CNSP e SUSEP)
 # OLB · v0.14 · 11 de novembro de 2026 · Gerson Rolim e Sueli Rolim
 # DADOS REAIS, de exemplo. Fundamento da precedência: Decreto-Lei 73/1966, art. 32, I, II e IV, e art. 36, caput (redação da LC 213/2025).
 # Os incisos I e II e o art. 36 foram conferidos no texto compilado do Planalto em 11 nov. 2026. O inciso IV consta do preâmbulo da Resolução CNSP 496/2026 no DOU.

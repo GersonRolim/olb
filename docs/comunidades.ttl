@@ -1,6 +1,6 @@
-# LEX-ABX-CM · ABox das comunidades emergentes · primeira onda (decisão 50)
+# OLB · ABox das comunidades emergentes · primeira onda (decisão 50)
 # OLB · v0.7 · 15 de outubro de 2026 · Gerson Rolim e Sueli Rolim
-# CASO FICTÍCIO: normas, órgãos, números, textos e datas inventados para ilustrar as quatro comunidades
+# CASO SINTÉTICO: normas, órgãos, números, textos e datas inventados para ilustrar as quatro comunidades
 # sobre um mesmo grafo pequeno. Nada aqui é afirmação sobre norma real.
 # Grafo: Lei E, regulamentada pelo Decreto F, pela Portaria G e pela Instrução Normativa H (cadeia);
 # art. 2º da Lei E alterado pelas Leis J e K (linhagem); Ministério M competente em metrologia (competência);
@@ -15,28 +15,28 @@
 
 # ============================================================ INSTITUIÇÃO
 cm:Uniao a olb:EnteFederativo ; olb:esfera olbv:esferaFederal ; olb:rotulo "União" .
-cm:MinisterioM a olb:Orgao ; olb:orgaoDe cm:Uniao ; olb:rotulo "Ministério M (fictício)" .
-cm:SecretariaR a olb:Orgao ; olb:orgaoDe cm:Uniao ; olb:vinculadoA cm:MinisterioM ; olb:rotulo "Secretaria R do Ministério M (fictícia)" .
-cm:AgenciaQ a olb:OrgaoColegiado ; olb:orgaoDe cm:Uniao ; olb:rotulo "Diretoria colegiada da Agência Q (fictícia)" .
+cm:MinisterioM a olb:Orgao ; olb:orgaoDe cm:Uniao ; olb:rotulo "Ministério M (sintético)" .
+cm:SecretariaR a olb:Orgao ; olb:orgaoDe cm:Uniao ; olb:vinculadoA cm:MinisterioM ; olb:rotulo "Secretaria R do Ministério M (sintética)" .
+cm:AgenciaQ a olb:OrgaoColegiado ; olb:orgaoDe cm:Uniao ; olb:rotulo "Diretoria colegiada da Agência Q (sintética)" .
 
 # ============================================================ NORMAS
-cm:LeiE a olb:LeiOrdinaria ; olb:urn "urn:lex:br:federal:lei:2018-01-10;8001" ; olb:rotulo "Lei E (fictícia)" ;
+cm:LeiE a olb:LeiOrdinaria ; olb:urn "urn:lex:br:federal:lei:2018-01-10;8001" ; olb:rotulo "Lei E (sintética)" ;
     olb:materia olbv:matMetrologia ; olb:ambitoTerritorial cm:Uniao ;
     olb:dataEpigrafe "2018-01-10"^^xsd:date ; olb:dataPublicacao "2018-01-11"^^xsd:date ; olb:inicioVigencia "2018-01-11"^^xsd:date .
-cm:DecretoF a olb:Decreto ; olb:urn "urn:lex:br:federal:decreto:2019-02-04;8002" ; olb:rotulo "Decreto F (fictício)" ;
+cm:DecretoF a olb:Decreto ; olb:urn "urn:lex:br:federal:decreto:2019-02-04;8002" ; olb:rotulo "Decreto F (sintético)" ;
     olb:materia olbv:matMetrologia ;
     olb:dataEpigrafe "2019-02-04"^^xsd:date ; olb:dataPublicacao "2019-02-05"^^xsd:date ; olb:inicioVigencia "2019-02-05"^^xsd:date .
-cm:PortariaG a olb:Portaria ; olb:urn "urn:lex:br:ministerio.m:portaria:2020-03-02;8003" ; olb:rotulo "Portaria G (fictícia)" ;
+cm:PortariaG a olb:Portaria ; olb:urn "urn:lex:br:ministerio.m:portaria:2020-03-02;8003" ; olb:rotulo "Portaria G (sintética)" ;
     olb:emitidaPor cm:MinisterioM ; olb:materia olbv:matMetrologia ;
     olb:dataEpigrafe "2020-03-02"^^xsd:date ; olb:dataPublicacao "2020-03-03"^^xsd:date ; olb:inicioVigencia "2020-03-03"^^xsd:date .
-cm:InH a olb:InstrucaoNormativa ; olb:urn "urn:lex:br:secretaria.r:instrucao.normativa:2021-04-05;8004" ; olb:rotulo "Instrução Normativa H (fictícia)" ;
+cm:InH a olb:InstrucaoNormativa ; olb:urn "urn:lex:br:secretaria.r:instrucao.normativa:2021-04-05;8004" ; olb:rotulo "Instrução Normativa H (sintética)" ;
     olb:emitidaPor cm:SecretariaR ; olb:materia olbv:matMetrologia ;
     olb:dataEpigrafe "2021-04-05"^^xsd:date ; olb:dataPublicacao "2021-04-06"^^xsd:date ; olb:inicioVigencia "2021-04-06"^^xsd:date .
-cm:LeiJ a olb:LeiOrdinaria ; olb:urn "urn:lex:br:federal:lei:2020-06-01;8005" ; olb:rotulo "Lei J (fictícia)" ;
+cm:LeiJ a olb:LeiOrdinaria ; olb:urn "urn:lex:br:federal:lei:2020-06-01;8005" ; olb:rotulo "Lei J (sintética)" ;
     olb:dataEpigrafe "2020-06-01"^^xsd:date ; olb:dataPublicacao "2020-06-02"^^xsd:date ; olb:inicioVigencia "2020-06-02"^^xsd:date .
-cm:LeiK a olb:LeiOrdinaria ; olb:urn "urn:lex:br:federal:lei:2022-08-01;8006" ; olb:rotulo "Lei K (fictícia)" ;
+cm:LeiK a olb:LeiOrdinaria ; olb:urn "urn:lex:br:federal:lei:2022-08-01;8006" ; olb:rotulo "Lei K (sintética)" ;
     olb:dataEpigrafe "2022-08-01"^^xsd:date ; olb:dataPublicacao "2022-08-02"^^xsd:date ; olb:inicioVigencia "2022-08-02"^^xsd:date .
-cm:ResolucaoP a olb:Resolucao ; olb:urn "urn:lex:br:agencia.q:resolucao:2024-05-06;8007" ; olb:rotulo "Resolução P (fictícia)" ;
+cm:ResolucaoP a olb:Resolucao ; olb:urn "urn:lex:br:agencia.q:resolucao:2024-05-06;8007" ; olb:rotulo "Resolução P (sintética)" ;
     olb:emitidaPor cm:AgenciaQ ; olb:materia olbv:matMetrologia ;
     olb:dataEpigrafe "2024-05-06"^^xsd:date ; olb:dataPublicacao "2024-05-07"^^xsd:date ; olb:inicioVigencia "2024-05-07"^^xsd:date .
 
@@ -110,7 +110,7 @@ cm:Rr2 a olb:RelacaoNormativa ; olb:origem cm:F_art1_cpt ; olb:destino cm:E_art3
 cm:Rr3 a olb:RelacaoNormativa ; olb:origem cm:G_art1_cpt ; olb:destino cm:F_art1_cpt ; olb:tipoRelacao olbv:referencia ;
     olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:canonica ; olb:fundamentoLegal "Remissão expressa “previstos no art. 1º do Decreto F”" .
 cm:Rr4 a olb:RelacaoNormativa ; olb:origem cm:J_art1_cpt ; olb:destino cm:K_art1_cpt ; olb:tipoRelacao olbv:referencia ;
-    olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:canonica ; olb:fundamentoLegal "Remissão fictícia, para formar um segundo núcleo" .
+    olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:canonica ; olb:fundamentoLegal "Remissão sintética, para formar um segundo núcleo" .
 
 # ============================================================ IMPACTO IMPLÍCITO (proposta revelada pela comunidade de competência)
 cm:Rp1 a olb:RelacaoNormativa ; olb:origem cm:P_art1_cpt ; olb:destino cm:E_art2_cpt ; olb:tipoRelacao olbv:conflita_com ;
