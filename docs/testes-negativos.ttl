@@ -1,5 +1,5 @@
 # OLB · ABox de testes negativos · cada bloco viola de propósito uma regra de shapes.ttl
-# v0.16 · 10 de dezembro de 2026 (cabeçalho e dados sintéticos corrigidos, sobre a v0.15.2) · Gerson Rolim e Sueli Rolim · dados sintéticos
+# v1.0 · 11 de dezembro de 2026 (acrescenta T56 a T91, sobre a v0.16): um teste negativo para cada regra · Gerson Rolim e Sueli Rolim · dados sintéticos
 # O comentário de cada bloco indica a regra que deve disparar.
 # Licença: CC BY 4.0. Dados autorais, inventados para ilustrar o modelo. https://creativecommons.org/licenses/by/4.0/
 
@@ -300,3 +300,155 @@ t:T54 a olb:RelacaoNormativa ; olb:origem t:LeiX ; olb:destino t:DecretoY ; olb:
 # T55 · R87 (aviso) · relação altera com origem em medida provisória, sem caráter provisório declarado
 t:T55 a olb:RelacaoNormativa ; olb:origem t:MPz ; olb:destino t:LeiX ; olb:tipoRelacao olbv:altera ; olb:inicioEfeito "2020-03-02"^^xsd:date ;
     olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:declarada ; olb:fundamentoLegal "texto da medida" .
+
+# ============================================================ v1.0 · COBERTURA DOS TIPOS (T56)
+# T56 · R89 · dispositivo sem nenhum dos sete tipos (declarado apenas como olb:Dispositivo)
+t:T56 a olb:Dispositivo ; olb:idFragmento "art1_x56" ; olb:temPaiImediato t:Y_art1 .
+t:vT56 a olb:Versao ; olb:versaoDe t:T56 ; olb:inicioVigencia "2021-05-06"^^xsd:date ; olb:textoLiteral "dispositivo sem tipo." .
+
+# ============================================================ v1.0 · UM TESTE NEGATIVO PARA CADA REGRA (T57 a T91)
+# Fecha a lacuna de cobertura: todas as regras têm ao menos um bloco que a dispara. R88 é testada em testes-hierarquia-infralegal.ttl.
+t:LeiZ a olb:LeiOrdinaria ; olb:urn "urn:lex:br:federal:lei:2022-03-01;9100" ;
+    olb:dataEpigrafe "2022-03-01"^^xsd:date ; olb:dataPublicacao "2022-03-02"^^xsd:date ; olb:inicioVigencia "2022-03-02"^^xsd:date .
+t:Z_enun a olb:Caput ; olb:idFragmento "z_enun_cpt" ; olb:temPaiImediato t:Z_enun_art .
+t:Z_enun_art a olb:Artigo ; olb:idFragmento "artz1" ; olb:temPaiImediato t:LeiZ .
+t:vZ_enun a olb:Versao ; olb:versaoDe t:Z_enun ; olb:inicioVigencia "2022-03-02"^^xsd:date ; olb:textoLiteral "Texto sintético." .
+t:Z_alvo a olb:Caput ; olb:idFragmento "z_alvo_cpt" ; olb:temPaiImediato t:Z_alvo_art .
+t:Z_alvo_art a olb:Artigo ; olb:idFragmento "artz2" ; olb:temPaiImediato t:LeiZ .
+t:vZ_alvo a olb:Versao ; olb:versaoDe t:Z_alvo ; olb:inicioVigencia "2022-03-02"^^xsd:date ; olb:textoLiteral "Texto sintético." .
+
+# T57 · R02 · caput sem identificador de fragmento
+t:T57_art a olb:Artigo ; olb:idFragmento "art57" ; olb:temPaiImediato t:LeiZ .
+t:T57 a olb:Caput ; olb:temPaiImediato t:T57_art .
+t:vT57 a olb:Versao ; olb:versaoDe t:T57 ; olb:inicioVigencia "2022-03-02"^^xsd:date ; olb:textoLiteral "Texto sintético." .
+
+# T58 · R03 · parágrafo agrupado em dois agrupadores imediatos
+t:T58_art a olb:Artigo ; olb:idFragmento "art58" ; olb:temPaiImediato t:LeiZ .
+t:T58_cap1 a olb:Capitulo ; olb:idFragmento "cap58a" ; olb:temPaiImediato t:LeiZ .
+t:T58_cap2 a olb:Capitulo ; olb:idFragmento "cap58b" ; olb:temPaiImediato t:LeiZ .
+t:T58 a olb:Paragrafo ; olb:idFragmento "art58_par1u" ; olb:temPaiImediato t:T58_art ; olb:agrupadoEm t:T58_cap1 , t:T58_cap2 .
+t:vT58 a olb:Versao ; olb:versaoDe t:T58 ; olb:inicioVigencia "2022-03-02"^^xsd:date ; olb:textoLiteral "Texto sintético." .
+
+# T59 · R05 · artigo cujo pai imediato é outro artigo, e não a norma
+t:T59_art a olb:Artigo ; olb:idFragmento "art59" ; olb:temPaiImediato t:LeiZ .
+t:T59 a olb:Artigo ; olb:idFragmento "art59b" ; olb:temPaiImediato t:T59_art .
+
+# T60 · R06 · artigo com dois caputs
+t:T60_art a olb:Artigo ; olb:idFragmento "art60" ; olb:temPaiImediato t:LeiZ .
+t:T60_cpt a olb:Caput ; olb:idFragmento "art60_cpt" ; olb:temPaiImediato t:T60_art .
+t:vT60_cpt a olb:Versao ; olb:versaoDe t:T60_cpt ; olb:inicioVigencia "2022-03-02"^^xsd:date ; olb:textoLiteral "Texto sintético." .
+t:T60 a olb:Caput ; olb:idFragmento "art60_cpt2" ; olb:temPaiImediato t:T60_art .
+t:vT60 a olb:Versao ; olb:versaoDe t:T60 ; olb:inicioVigencia "2022-03-02"^^xsd:date ; olb:textoLiteral "Texto sintético." .
+
+# T61 · R07 · caput cujo pai imediato é a norma, e não o artigo
+t:T61 a olb:Caput ; olb:idFragmento "art61_cpt" ; olb:temPaiImediato t:LeiZ .
+t:vT61 a olb:Versao ; olb:versaoDe t:T61 ; olb:inicioVigencia "2022-03-02"^^xsd:date ; olb:textoLiteral "Texto sintético." .
+
+# T62 · R08 · inciso que pende diretamente do artigo
+t:T62_art a olb:Artigo ; olb:idFragmento "art62" ; olb:temPaiImediato t:LeiZ .
+t:T62 a olb:Inciso ; olb:idFragmento "art62_inc1" ; olb:temPaiImediato t:T62_art .
+t:vT62 a olb:Versao ; olb:versaoDe t:T62 ; olb:inicioVigencia "2022-03-02"^^xsd:date ; olb:textoLiteral "Texto sintético." .
+
+# T63 · R10 · item que pende de inciso, e não de alínea
+t:T63_art a olb:Artigo ; olb:idFragmento "art63" ; olb:temPaiImediato t:LeiZ .
+t:T63_cpt a olb:Caput ; olb:idFragmento "art63_cpt" ; olb:temPaiImediato t:T63_art .
+t:vT63_cpt a olb:Versao ; olb:versaoDe t:T63_cpt ; olb:inicioVigencia "2022-03-02"^^xsd:date ; olb:textoLiteral "Texto sintético." .
+t:T63_inc a olb:Inciso ; olb:idFragmento "art63_cpt_inc1" ; olb:temPaiImediato t:T63_cpt .
+t:vT63_inc a olb:Versao ; olb:versaoDe t:T63_inc ; olb:inicioVigencia "2022-03-02"^^xsd:date ; olb:textoLiteral "Texto sintético." .
+t:T63 a olb:Item ; olb:idFragmento "art63_cpt_inc1_ite1" ; olb:temPaiImediato t:T63_inc .
+t:vT63 a olb:Versao ; olb:versaoDe t:T63 ; olb:inicioVigencia "2022-03-02"^^xsd:date ; olb:textoLiteral "Texto sintético." .
+
+# T64 · R11 · caput sem nenhuma versão
+t:T64_art a olb:Artigo ; olb:idFragmento "art64" ; olb:temPaiImediato t:LeiZ .
+t:T64 a olb:Caput ; olb:idFragmento "art64_cpt" ; olb:temPaiImediato t:T64_art .
+
+# T65 · R13 · norma com data de epígrafe posterior à da publicação
+t:T65 a olb:LeiOrdinaria ; olb:urn "urn:lex:br:federal:lei:2022-04-10;9165" ; olb:dataEpigrafe "2022-04-10"^^xsd:date ; olb:dataPublicacao "2022-04-05"^^xsd:date ; olb:inicioVigencia "2022-04-05"^^xsd:date .
+
+# T66 · R14 · norma com publicação posterior ao início de vigência
+t:T66 a olb:LeiOrdinaria ; olb:urn "urn:lex:br:federal:lei:2022-05-01;9166" ; olb:dataEpigrafe "2022-05-01"^^xsd:date ; olb:dataPublicacao "2022-05-10"^^xsd:date ; olb:inicioVigencia "2022-05-05"^^xsd:date .
+
+# T67 · R15 · norma com dois inícios de vigência
+t:T67 a olb:LeiOrdinaria ; olb:urn "urn:lex:br:federal:lei:2022-06-01;9167" ; olb:dataEpigrafe "2022-06-01"^^xsd:date ; olb:dataPublicacao "2022-06-02"^^xsd:date ; olb:inicioVigencia "2022-06-02"^^xsd:date , "2022-06-03"^^xsd:date .
+
+# T68 · R16 · documento sem norma de origem
+t:T68 a olb:Documento ; olb:tipoDocumento olbv:publicacaoOficial .
+
+# T69 · R17 · documento com tipo fora do vocabulário
+t:T69 a olb:Documento ; olb:documentoDe t:LeiZ ; olb:tipoDocumento olbv:tipoInexistente .
+
+# T70 · R18 · versão sem dispositivo
+t:T70 a olb:Versao ; olb:inicioVigencia "2022-03-02"^^xsd:date ; olb:textoLiteral "Texto sintético." .
+
+# T71 · R19 · versão com fim de vigência anterior ao início
+t:T71_art a olb:Artigo ; olb:idFragmento "art71" ; olb:temPaiImediato t:LeiZ .
+t:T71_cpt a olb:Caput ; olb:idFragmento "art71_cpt" ; olb:temPaiImediato t:T71_art .
+t:T71 a olb:Versao ; olb:versaoDe t:T71_cpt ; olb:inicioVigencia "2022-09-10"^^xsd:date ; olb:fimVigencia "2022-09-01"^^xsd:date ; olb:textoLiteral "Texto sintético." .
+
+# T72 · R21 · versão com situação fora do vocabulário
+t:T72_art a olb:Artigo ; olb:idFragmento "art72" ; olb:temPaiImediato t:LeiZ .
+t:T72_cpt a olb:Caput ; olb:idFragmento "art72_cpt" ; olb:temPaiImediato t:T72_art .
+t:T72 a olb:Versao ; olb:versaoDe t:T72_cpt ; olb:inicioVigencia "2022-03-02"^^xsd:date ; olb:textoLiteral "Texto sintético." ; olb:situacao olbv:situacaoInexistente .
+
+# T73 · R24 · relação sem origem
+t:T73 a olb:RelacaoNormativa ; olb:destino t:LeiX ; olb:tipoRelacao olbv:referencia ; olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:declarada ; olb:fundamentoLegal "texto sintético" .
+
+# T74 · R25 · relação sem destino
+t:T74 a olb:RelacaoNormativa ; olb:origem t:LeiZ ; olb:tipoRelacao olbv:referencia ; olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:declarada ; olb:fundamentoLegal "texto sintético" .
+
+# T75 · R26 · relação com tipo fora do catálogo
+t:T75 a olb:RelacaoNormativa ; olb:origem t:LeiZ ; olb:destino t:LeiX ; olb:tipoRelacao olbv:tipoInexistente ; olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:declarada ; olb:fundamentoLegal "texto sintético" .
+
+# T76 · R27 · relação com camada de origem fora do vocabulário
+t:T76 a olb:RelacaoNormativa ; olb:origem t:LeiZ ; olb:destino t:LeiX ; olb:tipoRelacao olbv:referencia ; olb:camadaOrigem olbv:camadaInexistente ; olb:estado olbv:declarada ; olb:fundamentoLegal "texto sintético" ; olb:evidencia "trecho sintético" .
+
+# T77 · R28 · relação com estado fora do ciclo de vida
+t:T77 a olb:RelacaoNormativa ; olb:origem t:LeiZ ; olb:destino t:LeiX ; olb:tipoRelacao olbv:referencia ; olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:estadoInexistente ; olb:fundamentoLegal "texto sintético" .
+
+# T78 · R29 · relação sem fundamento
+t:T78 a olb:RelacaoNormativa ; olb:origem t:LeiZ ; olb:destino t:LeiX ; olb:tipoRelacao olbv:referencia ; olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:declarada .
+
+# T79 · R30 · relação que altera, sem início de efeito e sem pendência
+t:T79 a olb:RelacaoNormativa ; olb:origem t:LeiZ ; olb:destino t:LeiX ; olb:tipoRelacao olbv:altera ; olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:declarada ; olb:fundamentoLegal "texto sintético" .
+
+# T80 · R34 · relação inferida sem evidência literal
+t:T80 a olb:RelacaoNormativa ; olb:origem t:LeiZ ; olb:destino t:LeiX ; olb:tipoRelacao olbv:referencia ; olb:camadaOrigem olbv:camadaInferidaRegra ; olb:estado olbv:proposta ; olb:fundamentoLegal "texto sintético" .
+
+# T81 · R37 (aviso) · efeito que começa antes da vigência da norma que comanda
+t:T81 a olb:RelacaoNormativa ; olb:origem t:LeiZ ; olb:destino t:LeiX ; olb:tipoRelacao olbv:altera ; olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:declarada ; olb:fundamentoLegal "texto sintético" ; olb:inicioEfeito "2022-01-15"^^xsd:date .
+
+# T82 · R38 · comando sem dispositivo que o enuncia
+t:T82 a olb:ComandoAlteracao ; olb:alvo t:Z_alvo ; olb:verbo olbv:acrescenta ; olb:estado olbv:cmdJaAplicado .
+
+# T83 · R39 · comando sem alvo
+t:T83 a olb:ComandoAlteracao ; olb:enunciadoEm t:Z_enun ; olb:verbo olbv:acrescenta ; olb:estado olbv:cmdJaAplicado .
+
+# T84 · R40 · comando com estado fora do ciclo de vida
+t:T84 a olb:ComandoAlteracao ; olb:enunciadoEm t:Z_enun ; olb:alvo t:Z_alvo ; olb:verbo olbv:acrescenta ; olb:estado olbv:estadoInexistente .
+
+# T85 · R42 · comando materializado sem versão do alvo
+t:T85 a olb:ComandoAlteracao ; olb:enunciadoEm t:Z_enun ; olb:alvo t:Z_alvo ; olb:verbo olbv:acrescenta ; olb:estado olbv:cmdMaterializado .
+
+# T86 · R44 · decisão sem autor
+t:T86 a olb:Decisao ; olb:cargo "Cargo sintético" ; olb:dataDecisao "2022-03-02T10:00:00"^^xsd:dateTime ; olb:justificativa "sintética" ; olb:resultado olbv:aprovada .
+
+# T87 · R46 · decisão com data sem hora
+t:T87 a olb:Decisao ; olb:autor "Pessoa do caso sintético" ; olb:cargo "Cargo sintético" ; olb:justificativa "sintética" ; olb:resultado olbv:aprovada ; olb:dataDecisao "2022-03-02"^^xsd:date .
+
+# T88 · R47 · decisão sem justificativa
+t:T88 a olb:Decisao ; olb:autor "Pessoa do caso sintético" ; olb:cargo "Cargo sintético" ; olb:dataDecisao "2022-03-02T10:00:00"^^xsd:dateTime ; olb:resultado olbv:aprovada .
+
+# T89 · R48 · decisão com resultado fora de aprovada e rejeitada
+t:T89 a olb:Decisao ; olb:autor "Pessoa do caso sintético" ; olb:cargo "Cargo sintético" ; olb:dataDecisao "2022-03-02T10:00:00"^^xsd:dateTime ; olb:justificativa "sintética" ; olb:resultado olbv:talvez .
+
+# T90 · R52 · Constituição com forma de edição fora do vocabulário
+t:T90 a olb:Constituicao ; olb:urn "urn:lex:br:federal:constituicao:1988-10-05;9190" ; olb:dataEpigrafe "1988-10-05"^^xsd:date ; olb:dataPublicacao "1988-10-05"^^xsd:date ; olb:inicioVigencia "1988-10-05"^^xsd:date ; olb:formaEdicao olbv:formaInexistente .
+
+# T91 · R90 · subitem que pende de inciso, e não de item
+t:T91_art a olb:Artigo ; olb:idFragmento "art91" ; olb:temPaiImediato t:LeiZ .
+t:T91_cpt a olb:Caput ; olb:idFragmento "art91_cpt" ; olb:temPaiImediato t:T91_art .
+t:vT91_cpt a olb:Versao ; olb:versaoDe t:T91_cpt ; olb:inicioVigencia "2022-03-02"^^xsd:date ; olb:textoLiteral "Texto sintético." .
+t:T91_inc a olb:Inciso ; olb:idFragmento "art91_cpt_inc1" ; olb:temPaiImediato t:T91_cpt .
+t:vT91_inc a olb:Versao ; olb:versaoDe t:T91_inc ; olb:inicioVigencia "2022-03-02"^^xsd:date ; olb:textoLiteral "Texto sintético." .
+t:T91 a olb:Subitem ; olb:idFragmento "art91_cpt_inc1_sub1" ; olb:temPaiImediato t:T91_inc .
+t:vT91 a olb:Versao ; olb:versaoDe t:T91 ; olb:inicioVigencia "2022-03-02"^^xsd:date ; olb:textoLiteral "Texto sintético." .

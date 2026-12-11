@@ -15,10 +15,10 @@
 
 <https://w3id.org/olb> a owl:Ontology ;
     rdfs:label "Ontologia da Legislação Brasileira (OLB), TBox"@pt ;
-    owl:versionInfo "0.16" ;
+    owl:versionInfo "1.0" ;
     owl:imports <https://w3id.org/olb/vocab> ;
     dcterms:created "2026-10-02"^^xsd:date ;
-    dcterms:modified "2026-12-10"^^xsd:date ;
+    dcterms:modified "2026-12-11"^^xsd:date ;
     dcterms:creator "Gerson Rolim", "Sueli Rolim" ;
     rdfs:comment "Classes e propriedades das cinco distinções da obra: norma, documento e versão; dispositivo; relação; tempo; genealogia e hierarquia. Licença: CC BY 4.0. Os conjuntos de dados reais, que são fatos sobre atos oficiais, estão sob CC0 1.0. O motor e a gramática são código e estão sob a Apache 2.0."@pt ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
@@ -61,9 +61,11 @@ olb:Inciso a owl:Class ; rdfs:subClassOf olb:Dispositivo ; rdfs:label "Inciso"@p
     rdfs:comment "Pai fixo inexistente: pende do caput ou de parágrafo, conforme o estado da articulação."@pt .
 olb:Alinea a owl:Class ; rdfs:subClassOf olb:Dispositivo ; rdfs:label "Alínea"@pt .
 olb:Item a owl:Class ; rdfs:subClassOf olb:Dispositivo ; rdfs:label "Item"@pt ;
-    rdfs:comment "Dispositivo segundo a LC 95/1998 (art. 12, parágrafo único). Materialização sob decisão 9 do plano; o perfil rígido do LexML prevê identificador de item (ite1, a conferir)."@pt .
+    rdfs:comment "Dispositivo segundo a LC 95/1998 (art. 12, parágrafo único). Materializado no grafo desde a v1.0 (alínea, item e subitem são nós do modelo). O perfil rígido do LexML prevê identificador de item (ite1)."@pt .
 
 [] a owl:AllDisjointClasses ; owl:members ( olb:Artigo olb:Caput olb:Paragrafo olb:Inciso olb:Alinea olb:Item olb:Subitem ) .
+# v1.0 · Cobertura: todo dispositivo é de um dos sete tipos (a disjunção acima diz que não é de dois; esta união disjunta diz que é de pelo menos um).
+olb:Dispositivo owl:disjointUnionOf ( olb:Artigo olb:Caput olb:Paragrafo olb:Inciso olb:Alinea olb:Item olb:Subitem ) .
 
 # ============================================================ AGRUPADORES (LC 95/1998, art. 10, V)
 olb:Agrupador a owl:Class ; rdfs:label "Agrupador"@pt ;
