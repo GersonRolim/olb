@@ -1,7 +1,7 @@
 # OLB · Regras em SHACL · Ontologia da Legislação Brasileira (OLB)
-# v0.16 · 10 de dezembro de 2026 (dados sintéticos e cabeçalhos corrigidos, sobre a v0.15.2 publicada). Nenhuma regra alterada. · Gerson Rolim e Sueli Rolim · documento de trabalho
+# v1.0 · 11 de dezembro de 2026 (sobre a v0.16 publicada). Novas regras R89 (cobertura dos tipos de dispositivo) e R90 (pai do subitem). R11 passa a alcançar o subitem. · Gerson Rolim e Sueli Rolim · documento de trabalho
 # Camada 2 do modelo em três camadas: o que é aceitável (mundo fechado).
-# 87 regras numeradas, R01 a R88, com R57 reservada, nove delas de aviso (R36, R37, R63, R68, R74, R75, R82, R87 e R88).
+# 89 regras numeradas, R01 a R90, com R57 reservada, nove delas de aviso (R36, R37, R63, R68, R74, R75, R82, R87 e R88).
 # Severidade Violation bloqueia; Warning alerta sem bloquear.
 
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
@@ -18,7 +18,7 @@
 <https://w3id.org/olb/shapes> a owl:Ontology ;
     rdfs:label "OLB, regras SHACL"@pt ; owl:versionInfo "0.16" ;
     dcterms:created "2026-10-02"^^xsd:date ;
-    dcterms:modified "2026-12-10"^^xsd:date ;
+    dcterms:modified "2026-12-11"^^xsd:date ;
     dcterms:creator "Gerson Rolim", "Sueli Rolim" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     sh:declare
@@ -59,9 +59,12 @@ olbs:PaiDaAlineaShape a sh:NodeShape ; sh:targetClass olb:Alinea ;
 olbs:PaiDoItemShape a sh:NodeShape ; sh:targetClass olb:Item ;
     sh:property [ sh:path olb:temPaiImediato ; sh:class olb:Alinea ;
         sh:message "R10. O item pende de alínea."@pt ] .
+olbs:PaiDoSubitemShape a sh:NodeShape ; sh:targetClass olb:Subitem ;
+    sh:property [ sh:path olb:temPaiImediato ; sh:class olb:Item ;
+        sh:message "R90. O subitem pende de item."@pt ] .
 
 olbs:TextoDoDispositivoShape a sh:NodeShape ;
-    sh:targetClass olb:Caput , olb:Paragrafo , olb:Inciso , olb:Alinea , olb:Item ;
+    sh:targetClass olb:Caput , olb:Paragrafo , olb:Inciso , olb:Alinea , olb:Item , olb:Subitem ;
     sh:property [ sh:path [ sh:inversePath olb:versaoDe ] ; sh:minCount 1 ;
         sh:message "R11. Dispositivo com texto tem ao menos uma versão. O artigo não tem: seu texto está no caput."@pt ] .
 
@@ -651,3 +654,10 @@ olbs:PrecedenciaEmissorShape a sh:NodeShape ; sh:severity sh:Warning ; sh:target
             FILTER NOT EXISTS { $this olb:criterio olbv:criterioHierarquico }
             BIND (?e2 AS ?value)
         }""" ] .
+
+# ============================================================ v1.0 · COBERTURA DOS TIPOS DE DISPOSITIVO · regra R89
+olbs:TipoDeDispositivoShape a sh:NodeShape ; sh:targetClass olb:Dispositivo ;
+    sh:or ( [ sh:class olb:Artigo ] [ sh:class olb:Caput ] [ sh:class olb:Paragrafo ] [ sh:class olb:Inciso ]
+            [ sh:class olb:Alinea ] [ sh:class olb:Item ] [ sh:class olb:Subitem ] ) ;
+    sh:severity sh:Violation ;
+    sh:message "R89. Todo dispositivo é de um dos sete tipos: artigo, caput, parágrafo, inciso, alínea, item ou subitem. Declare o tipo."@pt .

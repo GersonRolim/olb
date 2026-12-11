@@ -59,6 +59,7 @@ ex:LeiA_art5_par1u a olb:Paragrafo ; olb:idFragmento "art5_par1u" ; olb:rotulo "
 ex:LeiA_art5_par1u_inc1 a olb:Inciso ; olb:idFragmento "art5_par1u_inc1" ; olb:rotulo "I" ; olb:temPaiImediato ex:LeiA_art5_par1u .
 ex:LeiA_art5_par1u_inc2 a olb:Inciso ; olb:idFragmento "art5_par1u_inc2" ; olb:rotulo "II" ; olb:temPaiImediato ex:LeiA_art5_par1u .
 ex:LeiA_art5_par1u_inc2_ali1 a olb:Alinea ; olb:idFragmento "art5_par1u_inc2_ali1" ; olb:rotulo "a" ; olb:temPaiImediato ex:LeiA_art5_par1u_inc2 .
+ex:LeiA_art5_par1u_inc2_ali1_ite1 a olb:Item ; olb:idFragmento "art5_par1u_inc2_ali1_ite1" ; olb:rotulo "1" ; olb:temPaiImediato ex:LeiA_art5_par1u_inc2_ali1 .
 ex:LeiA_art5_par1u_inc2_ali2 a olb:Alinea ; olb:idFragmento "art5_par1u_inc2_ali2" ; olb:rotulo "b" ; olb:temPaiImediato ex:LeiA_art5_par1u_inc2 .
 
 ex:LeiA_art6 a olb:Artigo ; olb:idFragmento "art6" ; olb:rotulo "Art. 6º" ; olb:temPaiImediato ex:LeiA ; olb:agrupadoEm ex:LeiA_cap2 .
@@ -81,6 +82,8 @@ ex:v_art5_inc2_1 a olb:Versao ; olb:versaoDe ex:LeiA_art5_par1u_inc2 ; olb:inici
     olb:textoLiteral "regularidade das seguintes obrigações:" .
 ex:v_art5_ali1_1 a olb:Versao ; olb:versaoDe ex:LeiA_art5_par1u_inc2_ali1 ; olb:inicioVigencia "2015-05-12"^^xsd:date ;
     olb:textoLiteral "tributárias;" .
+ex:v_art5_ite1_1 a olb:Versao ; olb:versaoDe ex:LeiA_art5_par1u_inc2_ali1_ite1 ; olb:inicioVigencia "2015-05-12"^^xsd:date ;
+    olb:textoLiteral "contribuições de melhoria;" .
 ex:v_art5_ali2_1 a olb:Versao ; olb:versaoDe ex:LeiA_art5_par1u_inc2_ali2 ; olb:inicioVigencia "2015-05-12"^^xsd:date ;
     olb:textoLiteral "trabalhistas." .
 ex:v_art6_cpt_1 a olb:Versao ; olb:versaoDe ex:LeiA_art6_cpt ; olb:inicioVigencia "2015-05-12"^^xsd:date ;
@@ -119,6 +122,22 @@ ex:LeiC_art9 a olb:Artigo ; olb:idFragmento "art9" ; olb:rotulo "Art. 9º" ; olb
 
 ex:DecD_art1 a olb:Artigo ; olb:idFragmento "art1" ; olb:rotulo "Art. 1º" ; olb:temPaiImediato ex:DecretoD .
 ex:DecD_art1_cpt a olb:Caput ; olb:idFragmento "art1_cpt" ; olb:temPaiImediato ex:DecD_art1 .
+ex:DecD_art3 a olb:Artigo ; olb:idFragmento "art3" ; olb:temPaiImediato ex:DecretoD .
+ex:DecD_art3_cpt a olb:Caput ; olb:idFragmento "art3_cpt" ; olb:temPaiImediato ex:DecD_art3 .
+ex:DecD_art3_cpt_inc1 a olb:Inciso ; olb:idFragmento "art3_cpt_inc1" ; olb:rotulo "I" ; olb:temPaiImediato ex:DecD_art3_cpt .
+ex:DecD_art3_cpt_inc1_ali1 a olb:Alinea ; olb:idFragmento "art3_cpt_inc1_ali1" ; olb:rotulo "a" ; olb:temPaiImediato ex:DecD_art3_cpt_inc1 .
+ex:DecD_art3_cpt_inc1_ali1_ite1 a olb:Item ; olb:idFragmento "art3_cpt_inc1_ali1_ite1" ; olb:rotulo "1" ; olb:temPaiImediato ex:DecD_art3_cpt_inc1_ali1 .
+ex:DecD_art3_cpt_inc1_ali1_ite1_sub1 a olb:Subitem ; olb:idFragmento "art3_cpt_inc1_ali1_ite1_sub1" ; olb:rotulo "i" ; olb:temPaiImediato ex:DecD_art3_cpt_inc1_ali1_ite1 .
+ex:v_D_art3_cpt a olb:Versao ; olb:versaoDe ex:DecD_art3_cpt ; olb:inicioVigencia "2016-03-02"^^xsd:date ;
+    olb:textoLiteral "Para os fins deste Decreto, consideram-se:" .
+ex:v_D_art3_cpt_inc1 a olb:Versao ; olb:versaoDe ex:DecD_art3_cpt_inc1 ; olb:inicioVigencia "2016-03-02"^^xsd:date ;
+    olb:textoLiteral "prazos:" .
+ex:v_D_art3_cpt_inc1_ali1 a olb:Versao ; olb:versaoDe ex:DecD_art3_cpt_inc1_ali1 ; olb:inicioVigencia "2016-03-02"^^xsd:date ;
+    olb:textoLiteral "ordinários:" .
+ex:v_D_art3_cpt_inc1_ali1_ite1 a olb:Versao ; olb:versaoDe ex:DecD_art3_cpt_inc1_ali1_ite1 ; olb:inicioVigencia "2016-03-02"^^xsd:date ;
+    olb:textoLiteral "de dez dias:" .
+ex:v_D_art3_cpt_inc1_ali1_ite1_sub1 a olb:Versao ; olb:versaoDe ex:DecD_art3_cpt_inc1_ali1_ite1_sub1 ; olb:inicioVigencia "2016-03-02"^^xsd:date ;
+    olb:textoLiteral "para a primeira fase." .
 ex:v_D_art1 a olb:Versao ; olb:versaoDe ex:DecD_art1_cpt ; olb:inicioVigencia "2016-03-02"^^xsd:date ;
     olb:textoLiteral "Este Decreto regulamenta a Lei A." .
 ex:DecD_art2 a olb:Artigo ; olb:idFragmento "art2" ; olb:rotulo "Art. 2º" ; olb:temPaiImediato ex:DecretoD .
@@ -191,9 +210,15 @@ ex:v_B_art2 olb:hashTexto "f6075dfe94568e92fffadfbe19002700dd86640d6ec4ce2332cfa
 ex:v_B_art3 olb:hashTexto "529d61104093edcf6897e99fb4e4f07c05b0dd98fcfaebe955d868801d1a141d39fce3ce7bc07e44202c3d8c9a0ba7bd" .
 ex:v_B_art4 olb:hashTexto "c6f766910ab78ea5a2ed9a69d41efc3ab5ff0ba296046cfb8c878d66f8397a45409e1779c56540e9616218cd82fb0f9b" .
 ex:v_C_art4 olb:hashTexto "7c80c429d2d714f99a8478cf9c5aed835ac98b1160cc1b1c7232d97df101b12ece0a762934825e732cb3c9c35f1efa1a" .
+ex:v_D_art3_cpt olb:hashTexto "7ac6cc15bd12e7b4606bf5b44e9e8a8a19eb2c7a08897cd76414f4c3bd17a5dfe876f88b266dfad65dd5879ec35ea7c5" .
+ex:v_D_art3_cpt_inc1 olb:hashTexto "9c90a9aca904dae6a49f7006322539e0717e08e0958f73a840b936322fba9a6a5cd69c82a2d0890d23e9352ed17af534" .
+ex:v_D_art3_cpt_inc1_ali1 olb:hashTexto "47848497a0952a26fc701b232d89847204e4c721e5b6643c24e5047545d4c9538724642507c21867a3bc0e05cbce5176" .
+ex:v_D_art3_cpt_inc1_ali1_ite1 olb:hashTexto "b4c8d1b7ed78fe0b1518f18a46b9c2428f1dd321bfc0e10e1e4afd5d7903906e4ad070a5ee12c34dc62b10d0bdb881cf" .
+ex:v_D_art3_cpt_inc1_ali1_ite1_sub1 olb:hashTexto "8cfcd895287f3b6031f390a9c106140e1498c940055677633b3d79cb9d5667dec3cb4fe3b0eafe5f412c653d7d32d3d1" .
 ex:v_D_art1 olb:hashTexto "a60a1f0a5cd0418895cfa4f4b6c3228baf3ea93126206fa3c56f2f4c02196b855177026e923da2d0971139b76690289e" .
 ex:v_D_art2 olb:hashTexto "f6adabdbfb46c0fe62904f278df3ae84f3fa71d67142763af406b8a60d64eedde69f081b2c3b91cf9eeb4666759dac5b" .
 ex:v_art5_ali1_1 olb:hashTexto "3596436d8e35ec47d2ba3989259aaab3aa4792b853397b55287dc971d28a070e89e3fe0752822722f200779ef74a360e" .
+ex:v_art5_ite1_1 olb:hashTexto "5e03e377a468ecdd710efe7a1b7e48e5b81feba92c0ac8e0deb334f8b746fbb5f8bd344562dcf72a69534fc851960aba" .
 ex:v_art5_ali2_1 olb:hashTexto "d4cc80975fada19c64c01aaa2c106fd78a451cc9e8f6e7580dd87f323ae6b9a3bbf2288c9830a969734f73f342eb2e18" .
 ex:v_art5_cpt_1 olb:hashTexto "e716c4bfee9ae0b5067673809dc6781306f1f1ef074d0e59cb6d3648562488ba818fab30ea62eff6ccd3c5b79f0d6698" .
 ex:v_art5_cpt_2 olb:hashTexto "37a89fe35da57db8a2e6e746c75808260fbe4d740c1655c3ecb4ae6cd5e83d2f42787dfbbaa8628b7bea99338f07cb25" .
