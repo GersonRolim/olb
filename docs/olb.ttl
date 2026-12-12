@@ -1,4 +1,5 @@
 # OLB · TBox em OWL 2 · Ontologia da Legislação Brasileira (OLB)
+# v1.1.0 · 12 de dezembro de 2026 (sobre a v1.0 publicada). Nenhuma classe nem propriedade alterada: só a versão e identificadores internos de revisão nos comentários. Os artefatos de código passam a acompanhar o pacote (motor/).
 # v0.16 · 10 de dezembro de 2026 (dados sintéticos e cabeçalhos corrigidos, sobre a v0.15.2 publicada). Nenhuma classe nem propriedade alterada. · Gerson Rolim e Sueli Rolim · documento de trabalho
 # Camada 1 do modelo em três camadas: o que pode existir.
 # Namespace: https://w3id.org/olb# (decisão 5 do plano). Licença: CC BY 4.0. O motor e a gramática são código e estão sob a Apache 2.0.
@@ -15,7 +16,7 @@
 
 <https://w3id.org/olb> a owl:Ontology ;
     rdfs:label "Ontologia da Legislação Brasileira (OLB), TBox"@pt ;
-    owl:versionInfo "1.0" ;
+    owl:versionInfo "1.1.0" ;
     owl:imports <https://w3id.org/olb/vocab> ;
     dcterms:created "2026-10-02"^^xsd:date ;
     dcterms:modified "2026-12-11"^^xsd:date ;
@@ -143,7 +144,7 @@ olb:evidencia a owl:DatatypeProperty ; rdfs:label "evidência"@pt ; rdfs:domain 
 olb:confianca a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:label "confiança"@pt ; rdfs:domain olb:RelacaoNormativa ; rdfs:range xsd:decimal ;
     rdfs:comment "Informação secundária. Nunca aprova nada (Capítulo 23, regra 1)."@pt .
 olb:inicioEfeito a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:label "início de efeito"@pt ; rdfs:domain olb:RelacaoNormativa ; rdfs:range xsd:date .
-# v0.9 · lacunas jurídicas do teste de resistência de 17 de outubro de 2026 (LEX-REV-03)
+# v0.9 · lacunas jurídicas do teste de resistência de 17 de outubro de 2026 (relatório de revisão 03)
 olb:efeitoRetroativo a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:label "efeito retroativo"@pt ; rdfs:domain olb:RelacaoNormativa ; rdfs:range xsd:boolean ;
     rdfs:comment "Verdadeiro quando a relação produz nulidade desde a origem da norma, como a declaração de inconstitucionalidade, salvo modulação (Lei 9.868, art. 27). Dispensa o alerta R37."@pt .
 olb:versaoNula a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:label "versão nula"@pt ; rdfs:domain olb:Versao ; rdfs:range xsd:boolean ;
@@ -209,7 +210,7 @@ olb:clausulaRevogatoria a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:lab
     rdfs:domain olb:Dispositivo ; rdfs:range skos:Concept ;
     rdfs:comment "Marca o dispositivo que contém cláusula de revogação: enumerada (indica o que revoga) ou genérica ('revogam-se as disposições em contrário'). A genérica não indica destino."@pt .
 
-# ============================================================ v0.4 · CAUSA DA PENDÊNCIA (Capítulo 8, seção 8.7; LEX-NT-01)
+# ============================================================ v0.4 · CAUSA DA PENDÊNCIA (Capítulo 8, seção 8.7; nota técnica 01)
 olb:causaPendencia a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:label "causa da pendência"@pt ;
     rdfs:domain olb:ComandoAlteracao ; rdfs:range skos:Concept ;
     rdfs:comment "Por que o comando está pendente: texto anterior ausente, alvo não resolvido, citação incompleta, alvo ambíguo, leitura ambígua ou leitura ambígua por limite. Complementa olb:motivoPendencia, que descreve o caso em texto livre."@pt .

@@ -1,0 +1,21 @@
+// Gramática da OLB v0.1.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0). Licença Apache 2.0 (SPDX: Apache-2.0).
+// Uso sujeito ao arquivo LICENSE. Trechos publicados no livro "Ontologia da Legislação Brasileira" como exemplo.
+// Gramática da OLB-FRAGMENTO · Gramática do texto citado (o bloco entre aspas de um comando de alteração)
+// OLB · v0.1 · Gerson Rolim e Sueli Rolim · documento de trabalho
+// A mesma articulação da Gramática da OLB-ESTRUTURA, mas o fragmento pode começar em qualquer nível
+// (artigo, parágrafo, inciso, alínea ou item). A linha pontilhada (omissis) é uma linha do nó aberto;
+// a materialização a interpreta como "os dispositivos do alvo nesta posição permanecem como estão".
+
+?start: fragmento
+fragmento: OMISSIS* elemento+
+elemento: artigo | paragrafo | inciso | alinea | item | agrupador
+
+agrupador: AGRUP NOME_AGRUP?
+artigo: ART linha* inciso* paragrafo*
+paragrafo: PAR linha* inciso*
+inciso: INC linha* alinea*
+alinea: ALI linha* item*
+item: ITEM linha*
+linha: TEXTO | OMISSIS
+
+%declare AGRUP NOME_AGRUP ART PAR INC ALI ITEM TEXTO OMISSIS

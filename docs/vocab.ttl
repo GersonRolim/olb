@@ -1,4 +1,5 @@
 # OLB · Catálogo de relações normativas e vocabulários controlados
+# Ontologia da Legislação Brasileira (OLB) · v1.1.0 · 12 de dezembro de 2026 (sem alteração de conteúdo, sobre a v1.0)
 # Ontologia da Legislação Brasileira (OLB) · v1.0 · 11 de dezembro de 2026 (sem alteração de conteúdo, sobre a v0.16) (nome de arquivo mantido)
 # Gerson Rolim e Sueli Rolim · documento de trabalho
 # Namespace: https://w3id.org/olb/vocab# (decisão 5 do plano). Licença: CC BY 4.0.
@@ -26,7 +27,7 @@
 
 <https://w3id.org/olb/vocab> a owl:Ontology ;
     rdfs:label "OLB, catálogo de relações e vocabulários controlados"@pt ;
-    owl:versionInfo "1.0" ;
+    owl:versionInfo "1.1.0" ;
     dcterms:created "2026-10-02"^^xsd:date ;
     dcterms:modified "2026-12-11"^^xsd:date ;
     dcterms:creator "Gerson Rolim", "Sueli Rolim" ;
