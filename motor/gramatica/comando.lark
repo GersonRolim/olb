@@ -1,0 +1,75 @@
+// Gramática da OLB v0.1.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0). Licença Apache 2.0 (SPDX: Apache-2.0).
+// Uso sujeito ao arquivo LICENSE. Trechos publicados no livro "Ontologia da Legislação Brasileira" como exemplo.
+// Gramática da OLB-COMANDO · Gramática da frase de comando e da remissão (LC 95/1998, art. 12, a conferir)
+// OLB · v0.1 · Gerson Rolim e Sueli Rolim · documento de trabalho
+// Earley com ambiguidade explícita: quando a frase admite duas leituras, o parser devolve as duas,
+// e o alvo fica "ambíguo", para decisão humana. Sem expressão regular: os terminais usam só literais, faixas e repetições da notação do Lark.
+
+?start: comando
+comando: alteracao | acrescimo | revogacao | revogacao_generica
+
+alteracao: alvos qualificador? VIGORAR_ALT
+acrescimo: alvos qualificador? VIGORAR_ACR tipo rotulos? ":"?
+revogacao: FICA_REVOG alvos "."?
+revogacao_generica: GENERICA "."?
+
+alvos: alvo | lista_alvos | lista_alvos DE norma
+lista_alvos: alvo (SEP_LISTA alvo)+
+alvo: DET? referencia
+referencia: disp (DE DET? disp)* (DE norma)?
+          | norma
+disp: tipo rotulos | CAPUT | PARUNICO
+rotulos: rotulo ((VIRG rotulo)* (E | A_FAIXA) rotulo)?
+rotulo: NUM | ROMANO | LETRA | UNICO
+tipo: ART | PAR | INCISO | ALINEA | ITEM | ANEXO
+norma: ESPECIE NUMERO_DE? NUMERO data? | ESPECIE LETRA_MAI
+data: VIRG? DE_MIN DIA DE_MIN MES DE_MIN ANO | VIRG? DE_MIN ANO
+qualificador: VIRG NA_PARTE DET? SEGUINTES DISPOSITIVOS DE disp VIRG
+
+// Espaço: o conjunto de str.isspace do Python (o mesmo de "espaço" nas demais camadas).
+ESPACO_CHAR: " " | "\t" | "\n" | "\v" | "\f" | "\r" | "\x1c".."\x1f" | "\x85" | "\xa0" | " " | " ".." " | " " | " " | " " | " " | "　"
+ESP: ESPACO_CHAR*
+ESP1: ESPACO_CHAR+
+DIGITO: "0".."9"
+ORDINAL: "º" | "o" | "°"
+SUFIXO: "-" "A".."Z"
+RELA: "I" | "V" | "X" | "L" | "C" | "D" | "M"
+
+VIGORAR_ALT: ("," ESP)? ("passa"i | "passam"i) ESP1 "a"i ESP1 "vigorar"i ESP1 "com"i ESP1 "a"i "s"i? ESP1 "seguinte"i "s"i? ESP1 ("redação"i | "alterações"i) ESP ":"?
+VIGORAR_ACR: ("," ESP)? ("passa"i | "passam"i) ESP1 "a"i ESP1 "vigorar"i ESP1 "acrescid"i ("o"i | "a"i) "s"i? ESP1 ("do"i | "da"i | "dos"i | "das"i) ESP1 "seguinte"i "s"i?
+FICA_REVOG: ("fica"i | "ficam"i) ESP1 "revogad"i ("o"i | "a"i) "s"i?
+GENERICA: ("revogam-se"i | "revogadas"i) ESP1 "as"i ESP1 "disposições"i ESP1 "em"i ESP1 "contr"i ("á"i | "a"i) "rio"i
+NA_PARTE: "na"i ESP1 "parte"i ESP1 "em"i ESP1 "que"i ESP1 "altera"i
+SEGUINTES: "seguinte"i "s"i?
+DISPOSITIVOS: "dispositivo"i "s"i?
+ART.3: "art"i "s"i? "."
+PAR.3: "§" "§"?
+INCISO.3: "inciso"i "s"i?
+ALINEA.3: "alínea"i "s"i?
+ITEM.3: "itens"i | "item"i
+PARUNICO.4: "parágrafo"i ESP1 "único"i
+CAPUT.3: "caput"i
+ANEXO.3: "anexo"i
+ESPECIE.3: "lei"i ESP1 "complementar"i | "lei"i | "decreto-lei"i | "decreto"i | "medida"i ESP1 "provisória"i | "emenda"i ESP1 "constitucional"i
+NUMERO_DE: "n"i ("º" | "o"i | "°")
+NUMERO: DIGITO ~ 1..3 ("." DIGITO ~ 3)+ | DIGITO+
+NUM.2: DIGITO+ ESP ORDINAL? SUFIXO?
+ROMANO.2: RELA+ SUFIXO?
+LETRA: "a".."z" SUFIXO?
+LETRA_MAI: "A".."Z"
+UNICO: "único"i
+DIA: DIGITO ~ 1..2 ORDINAL?
+MES: "janeiro"i | "fevereiro"i | "março"i | "abril"i | "maio"i | "junho"i | "julho"i | "agosto"i | "setembro"i | "outubro"i | "novembro"i | "dezembro"i
+ANO: DIGITO ~ 4
+DE.2: ("do"i | "da"i | "dos"i | "das"i) ESPI
+DE_MIN: "de"i ESPI
+DET: ("o"i | "a"i | "os"i | "as"i) ESPI
+E: "e"i ESPI
+A_FAIXA: "a"i ESPI
+VIRG: ","
+SEP_LISTA: "," | "e"i ESPI
+
+// Espaço que o Lark ignora entre terminais; as palavras curtas (do, de, o, a, e) o levam junto,
+// o que as obriga a terminar em fim de palavra.
+ESPI: (" " | "\t" | "\f" | "\r" | "\n")+
+%ignore ESPI

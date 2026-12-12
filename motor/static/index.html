@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor público de busca da OLB (caso sintético)</title>
+<style>
+:root{--papel:#f7f4ee;--tinta:#1d2733;--suave:#5b6673;--linha:#d9d3c5;--cartao:#fffdf8;--azul:#1f4e79;--azul2:#e6eef6;--ambar:#9a5b00;--ambar2:#fbf0d9;--verde:#2f6b3f;--verde2:#e3f1e6;--verm:#a33a2a;--verm2:#f7e4e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 Georgia,"Times New Roman",serif}
+header{background:var(--tinta);color:#f4efe4;padding:14px 28px;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+header h1{margin:0;font-size:20px;font-weight:600;letter-spacing:.2px}
+header span{font:13px/1.3 system-ui,sans-serif;opacity:.8}
+.faixa{background:var(--ambar2);color:var(--ambar);font:13px system-ui,sans-serif;padding:7px 28px;border-bottom:1px solid #ecd9a8}
+nav{display:flex;gap:2px;padding:0 28px;border-bottom:1px solid var(--linha);background:var(--cartao);flex-wrap:wrap}
+nav button{font:14px system-ui,sans-serif;background:none;border:0;border-bottom:3px solid transparent;padding:12px 16px;cursor:pointer;color:var(--suave)}
+nav button[aria-selected=true]{color:var(--azul);border-bottom-color:var(--azul);font-weight:600}
+main{max-width:1060px;margin:0 auto;padding:22px 28px 60px}
+.linha{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:16px}
+label{font:12px system-ui,sans-serif;color:var(--suave);display:block;margin-bottom:3px}
+input,textarea,select{font:15px system-ui,sans-serif;padding:9px 11px;border:1px solid var(--linha);border-radius:6px;background:#fff;color:var(--tinta)}
+input[type=text]{min-width:420px}textarea{width:100%;min-height:96px;font-family:Georgia,serif}
+button.pri{font:600 14px system-ui,sans-serif;background:var(--azul);color:#fff;border:0;border-radius:6px;padding:10px 18px;cursor:pointer}
+button.sec{font:13px system-ui,sans-serif;background:#fff;color:var(--azul);border:1px solid var(--azul);border-radius:6px;padding:7px 12px;cursor:pointer}
+.cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:8px;padding:14px 18px;margin:12px 0}
+.cartao h3{margin:0 0 4px;font-size:17px}
+.meta{font:12.5px system-ui,sans-serif;color:var(--suave)}
+.texto{font-size:16px;margin:8px 0;padding:8px 12px;border-left:3px solid var(--azul);background:var(--azul2)}
+.selo{display:inline-block;font:600 11.5px system-ui,sans-serif;padding:2px 8px;border-radius:10px;margin-right:6px}
+.ok{background:var(--verde2);color:var(--verde)}.aviso{background:var(--ambar2);color:var(--ambar)}.perigo{background:var(--verm2);color:var(--verm)}.neutro{background:var(--azul2);color:var(--azul)}
+.trilha{counter-reset:p;list-style:none;padding:0;margin:8px 0 0}
+.trilha li{counter-increment:p;position:relative;padding:8px 10px 8px 46px;border-left:2px solid var(--linha);margin-left:14px;font:14px/1.4 system-ui,sans-serif}
+.trilha li::before{content:counter(p);position:absolute;left:-15px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--tinta);color:#fff;text-align:center;line-height:26px;font-weight:600;font-size:13px}
+.trilha .banco{font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.6px;margin-right:6px}
+.banco.vetor{color:#7a3f98}.banco.grafo{color:var(--azul)}.banco.relacional{color:var(--verde)}
+.mono{font:12px ui-monospace,Menlo,monospace;color:var(--suave)}
+table{border-collapse:collapse;width:100%;font:14px system-ui,sans-serif}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--linha);vertical-align:top}th{color:var(--suave);font-weight:600;font-size:12px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:820px){.tres{grid-template-columns:1fr}input[type=text]{min-width:260px}}
+.num{font:700 28px system-ui,sans-serif;color:var(--azul)}
+.rodape{margin-top:30px;font:13px system-ui,sans-serif;color:var(--suave);border-top:1px solid var(--linha);padding-top:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Motor público de busca da OLB</h1><span>Implementação de referência do livro "Do Barro ao Significado"</span></header>
+<div class="faixa">Caso sintético: normas, decisões, números e datas inventados. Informação, não parecer.</div>
+<nav role="tablist">
+ <button role="tab" aria-selected="true" data-aba="busca">Busca</button>
+ <button role="tab" aria-selected="false" data-aba="citador">Citador</button>
+ <button role="tab" aria-selected="false" data-aba="prec">Precedentes</button>
+ <button role="tab" aria-selected="false" data-aba="fila">Fila de revisão</button>
+ <button role="tab" aria-selected="false" data-aba="painel">Painel dos três bancos</button>
+ <button role="tab" aria-selected="false" data-aba="regras">Regras</button>
+</nav>
+<main>
+<section id="busca">
+ <div class="linha">
+  <div><label for="q">Pergunta</label><input type="text" id="q" value="validade do registro de embarcação de recreio"></div>
+  <div><label for="dq">Data de referência</label><input type="date" id="dq" value="2024-01-10"></div>
+  <button class="pri" id="bBuscar">Buscar</button>
+ </div>
+ <div id="saidaBusca"></div>
+</section>
+<section id="citador" hidden>
+ <label for="txt">Cole a citação (dispositivo entre aspas e/ou decisão)</label>
+ <textarea id="txt">Nos termos do art. 5º da Lei nº 99.001, “O registro terá validade de cinco anos, contados da data de sua emissão.” (Acórdão sintético 1/2020).</textarea>
+ <div class="linha" style="margin-top:10px"><div><label for="dc">Data de referência</label><input type="date" id="dc" value="2024-01-10"></div><button class="pri" id="bCitar">Conferir</button></div>
+ <div id="saidaCitador"></div>
+</section>
+<section id="prec" hidden>
+ <div class="linha"><div><label for="dp">Data de referência</label><input type="date" id="dp" value="2024-01-10"></div><button class="pri" id="bPrec">Atualizar</button></div>
+ <div id="saidaPrec"></div>
+</section>
+<section id="fila" hidden><div id="saidaFila"></div></section>
+<section id="painel" hidden><div id="saidaPainel"></div></section>
+<section id="regras" hidden>
+ <div id="saidaRegras"></div>
+ <h2 style="font-size:18px;margin:24px 0 6px">Consulta online sobre a execução antecipada</h2>
+ <div class="linha"><div><label for="rd">Dispositivo</label><input type="text" id="rd" style="min-width:260px" value="L99001:art5"></div><div><label for="rdata">Data</label><input type="date" id="rdata" value="2024-01-10"></div><button class="pri" id="bRegra">Qual redação vigora?</button><button class="sec" id="bReexec">Reexecutar as regras agora</button></div>
+ <div id="saidaRegra"></div>
+</section>
+<div class="rodape">Motor da OLB v1.1.0 · caso sintético · o vetor encontra, o grafo filtra e liga, o relacional prova. Nenhum modelo foi treinado: o pipeline é determinístico.</div>
+</main>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s==null?'':s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;');
+const selo=(t,c)=>`<span class="selo ${c}">${esc(t)}</span>`;
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==b.dataset.aba);
+  if(b.dataset.aba==='prec')prec(); if(b.dataset.aba==='fila')fila(); if(b.dataset.aba==='painel')painel(); if(b.dataset.aba==='regras')regras();
+});
+async function api(u,o){if(window.OLB_LOCAL)return window.OLB_LOCAL(u,o);const r=await fetch(u,o);return r.json()}
+const estadoSelo=e=>selo(e,{canonica:'ok',declarada:'neutro',proposta:'aviso'}[e]||'neutro');
+async function buscar(){
+  const j=await api('/api/buscar?k=5&q='+encodeURIComponent($('#q').value)+'&data='+$('#dq').value);
+  let h=`<div class="cartao"><h3>Trilha dos saltos</h3><ol class="trilha">`+j.passos.map(p=>`<li><span class="banco ${p.banco}">${p.banco}</span>${esc(p.operacao)}<br><span class="meta">${esc(p.entrada)} → ${esc(p.saida)}</span>${(p.itens||[]).filter(i=>i.motivo).map(i=>`<div class="meta">descartada: ${esc(i.id)} (${esc(i.motivo)})</div>`).join('')}</li>`).join('')+`</ol></div>`;
+  h+=`<h2 style="font-size:18px;margin:22px 0 4px">Respostas vigentes em ${esc(j.data)}</h2>`;
+  j.resultados.forEach(r=>{
+    h+=`<div class="cartao"><h3>${esc(r.rotulo)}</h3><div class="meta">vigência ${esc(r.vigencia.inicio)} a ${esc(r.vigencia.fim||'em aberto')} · similaridade ${r.score} · hash ${esc(r.hash)}… ${r.hash_confere?selo('hash confere','ok'):selo('hash diverge','perigo')}</div>
+     <div class="texto">${esc(r.texto)}</div>`;
+    r.ligacoes.forEach(l=>h+=`<div class="meta">${selo(l.tipo,'neutro')}${esc(l.origem)} → ${esc(l.destino)} ${estadoSelo(l.estado)}</div>`);
+    r.regulamento.forEach(l=>h+=`<div class="meta">${selo(l.tipo,l.estado==='proposta'?'aviso':'neutro')}${esc(l.origem)} → ${esc(l.destino)} ${estadoSelo(l.estado)}${l.evidencia?'':''}</div>`);
+    r.decisoes.forEach(d=>h+=`<div class="meta">${selo('decisão','neutro')}${esc(d.rotulo)}, ${esc(d.forca||'')}${d.alerta?' '+selo('R82 · redação superada','perigo'):''}</div>`);
+    h+=`</div>`;});
+  $('#saidaBusca').innerHTML=h+`<div class="meta">${esc(j.aviso)}</div>`;
+}
+async function citar(){
+  const j=await api('/api/citador',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({texto:$('#txt').value,data:$('#dc').value})});
+  const cor={'confere':'ok','redação superada':'perigo','não confere':'perigo','localizada':'neutro','não localizada':'aviso','sem trecho':'aviso'};
+  $('#saidaCitador').innerHTML=(j.achados.length?j.achados.map(a=>`<div class="cartao"><h3>${esc(a.citacao)} ${selo(a.situacao,a.alerta?'perigo':(cor[a.situacao]||'neutro'))}</h3>${a.trecho_citado?`<div class="texto">${esc(a.trecho_citado)}</div>`:''}<div class="meta">${esc(a.detalhe)}</div></div>`).join(''):'<div class="cartao">Nenhuma citação reconhecida no texto.</div>')+`<div class="meta">${esc(j.aviso)}</div>`;
+}
+async function prec(){
+  const j=await api('/api/precedentes?data='+$('#dp').value);
+  $('#saidaPrec').innerHTML=j.decisoes.map(d=>`<div class="cartao"><h3>${esc(d.rotulo)}</h3><div class="meta">${esc(d.identificador)} · julgamento ${esc(d.data_julgamento)} · ${selo(d.forca||'','neutro')}${d.fundamento_forca?esc(d.fundamento_forca):''}</div>
+   ${d.tese?`<div class="texto"><b>Tese.</b> ${esc(d.tese)}</div>`:''}
+   ${d.interpreta.map(i=>`<div class="meta">Interpreta ${esc(i.dispositivo)}, redação de ${esc(i.vigencia_interpretada[0])} a ${esc(i.vigencia_interpretada[1]||'em aberto')}: “${esc(i.redacao_interpretada)}” ${i.superada?selo('R82 · redação superada','perigo')+'<br>Hoje vale: “'+esc(i.redacao_atual)+'”':selo('redação vigente','ok')}</div>`).join('')}
+   ${d.relacoes_entre_decisoes.map(r=>`<div class="meta">${selo(r.tipo,'aviso')}${esc(r.sentido)} ${esc(r.outra)} ${estadoSelo(r.estado)} confiança ${r.confianca}</div>`).join('')}</div>`).join('')+`<div class="meta">${esc(j.aviso)}</div>`;
+}
+async function fila(){
+  const j=await api('/api/fila');
+  let h=`<div class="meta">Cadeia de hashes: ${j.cadeia.integra?selo('íntegra, '+j.cadeia.elos+' elos','ok'):selo('rompida','perigo')}</div>`;
+  h+=j.pendentes.length?j.pendentes.map(p=>`<div class="cartao"><h3>${esc(p.tipo)}: ${esc(p.origem)} → ${esc(p.destino)}</h3><div class="meta">${estadoSelo(p.estado)}${selo(p.camada,'neutro')}confiança ${p.confianca}</div>${p.evidencia?`<div class="texto">${esc(p.evidencia)}</div>`:''}<div class="meta">${esc(p.fundamento)}</div>
+   <div class="linha" style="margin-top:8px"><div><label>Autor</label><input type="text" style="min-width:150px" value="Revisora A" id="a_${esc(p.id)}"></div><div><label>Cargo</label><input type="text" style="min-width:150px" value="Procuradora (sintética)" id="c_${esc(p.id)}"></div><div style="flex:1"><label>Justificativa (obrigatória)</label><input type="text" style="width:100%" id="j_${esc(p.id)}"></div>
+   <button class="sec" onclick="decidir('${esc(p.id)}','aprovada')">Aprovar</button><button class="sec" onclick="decidir('${esc(p.id)}','rejeitada')">Rejeitar</button></div></div>`).join(''):'<div class="cartao">Nenhuma proposta à espera de decisão.</div>';
+  h+=`<h2 style="font-size:18px;margin:22px 0 4px">Decisões registradas</h2>`+(j.historico.length?`<table><tr><th>#</th><th>Relação</th><th>Resultado</th><th>Autor</th><th>Hash</th></tr>`+j.historico.map(d=>`<tr><td>${d.id}</td><td>${esc(d.relacao_id)}</td><td>${esc(d.resultado)}</td><td>${esc(d.autor)}, ${esc(d.cargo)}<br><span class="meta">${esc(d.justificativa)}</span></td><td class="mono">${esc(d.hash_decisao.slice(0,14))}…<br>ant. ${esc(d.hash_anterior.slice(0,14))}…</td></tr>`).join('')+`</table>`:'<div class="meta">Nenhuma ainda.</div>');
+  $('#saidaFila').innerHTML=h;
+}
+async function decidir(id,res){
+  const r=await api('/api/decidir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({relacao_id:id,autor:document.getElementById('a_'+id).value,cargo:document.getElementById('c_'+id).value,justificativa:document.getElementById('j_'+id).value,resultado:res})});
+  if(r.erro){alert(r.erro)}else fila();
+}
+async function painel(){
+  const j=await api('/api/estado'),r=j.relacional;
+  const n=(v,t)=>`<div class="cartao"><div class="num">${v}</div><div class="meta">${t}</div></div>`;
+  $('#saidaPainel').innerHTML=`<div class="tres">
+   <div><h3>Relacional</h3>${n(r.normas,'normas')}${n(r.dispositivos,'dispositivos')}${n(r.versoes,'versões')}${n(r.relacoes,'relações')}${n(r.decisoes_judiciais,'decisões judiciais')}</div>
+   <div><h3>Grafo</h3>${n(j.grafo.triplas,'triplas')}${n(j.grafo.versoes,'nós de versão')}${n(j.grafo.relacoes,'relações reificadas')}<div class="cartao"><div class="meta">Avisos SHACL</div>${j.grafo.avisos_shacl.map(a=>selo(a.regra,'aviso')).join('')||'nenhum'}</div></div>
+   <div><h3>Vetor</h3>${n(j.vetor.vetores,'vetores (um por versão)')}${n(j.vetor.dimensao,'dimensões')}<div class="cartao"><div class="meta">Modelo</div><div class="mono">${esc(j.vetor.modelo)}</div></div></div></div>
+   <h2 style="font-size:18px;margin:24px 0 6px">Verificação de consistência entre os três bancos</h2><table><tr><th>Teste</th><th>Esperado</th><th>Obtido</th><th></th></tr>${j.verificacoes.map(v=>`<tr><td>${esc(v.teste)}</td><td>${esc(v.esperado)}</td><td>${esc(v.obtido)}</td><td>${v.ok?selo('ok','ok'):selo('falha','perigo')}</td></tr>`).join('')}</table>
+   <h2 style="font-size:18px;margin:24px 0 6px">Registro da ingestão</h2><table><tr><th>Norma</th><th>Etapa</th><th>Resultado</th><th>Detalhe</th></tr>${j.log.map(l=>`<tr><td>${esc(l.norma_id||'')}</td><td>${esc(l.etapa)}</td><td>${esc(l.resultado)}</td><td class="meta">${esc(l.detalhe)}</td></tr>`).join('')}</table>`;
+}
+async function regras(){
+  const j=await api('/api/regras'),r=j.resumo;
+  const linhas=Object.entries(j.por_regra).map(([n,x])=>`<tr><td>${esc(n)}</td><td>${esc(x.severidade)}</td><td>${x.resultado==='ok'?selo('ok','ok'):selo(x.resultado,x.resultado==='Warning'?'aviso':'perigo')}</td><td class="meta">${esc(x.focos.join(', '))}</td></tr>`).join('');
+  $('#saidaRegras').innerHTML=`<div class="cartao"><h3>Execução antecipada das regras ${r.atualizada?selo('atualizada','ok'):selo('desatualizada','perigo')}</h3>
+   <div class="meta">Origem da resposta: ${esc(j.origem)} · gerada em ${esc(r.gerado_em)} (${esc(r.motivo)}) · impressão digital das entradas ${esc(r.impressao_digital)}…</div>
+   <div class="meta">${esc(r.regras_declaradas)} regras declaradas · ${esc(r.violacoes)} violações · ${j.avisos.length} aviso(s) · custo da execução antecipada ${esc(r.custo_execucao_antecipada_ms)} ms · custo de conferir se está atualizada ${esc(r.custo_conferir_atualidade_ms)} ms</div>
+   <div class="meta">O que depende só do conhecimento é calculado antes e fica materializado. O que depende da data ou da pergunta é decidido na consulta, comparando a data com datas já materializadas. Conhecer não é autorizar: nenhuma regra executa ação.</div></div>
+   <table><tr><th>Regra</th><th>Severidade</th><th>Resultado</th><th>Foco</th></tr>${linhas}</table>`;
+}
+async function regra(){
+  const j=await api('/api/regras/vigente?did='+encodeURIComponent($('#rd').value)+'&data='+$('#rdata').value);
+  $('#saidaRegra').innerHTML=j.versao?`<div class="cartao"><h3>${esc(j.did)} em ${esc(j.data)}</h3><div class="meta">${esc(j.versao)} · vigência ${esc(j.inicio)} a ${esc(j.fim||'em aberto')} · origem: ${selo(j.origem,j.origem==='antecipada'?'ok':'aviso')}</div><div class="texto">${esc(j.texto)}</div></div>`:`<div class="cartao">Nenhuma redação vigente nessa data. Origem: ${esc(j.origem)}</div>`;
+}
+async function reexecutar(){
+  const j=await api('/api/regras/reexecutar',{method:'POST'});
+  if(j.indisponivel){alert(j.indisponivel)}else regras();
+}
+$('#bRegra').onclick=regra;$('#bReexec').onclick=reexecutar;
+$('#bBuscar').onclick=buscar;$('#bCitar').onclick=citar;$('#bPrec').onclick=prec;
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')buscar()});
+buscar();
+</script>
+</body>
+</html>

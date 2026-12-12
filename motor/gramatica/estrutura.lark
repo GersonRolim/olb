@@ -1,0 +1,27 @@
+// Gramática da OLB v0.1.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0). Licença Apache 2.0 (SPDX: Apache-2.0).
+// Uso sujeito ao arquivo LICENSE. Trechos publicados no livro "Ontologia da Legislação Brasileira" como exemplo.
+// Gramática da OLB-ESTRUTURA · Gramática de referência da articulação normativa brasileira
+// OLB · v0.1 · Gerson Rolim e Sueli Rolim · documento de trabalho
+// Opera sobre a sequência de linhas já classificadas pelo léxico (leitura.py): cada terminal é uma linha.
+// Deriva da Lei Complementar nº 95/1998, art. 10 (a conferir): o artigo se desdobra em caput e parágrafos;
+// caput e parágrafos em incisos; incisos em alíneas; alíneas em itens. LALR(1), sem ambiguidade.
+// Perfil flexível: aceita alínea direto no artigo (acervo antigo) e o registra como desvio da LC 95.
+
+?start: norma
+
+norma: preambulo? corpo fecho?
+preambulo: EPIGRAFE linha* (PREAMBULO linha*)?
+corpo: (agrupador | artigo)+
+agrupador: AGRUP NOME_AGRUP?
+
+artigo: ART linha* (inciso+ | alinea_direta+)? paragrafo*
+paragrafo: PAR linha* inciso*
+inciso: INC linha* alinea*
+alinea: ALI linha* item*
+alinea_direta: ALI linha* item*
+item: ITEM linha*
+
+linha: TEXTO | CITACAO | OMISSIS
+fecho: FECHO linha*
+
+%declare EPIGRAFE PREAMBULO AGRUP NOME_AGRUP ART PAR INC ALI ITEM TEXTO CITACAO OMISSIS FECHO

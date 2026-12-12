@@ -1,0 +1,555 @@
+{
+ "comandos": [
+  [
+   "O art. 5º da Lei nº 99.001, de 12 de maio de 2015, passa a vigorar com a seguinte redação:",
+   {
+    "status": "reconhecido",
+    "verbo": "dá nova redação",
+    "alvos": [
+     {
+      "caminho": [
+       {
+        "tipo": "art",
+        "rotulos": [
+         "5"
+        ]
+       }
+      ],
+      "norma": {
+       "especie": "Lei",
+       "numero": "99.001",
+       "ano": "2015"
+      }
+     }
+    ],
+    "qualificador": null
+   }
+  ],
+  [
+   "A Lei nº 99.001, de 12 de maio de 2015, passa a vigorar com as seguintes alterações:",
+   {
+    "status": "reconhecido",
+    "verbo": "dá nova redação",
+    "alvos": [
+     {
+      "caminho": [],
+      "norma": {
+       "especie": "Lei",
+       "numero": "99.001",
+       "ano": "2015"
+      }
+     }
+    ],
+    "qualificador": null
+   }
+  ],
+  [
+   "O art. 3º da Lei nº 99.004, de 29 de janeiro de 2019, passa a vigorar acrescido do seguinte § 4º:",
+   {
+    "status": "reconhecido",
+    "verbo": "acrescenta",
+    "alvos": [
+     {
+      "caminho": [
+       {
+        "tipo": "art",
+        "rotulos": [
+         "3"
+        ]
+       }
+      ],
+      "norma": {
+       "especie": "Lei",
+       "numero": "99.004",
+       "ano": "2019"
+      }
+     }
+    ],
+    "qualificador": null
+   }
+  ],
+  [
+   "Ficam revogados os incisos II e IV do § 1º do art. 7º da Lei nº 99.005, de 10 de janeiro de 2020.",
+   {
+    "status": "reconhecido",
+    "verbo": "revoga",
+    "alvos": [
+     {
+      "caminho": [
+       {
+        "tipo": "art",
+        "rotulos": [
+         "7"
+        ]
+       },
+       {
+        "tipo": "par",
+        "rotulos": [
+         "1"
+        ]
+       },
+       {
+        "tipo": "inc",
+        "rotulos": [
+         "ii",
+         "iv"
+        ]
+       }
+      ],
+      "norma": {
+       "especie": "Lei",
+       "numero": "99.005",
+       "ano": "2020"
+      }
+     }
+    ],
+    "qualificador": null
+   }
+  ],
+  [
+   "Fica revogado o parágrafo único do art. 12 do Decreto nº 99.006, de 1º de novembro de 2021.",
+   {
+    "status": "reconhecido",
+    "verbo": "revoga",
+    "alvos": [
+     {
+      "caminho": [
+       {
+        "tipo": "art",
+        "rotulos": [
+         "12"
+        ]
+       },
+       {
+        "tipo": "par",
+        "rotulos": [
+         "1u"
+        ]
+       }
+      ],
+      "norma": {
+       "especie": "Decreto",
+       "numero": "99.006",
+       "ano": "2021"
+      }
+     }
+    ],
+    "qualificador": null
+   }
+  ],
+  [
+   "Os arts. 4º a 7º da Lei Complementar nº 99.007, de 26 de fevereiro de 2022, passam a vigorar com a seguinte redação:",
+   {
+    "status": "reconhecido",
+    "verbo": "dá nova redação",
+    "alvos": [
+     {
+      "caminho": [
+       {
+        "tipo": "art",
+        "rotulos": [
+         "4",
+         "5",
+         "6",
+         "7"
+        ]
+       }
+      ],
+      "norma": {
+       "especie": "Lei Complementar",
+       "numero": "99.007",
+       "ano": "2022"
+      }
+     }
+    ],
+    "qualificador": null
+   }
+  ],
+  [
+   "O inciso III do caput do art. 2º da Lei nº 99.008, de 1º de abril de 2023, passa a vigorar com a seguinte redação:",
+   {
+    "status": "reconhecido",
+    "verbo": "dá nova redação",
+    "alvos": [
+     {
+      "caminho": [
+       {
+        "tipo": "art",
+        "rotulos": [
+         "2"
+        ]
+       },
+       {
+        "tipo": "cpt",
+        "rotulos": []
+       },
+       {
+        "tipo": "inc",
+        "rotulos": [
+         "iii"
+        ]
+       }
+      ],
+      "norma": {
+       "especie": "Lei",
+       "numero": "99.008",
+       "ano": "2023"
+      }
+     }
+    ],
+    "qualificador": null
+   }
+  ],
+  [
+   "A alínea b do inciso I do art. 9º passa a vigorar com a seguinte redação:",
+   {
+    "status": "reconhecido",
+    "verbo": "dá nova redação",
+    "alvos": [
+     {
+      "caminho": [
+       {
+        "tipo": "art",
+        "rotulos": [
+         "9"
+        ]
+       },
+       {
+        "tipo": "inc",
+        "rotulos": [
+         "i"
+        ]
+       },
+       {
+        "tipo": "ali",
+        "rotulos": [
+         "b"
+        ]
+       }
+      ],
+      "norma": null
+     }
+    ],
+    "qualificador": null
+   }
+  ],
+  [
+   "O art. 4º do Decreto nº 99.009, de 2024, na parte em que altera os seguintes dispositivos do Anexo I, passa a vigorar com a seguinte redação:",
+   {
+    "status": "reconhecido",
+    "verbo": "dá nova redação",
+    "alvos": [
+     {
+      "caminho": [
+       {
+        "tipo": "art",
+        "rotulos": [
+         "4"
+        ]
+       }
+      ],
+      "norma": {
+       "especie": "Decreto",
+       "numero": "99.009",
+       "ano": "2024"
+      }
+     }
+    ],
+    "qualificador": ", na parte em que altera os seguintes dispositivos do Anexo I ,"
+   }
+  ],
+  [
+   "Revogam-se as disposições em contrario.",
+   {
+    "status": "reconhecido",
+    "verbo": "revogação genérica",
+    "alvos": [],
+    "nota": "sem destino: nenhuma relação declarada nasce dela (R53)"
+   }
+  ],
+  [
+   "Ficam revogados o inciso I do § 2º e o art. 5º da Lei nº 99.010, de 2025.",
+   {
+    "status": "ambíguo",
+    "leituras": 2
+   }
+  ]
+ ],
+ "materializacao": {
+  "frase": "O art. 5º da Lei nº 99.001, de 12 de maio de 2015, passa a vigorar com a seguinte redação:",
+  "comando": {
+   "status": "reconhecido",
+   "verbo": "dá nova redação",
+   "alvos": [
+    {
+     "caminho": [
+      {
+       "tipo": "art",
+       "rotulos": [
+        "5"
+       ]
+      }
+     ],
+     "norma": {
+      "especie": "Lei",
+      "numero": "99.001",
+      "ano": "2015"
+     }
+    }
+   ],
+   "qualificador": null
+  },
+  "fragmento": [
+   [
+    "art5",
+    "O registro terá validade de oito anos, contados da data de sua emissão.",
+    true
+   ],
+   [
+    "art5_par3",
+    "A renovação será requerida com antecedência de sessenta dias.",
+    false
+   ]
+  ],
+  "operacoes": [
+   [
+    "substitui",
+    "art5",
+    "O registro terá validade de cinco anos, contados da data de sua emissão.",
+    "O registro terá validade de oito anos, contados da data de sua emissão."
+   ],
+   [
+    "substitui",
+    "art5_par3",
+    "A renovação será requerida com antecedência de trinta dias.",
+    "A renovação será requerida com antecedência de sessenta dias."
+   ]
+  ],
+  "literal": true
+ },
+ "invariantes": [
+  [
+   "lei-99001",
+   23,
+   23,
+   true
+  ],
+  [
+   "lei-99002",
+   9,
+   9,
+   true
+  ],
+  [
+   "lei-3353-1888",
+   6,
+   6,
+   true
+  ],
+  [
+   "acervo-antigo-sintetico",
+   9,
+   9,
+   true
+  ]
+ ],
+ "arvores": {
+  "lei-99001": [
+   [
+    "agrup",
+    "agrupador",
+    "CAPÍTULO I DAS DISPOSIÇÕES GERAIS",
+    [],
+    0
+   ],
+   [
+    "art1",
+    "artigo",
+    "Para os fins desta Lei, considera-se:",
+    [],
+    0
+   ],
+   [
+    "art1_cpt_inc1",
+    "inciso",
+    "registro: o ato que inscreve a pessoa no cadastro;",
+    [],
+    0
+   ],
+   [
+    "art1_cpt_inc2",
+    "inciso",
+    "cadastro: o conjunto de registros, que compreende:",
+    [],
+    0
+   ],
+   [
+    "art1_cpt_inc2_ali1",
+    "alinea",
+    "os dados de identificação;",
+    [],
+    0
+   ],
+   [
+    "art1_cpt_inc2_ali2",
+    "alinea",
+    "os dados de contato, a saber:",
+    [],
+    0
+   ],
+   [
+    "art1_cpt_inc2_ali2_ite1",
+    "item",
+    "endereço eletrônico;",
+    [],
+    0
+   ],
+   [
+    "art1_cpt_inc2_ali2_ite2",
+    "item",
+    "telefone;",
+    [],
+    0
+   ],
+   [
+    "art1_cpt_inc3",
+    "inciso",
+    "órgão competente: a unidade designada em regulamento.",
+    [],
+    0
+   ],
+   [
+    "art1_par1u",
+    "paragrafo",
+    "O disposto neste artigo aplica-se, no que couber, ao art. 5º desta Lei",
+    [],
+    0
+   ],
+   [
+    "agrup",
+    "agrupador",
+    "CAPÍTULO II DO REGISTRO",
+    [],
+    0
+   ],
+   [
+    "art5",
+    "artigo",
+    "O registro terá validade de cinco anos, contados da data de sua emissã",
+    [],
+    0
+   ],
+   [
+    "art5_par1",
+    "paragrafo",
+    "O registro será emitido pelo órgão competente.",
+    [],
+    0
+   ],
+   [
+    "art5_par2",
+    "paragrafo",
+    "O registro poderá ser consultado por qualquer pessoa, nos termos do ar",
+    [],
+    0
+   ],
+   [
+    "art5_par3",
+    "paragrafo",
+    "A renovação será requerida com antecedência de trinta dias.",
+    [],
+    0
+   ],
+   [
+    "art6",
+    "artigo",
+    "Esta Lei entra em vigor na data de sua publicação.",
+    [],
+    0
+   ]
+  ],
+  "lei-99002": [
+   [
+    "art1",
+    "artigo",
+    "O art. 5º da Lei nº 99.001, de 12 de maio de 2015, passa a vigorar com",
+    [],
+    1
+   ],
+   [
+    "art2",
+    "artigo",
+    "Esta Lei entra em vigor após decorridos noventa dias de sua publicação",
+    [],
+    0
+   ]
+  ],
+  "lei-3353-1888": [
+   [
+    "art1",
+    "artigo",
+    "E' declarada extincta, desde a data desta Lei, a escravidão no Brazil.",
+    [
+     "ordinal com ponto (grafia anterior às reformas)"
+    ],
+    0
+   ],
+   [
+    "art2",
+    "artigo",
+    "Revogam-se as disposições em contrario.",
+    [
+     "ordinal com ponto (grafia anterior às reformas)"
+    ],
+    0
+   ]
+  ],
+  "acervo-antigo-sintetico": [
+   [
+    "art3",
+    "artigo",
+    "São deveres do titular:",
+    [
+     "traço depois do rótulo (técnica anterior à LC 95)"
+    ],
+    0
+   ],
+   [
+    "art3_cpt_ali1",
+    "alinea_direta",
+    "manter os dados atualizados;",
+    [
+     "alínea direto no artigo, sem inciso (desvio da LC 95)"
+    ],
+    0
+   ],
+   [
+    "art3_cpt_ali2",
+    "alinea_direta",
+    "comunicar a perda do registro.",
+    [
+     "alínea direto no artigo, sem inciso (desvio da LC 95)"
+    ],
+    0
+   ],
+   [
+    "art3_par1u",
+    "paragrafo",
+    "O descumprimento sujeita o titular às sanções do regulamento.",
+    [
+     "\"§ único\" no lugar de \"Parágrafo único\""
+    ],
+    0
+   ],
+   [
+    "art4-O",
+    "artigo",
+    "O registro é gratuito.",
+    [
+     "sufixo \"-O\": ordinal ou letra? decisão humana"
+    ],
+    0
+   ]
+  ]
+ }
+}

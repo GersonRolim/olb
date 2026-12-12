@@ -8,9 +8,9 @@ A divisão segue a origem do material: o que os autores escreveram, o que o Esta
 
 | Origem | Conteúdo | Licença | Texto |
 |---|---|---|---|
-| Escrito pelos autores | Ontologia, catálogo e regras: `docs/olb.ttl`, `docs/vocab.ttl`, `docs/shapes.ttl`. Dados sintéticos: `docs/caso.ttl`, `docs/comunidades.ttl`, `docs/decisoes-judiciais.ttl`, `docs/testes-negativos.ttl`, `docs/testes-hierarquia-infralegal.ttl` | CC BY 4.0 (atribuição) | https://creativecommons.org/licenses/by/4.0/legalcode.pt |
+| Escrito pelos autores | Ontologia, catálogo e regras: `docs/olb.ttl`, `docs/vocab.ttl`, `docs/shapes.ttl`. Dados sintéticos: `docs/caso.ttl`, `docs/grafo-projetado.ttl`, `docs/comunidades.ttl`, `docs/decisoes-judiciais.ttl`, `docs/testes-negativos.ttl`, `docs/testes-hierarquia-infralegal.ttl` | CC BY 4.0 (atribuição) | https://creativecommons.org/licenses/by/4.0/legalcode.pt |
 | Fatos sobre atos oficiais | `docs/linhagem-constitucional.ttl`, `docs/marcos-historicos.ttl`, `docs/producao-da-norma.ttl`, `docs/hierarquia-infralegal.ttl` | CC0 1.0 (domínio público, sem exigência de atribuição) | https://creativecommons.org/publicdomain/zero/1.0/legalcode.pt |
-| Código | Scripts e motor, quando publicados neste repositório | Apache 2.0 (texto completo abaixo) | https://www.apache.org/licenses/LICENSE-2.0 |
+| Código | O motor e a gramática (`motor/`), os scripts (`tools/`) e o adaptador da demonstração (`docs/demo/adaptador.js`, `docs/demo/index.html`) | Apache 2.0 (texto completo abaixo) | https://www.apache.org/licenses/LICENSE-2.0 |
 
 ## Por que os dados reais estão em CC0
 

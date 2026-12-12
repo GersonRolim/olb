@@ -1,0 +1,6 @@
+flask>=3.0
+lark>=1.1
+rdflib>=7.0
+pyshacl>=0.26
+numpy>=1.26
+playwright>=1.45   # só para capturar as telas (telas.py)

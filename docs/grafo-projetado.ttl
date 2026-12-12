@@ -1,0 +1,487 @@
+# OLB · grafo projetado do caso sintético pelo motor (v1.1.0), 12 de dezembro de 2026.
+# Gerado por motor/exportar_demo.py a partir do banco relacional do caso. É a ABox que o motor valida com shapes.ttl:
+# 0 violações e 1 aviso (R82, o alerta que o livro mostra de propósito).
+# CASO SINTÉTICO: normas, números, textos, datas e pessoas inventados. Licença: CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+
+@prefix dj: <https://w3id.org/olb/decisoes#> .
+@prefix ex: <https://w3id.org/olb/caso#> .
+@prefix olb: <https://w3id.org/olb#> .
+@prefix olbv: <https://w3id.org/olb/vocab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:R_Ac1_art5 a olb:RelacaoNormativa ;
+    olb:camadaOrigem olbv:camadaDeclarada ;
+    olb:destino ex:L99001_art5_cpt ;
+    olb:estado olbv:declarada ;
+    olb:fundamentoLegal "Ementa do Acórdão 1/2020 (sintético)" ;
+    olb:origem dj:Ac1 ;
+    olb:tipoRelacao olbv:interpreta ;
+    olb:versaoInterpretada ex:v_L99001_art5_2015-05-12 .
+
+ex:R_Ac2_art5 a olb:RelacaoNormativa ;
+    olb:camadaOrigem olbv:camadaDeclarada ;
+    olb:destino ex:L99001_art5_cpt ;
+    olb:estado olbv:declarada ;
+    olb:fundamentoLegal "Ementa do Acórdão 2/2023 (sintético)" ;
+    olb:origem dj:Ac2 ;
+    olb:tipoRelacao olbv:interpreta ;
+    olb:versaoInterpretada ex:v_L99001_art5_2022-09-18 .
+
+ex:R_Ac3_Ac1_supera a olb:RelacaoNormativa ;
+    olb:camadaOrigem olbv:camadaInferidaIA ;
+    olb:confianca 0.74 ;
+    olb:destino dj:Ac1 ;
+    olb:estado olbv:proposta ;
+    olb:evidencia "Acórdão 3/2024: \"O entendimento do Acórdão 1/2020 não subsiste diante da nova redação.\" | Acórdão 1/2020: \"Validade de cinco anos, contada da emissão.\"" ;
+    olb:fundamentoLegal "CPC, art. 489, § 1º, VI (a conferir)" ;
+    olb:origem dj:Ac3 ;
+    olb:tipoRelacao olbv:supera .
+
+ex:R_D99003_L99001 a olb:RelacaoNormativa ;
+    olb:camadaOrigem olbv:camadaDeclarada ;
+    olb:destino ex:L99001 ;
+    olb:estado olbv:declarada ;
+    olb:fundamentoLegal "D99003, ementa (regulamenta)" ;
+    olb:origem ex:D99003 ;
+    olb:tipoRelacao olbv:regulamenta .
+
+ex:R_D99003_art2_L99001_art5_conflito a olb:RelacaoNormativa ;
+    olb:camadaOrigem olbv:camadaInferidaRegra ;
+    olb:confianca 0.9 ;
+    olb:criterio olbv:criterioHierarquico ;
+    olb:destino ex:L99001_art5_cpt ;
+    olb:estado olbv:proposta ;
+    olb:evidencia "D99003:art2: \"O certificado de registro indicará prazo de validade de cinco anos, contado da data de emissão.\" | L99001:art5: \"O registro terá validade de oito anos, contados da data de sua emissão.\"" ;
+    olb:fundamentoLegal "Prazo em anos diverge entre regulamento e lei (critério: hierarquia, a decidir)" ;
+    olb:origem ex:D99003_art2_cpt ;
+    olb:tipoRelacao olbv:conflita_com .
+
+ex:R_Dec4_Ac2_distingue a olb:RelacaoNormativa ;
+    olb:camadaOrigem olbv:camadaInferidaIA ;
+    olb:confianca 0.81 ;
+    olb:destino dj:Ac2 ;
+    olb:estado olbv:proposta ;
+    olb:evidencia "Decisão 4/2024: \"Embarcação de pesca artesanal, regida por cadastro próprio: o caso difere.\" | Acórdão 2/2023: \"Aplicação da redação da Lei nº 99.002 ao art. 5º da Lei nº 99.001.\"" ;
+    olb:fundamentoLegal "CPC, art. 489, § 1º, VI (a conferir)" ;
+    olb:origem dj:Dec4 ;
+    olb:tipoRelacao olbv:distingue .
+
+ex:R_L99001_art1_par1u_L99001_art5 a olb:RelacaoNormativa ;
+    olb:camadaOrigem olbv:camadaDeclarada ;
+    olb:destino ex:L99001_art5_cpt ;
+    olb:estado olbv:declarada ;
+    olb:fundamentoLegal "remissão no texto" ;
+    olb:origem ex:L99001_art1_par1u ;
+    olb:tipoRelacao olbv:referencia .
+
+ex:R_L99001_art5_par2_L99001_art1 a olb:RelacaoNormativa ;
+    olb:camadaOrigem olbv:camadaDeclarada ;
+    olb:destino ex:L99001_art1_cpt ;
+    olb:estado olbv:declarada ;
+    olb:fundamentoLegal "remissão no texto" ;
+    olb:origem ex:L99001_art5_par2 ;
+    olb:tipoRelacao olbv:referencia .
+
+ex:R_L99002_art1_L99001_art5 a olb:RelacaoNormativa ;
+    olb:camadaOrigem olbv:camadaDeclarada ;
+    olb:destino ex:L99001_art5_cpt ;
+    olb:estado olbv:declarada ;
+    olb:fundamentoLegal "L99002, art. 1º (comando de alteração)" ;
+    olb:inicioEfeito "2022-09-18"^^xsd:date ;
+    olb:origem ex:L99002_art1_cpt ;
+    olb:tipoRelacao olbv:altera .
+
+ex:R_L99002_art1_L99001_art5_par3 a olb:RelacaoNormativa ;
+    olb:camadaOrigem olbv:camadaDeclarada ;
+    olb:destino ex:L99001_art5_par3 ;
+    olb:estado olbv:declarada ;
+    olb:fundamentoLegal "L99002, art. 1º (comando de alteração)" ;
+    olb:inicioEfeito "2022-09-18"^^xsd:date ;
+    olb:origem ex:L99002_art1_cpt ;
+    olb:tipoRelacao olbv:altera .
+
+ex:D99003_art1_cpt a olb:Caput ;
+    olb:idFragmento "art1_cpt" ;
+    olb:parteDe ex:D99003_art1 ;
+    olb:temPaiImediato ex:D99003_art1 ;
+    olb:temVersao ex:v_D99003_art1_2016-03-01 .
+
+ex:D99003_art2_par1u a olb:Paragrafo ;
+    olb:idFragmento "art2_par1u" ;
+    olb:parteDe ex:D99003_art2 ;
+    olb:rotulo "art2_par1u" ;
+    olb:temPaiImediato ex:D99003_art2 ;
+    olb:temVersao ex:v_D99003_art2_par1u_2016-03-01 .
+
+ex:D99003_art3_cpt a olb:Caput ;
+    olb:idFragmento "art3_cpt" ;
+    olb:parteDe ex:D99003_art3 ;
+    olb:temPaiImediato ex:D99003_art3 ;
+    olb:temVersao ex:v_D99003_art3_2016-03-01 .
+
+ex:L99001_art1_cpt_inc1 a olb:Inciso ;
+    olb:idFragmento "art1_cpt_inc1" ;
+    olb:parteDe ex:L99001_art1_cpt ;
+    olb:rotulo "art1_cpt_inc1" ;
+    olb:temPaiImediato ex:L99001_art1_cpt ;
+    olb:temVersao ex:v_L99001_art1_cpt_inc1_2015-05-12 .
+
+ex:L99001_art1_cpt_inc2_ali1 a olb:Alinea ;
+    olb:idFragmento "art1_cpt_inc2_ali1" ;
+    olb:parteDe ex:L99001_art1_cpt_inc2 ;
+    olb:rotulo "art1_cpt_inc2_ali1" ;
+    olb:temPaiImediato ex:L99001_art1_cpt_inc2 ;
+    olb:temVersao ex:v_L99001_art1_cpt_inc2_ali1_2015-05-12 .
+
+ex:L99001_art1_cpt_inc2_ali2_ite1 a olb:Item ;
+    olb:idFragmento "art1_cpt_inc2_ali2_ite1" ;
+    olb:parteDe ex:L99001_art1_cpt_inc2_ali2 ;
+    olb:rotulo "art1_cpt_inc2_ali2_ite1" ;
+    olb:temPaiImediato ex:L99001_art1_cpt_inc2_ali2 ;
+    olb:temVersao ex:v_L99001_art1_cpt_inc2_ali2_ite1_2015-05-12 .
+
+ex:L99001_art1_cpt_inc2_ali2_ite2 a olb:Item ;
+    olb:idFragmento "art1_cpt_inc2_ali2_ite2" ;
+    olb:parteDe ex:L99001_art1_cpt_inc2_ali2 ;
+    olb:rotulo "art1_cpt_inc2_ali2_ite2" ;
+    olb:temPaiImediato ex:L99001_art1_cpt_inc2_ali2 ;
+    olb:temVersao ex:v_L99001_art1_cpt_inc2_ali2_ite2_2015-05-12 .
+
+ex:L99001_art1_cpt_inc3 a olb:Inciso ;
+    olb:idFragmento "art1_cpt_inc3" ;
+    olb:parteDe ex:L99001_art1_cpt ;
+    olb:rotulo "art1_cpt_inc3" ;
+    olb:temPaiImediato ex:L99001_art1_cpt ;
+    olb:temVersao ex:v_L99001_art1_cpt_inc3_2015-05-12 .
+
+ex:L99001_art5_par1 a olb:Paragrafo ;
+    olb:idFragmento "art5_par1" ;
+    olb:parteDe ex:L99001_art5 ;
+    olb:rotulo "art5_par1" ;
+    olb:temPaiImediato ex:L99001_art5 ;
+    olb:temVersao ex:v_L99001_art5_par1_2015-05-12 .
+
+ex:L99001_art6_cpt a olb:Caput ;
+    olb:idFragmento "art6_cpt" ;
+    olb:parteDe ex:L99001_art6 ;
+    olb:temPaiImediato ex:L99001_art6 ;
+    olb:temVersao ex:v_L99001_art6_2015-05-12 .
+
+ex:L99002_art2_cpt a olb:Caput ;
+    olb:idFragmento "art2_cpt" ;
+    olb:parteDe ex:L99002_art2 ;
+    olb:temPaiImediato ex:L99002_art2 ;
+    olb:temVersao ex:v_L99002_art2_2022-09-18 .
+
+ex:Tese_Ac2 a olb:Tese ;
+    olb:textoDaTese "O prazo de validade do registro, contado da emissão, é o fixado pela redação vigente na data da emissão (tese sintética)." .
+
+ex:v_D99003_art1_2016-03-01 a olb:Versao ;
+    olb:hashTexto "3fb8789a37259cd4413ba4eadbe34adb62d22ab37aefa453fc247ff7c6db69ab308a4f5aa3f4ae3625d6dc50a2096761" ;
+    olb:inicioVigencia "2016-03-01"^^xsd:date ;
+    olb:textoLiteral "O órgão competente de que trata o art. 1º da Lei nº 99.001, de 12 de maio de 2015, é a Secretaria do Registro." ;
+    olb:versaoDe ex:D99003_art1_cpt .
+
+ex:v_D99003_art2_2016-03-01 a olb:Versao ;
+    olb:hashTexto "975d2cf02deecb40f4548f8b3e5170de49d7b3f62e5e4aeb3c3029e8750b59d2b424dcf47fcddc01ff475d370a7ed510" ;
+    olb:inicioVigencia "2016-03-01"^^xsd:date ;
+    olb:textoLiteral "O certificado de registro indicará prazo de validade de cinco anos, contado da data de emissão." ;
+    olb:versaoDe ex:D99003_art2_cpt .
+
+ex:v_D99003_art2_par1u_2016-03-01 a olb:Versao ;
+    olb:hashTexto "63c5b23dc375e1bd9175278451febc2923c05f5c4f8af901d066eb12668d38e65683f09e7483d48389ad6b33826b3f4a" ;
+    olb:inicioVigencia "2016-03-01"^^xsd:date ;
+    olb:textoLiteral "O certificado conterá o número do cadastro." ;
+    olb:versaoDe ex:D99003_art2_par1u .
+
+ex:v_D99003_art3_2016-03-01 a olb:Versao ;
+    olb:hashTexto "5d99bf1e18f2b07c40e11417742d72338dad0171172fc68008beeefcb69e4bbb6b4a97d2662614d54dcdaa39061862b0" ;
+    olb:inicioVigencia "2016-03-01"^^xsd:date ;
+    olb:textoLiteral "Este Decreto entra em vigor na data de sua publicação." ;
+    olb:versaoDe ex:D99003_art3_cpt .
+
+ex:v_L99001_art1_2015-05-12 a olb:Versao ;
+    olb:hashTexto "41b7e1bdabefd11553fafc5dec11b7b32304fad020431dbf238735dccc22372874ac350950e53408b8b4b857154d9a59" ;
+    olb:inicioVigencia "2015-05-12"^^xsd:date ;
+    olb:textoLiteral "Para os fins desta Lei, considera-se:" ;
+    olb:versaoDe ex:L99001_art1_cpt .
+
+ex:v_L99001_art1_cpt_inc1_2015-05-12 a olb:Versao ;
+    olb:hashTexto "d0ededf27308eec9318bd5a461f2b065645c404c7f489d42cc4f7478e3145bd0a8df9a491c2bf659a30f4eb6c7fea47d" ;
+    olb:inicioVigencia "2015-05-12"^^xsd:date ;
+    olb:textoLiteral "registro: o ato que inscreve a pessoa no cadastro;" ;
+    olb:versaoDe ex:L99001_art1_cpt_inc1 .
+
+ex:v_L99001_art1_cpt_inc2_2015-05-12 a olb:Versao ;
+    olb:hashTexto "4ad1a5f765ceac5aa17bb0a83a01b51c3b02ada1579f5b571579aebe21ea10d10ef8d0c8466d22c7cb54b7b95fe9c986" ;
+    olb:inicioVigencia "2015-05-12"^^xsd:date ;
+    olb:textoLiteral "cadastro: o conjunto de registros, que compreende:" ;
+    olb:versaoDe ex:L99001_art1_cpt_inc2 .
+
+ex:v_L99001_art1_cpt_inc2_ali1_2015-05-12 a olb:Versao ;
+    olb:hashTexto "c8517e3d97d7f19c0648c43aefabf188e68a6a4679c866aed422165cb5d695fd15e0c513dfe0b7e415181fe644b18758" ;
+    olb:inicioVigencia "2015-05-12"^^xsd:date ;
+    olb:textoLiteral "os dados de identificação;" ;
+    olb:versaoDe ex:L99001_art1_cpt_inc2_ali1 .
+
+ex:v_L99001_art1_cpt_inc2_ali2_2015-05-12 a olb:Versao ;
+    olb:hashTexto "1c244f2d40323a023e52e0bc2268b3e59e350ea7eeccab12b3957fcfbbc1ebe1f141aaaa9d9eb0e86d3e09015d5a2aff" ;
+    olb:inicioVigencia "2015-05-12"^^xsd:date ;
+    olb:textoLiteral "os dados de contato, a saber:" ;
+    olb:versaoDe ex:L99001_art1_cpt_inc2_ali2 .
+
+ex:v_L99001_art1_cpt_inc2_ali2_ite1_2015-05-12 a olb:Versao ;
+    olb:hashTexto "616e602371a22bd285c8e0da241566d51813c2eaef6d9d0575e011726d593caed3a7bd4354e15cce4ebe781ca6c758c3" ;
+    olb:inicioVigencia "2015-05-12"^^xsd:date ;
+    olb:textoLiteral "endereço eletrônico;" ;
+    olb:versaoDe ex:L99001_art1_cpt_inc2_ali2_ite1 .
+
+ex:v_L99001_art1_cpt_inc2_ali2_ite2_2015-05-12 a olb:Versao ;
+    olb:hashTexto "bd9567696692190ae4c0daf88f933e57fccbd9c2bddeffcbd035605a378fe7977b96234faa6868c4f2119601cc7ab9a3" ;
+    olb:inicioVigencia "2015-05-12"^^xsd:date ;
+    olb:textoLiteral "telefone;" ;
+    olb:versaoDe ex:L99001_art1_cpt_inc2_ali2_ite2 .
+
+ex:v_L99001_art1_cpt_inc3_2015-05-12 a olb:Versao ;
+    olb:hashTexto "30b702fc7ee084b4b36c0c223e83951bbc121dc46a6addbb598ce42985c05717848f94fab8c993aec8682188434e3f1d" ;
+    olb:inicioVigencia "2015-05-12"^^xsd:date ;
+    olb:textoLiteral "órgão competente: a unidade designada em regulamento." ;
+    olb:versaoDe ex:L99001_art1_cpt_inc3 .
+
+ex:v_L99001_art1_par1u_2015-05-12 a olb:Versao ;
+    olb:hashTexto "b8a2a8573c068f1a269e11e44c9f46880d4de4c1a9fcfd33a7dbfe549ba88080551b9866ff2a9e524cc4325624949750" ;
+    olb:inicioVigencia "2015-05-12"^^xsd:date ;
+    olb:textoLiteral "O disposto neste artigo aplica-se, no que couber, ao art. 5º desta Lei e às demais normas do sistema de registro." ;
+    olb:versaoDe ex:L99001_art1_par1u .
+
+ex:v_L99001_art5_par1_2015-05-12 a olb:Versao ;
+    olb:hashTexto "59959e8c8c3af88f8ac74f735917b12dd0f299e016e46ce4194e4dc141c83f87f64031ab9f9978dcd21a672e14f6f9ec" ;
+    olb:inicioVigencia "2015-05-12"^^xsd:date ;
+    olb:textoLiteral "O registro será emitido pelo órgão competente." ;
+    olb:versaoDe ex:L99001_art5_par1 .
+
+ex:v_L99001_art5_par2_2015-05-12 a olb:Versao ;
+    olb:hashTexto "0564d42a98996fc42b1bbde65ad81956d90dcad467c164b3dee03e8894e9a1dcbf42aabbc44f6ee7126c39928829141d" ;
+    olb:inicioVigencia "2015-05-12"^^xsd:date ;
+    olb:textoLiteral "O registro poderá ser consultado por qualquer pessoa, nos termos do art. 1º." ;
+    olb:versaoDe ex:L99001_art5_par2 .
+
+ex:v_L99001_art5_par3_2015-05-12 a olb:Versao ;
+    olb:fimVigencia "2022-09-18"^^xsd:date ;
+    olb:hashTexto "c308e90043de09baf26d1d2b8768392ec5dc239d6d9fe15e80be42f0ae5b8f83211f161e39ea9f069ee5ecd6a1825f30" ;
+    olb:inicioVigencia "2015-05-12"^^xsd:date ;
+    olb:textoLiteral "A renovação será requerida com antecedência de trinta dias." ;
+    olb:versaoDe ex:L99001_art5_par3 .
+
+ex:v_L99001_art5_par3_2022-09-18 a olb:Versao ;
+    olb:hashTexto "0f6da33a320fa328c26579cccaf054d32c8dab71da6fd6172399557e954f55b1e346ec493830145d41404a6be7d70dc4" ;
+    olb:inicioVigencia "2022-09-18"^^xsd:date ;
+    olb:textoLiteral "A renovação será requerida com antecedência de sessenta dias." ;
+    olb:versaoDe ex:L99001_art5_par3 .
+
+ex:v_L99001_art6_2015-05-12 a olb:Versao ;
+    olb:hashTexto "59a9d032f348de6b8586e224e8f11e8ec4a15c684998c4cec51402154382e1636e95336d4218aa22dd4591ea80091689" ;
+    olb:inicioVigencia "2015-05-12"^^xsd:date ;
+    olb:textoLiteral "Esta Lei entra em vigor na data de sua publicação." ;
+    olb:versaoDe ex:L99001_art6_cpt .
+
+ex:v_L99002_art1_2022-09-18 a olb:Versao ;
+    olb:hashTexto "23c6e6b4b9d7c0554a568b1ae2ef833d7d9865ef78f10a0a17b1e7f91db76e660093d7b1ba96b9c3402de31a8f0c0d76" ;
+    olb:inicioVigencia "2022-09-18"^^xsd:date ;
+    olb:textoLiteral "O art. 5º da Lei nº 99.001, de 12 de maio de 2015, passa a vigorar com a seguinte redação:" ;
+    olb:versaoDe ex:L99002_art1_cpt .
+
+ex:v_L99002_art2_2022-09-18 a olb:Versao ;
+    olb:hashTexto "c6f766910ab78ea5a2ed9a69d41efc3ab5ff0ba296046cfb8c878d66f8397a45409e1779c56540e9616218cd82fb0f9b" ;
+    olb:inicioVigencia "2022-09-18"^^xsd:date ;
+    olb:textoLiteral "Esta Lei entra em vigor após decorridos noventa dias de sua publicação oficial." ;
+    olb:versaoDe ex:L99002_art2_cpt .
+
+dj:Ac3 a olb:DecisaoJudicial ;
+    olb:dataJulgamento "2024-02-20"^^xsd:date ;
+    olb:ementaDecisao "Registro emitido antes de 18/09/2022. O entendimento do Acórdão 1/2020 não subsiste diante da nova redação. Texto sintético." ;
+    olb:forcaDoPrecedente olbv:persuasivo ;
+    olb:identificadorDecisao "Acórdão sintético 3/2024" ;
+    olb:orgaoJulgador ex:TribunalF ;
+    olb:rotulo "Acórdão 3/2024 (sintético)" ;
+    olb:tipoDecisaoJudicial olbv:acordao .
+
+dj:Dec4 a olb:DecisaoJudicial ;
+    olb:dataJulgamento "2024-06-03"^^xsd:date ;
+    olb:ementaDecisao "Embarcação de pesca artesanal, regida por cadastro próprio: o caso difere do Acórdão 2/2023. Texto sintético." ;
+    olb:forcaDoPrecedente olbv:persuasivo ;
+    olb:identificadorDecisao "Decisão monocrática sintética 4/2024" ;
+    olb:orgaoJulgador ex:TribunalF ;
+    olb:rotulo "Decisão 4/2024 (sintética)" ;
+    olb:tipoDecisaoJudicial olbv:decisaoMonocratica .
+
+ex:D99003_art1 a olb:Artigo ;
+    olb:idFragmento "art1" ;
+    olb:parteDe ex:D99003 ;
+    olb:rotulo "art1" ;
+    olb:temPaiImediato ex:D99003 .
+
+ex:D99003_art2_cpt a olb:Caput ;
+    olb:idFragmento "art2_cpt" ;
+    olb:parteDe ex:D99003_art2 ;
+    olb:temPaiImediato ex:D99003_art2 ;
+    olb:temVersao ex:v_D99003_art2_2016-03-01 .
+
+ex:D99003_art3 a olb:Artigo ;
+    olb:idFragmento "art3" ;
+    olb:parteDe ex:D99003 ;
+    olb:rotulo "art3" ;
+    olb:temPaiImediato ex:D99003 .
+
+ex:L99001_art1_par1u a olb:Paragrafo ;
+    olb:idFragmento "art1_par1u" ;
+    olb:parteDe ex:L99001_art1 ;
+    olb:rotulo "art1_par1u" ;
+    olb:temPaiImediato ex:L99001_art1 ;
+    olb:temVersao ex:v_L99001_art1_par1u_2015-05-12 .
+
+ex:L99001_art5_par2 a olb:Paragrafo ;
+    olb:idFragmento "art5_par2" ;
+    olb:parteDe ex:L99001_art5 ;
+    olb:rotulo "art5_par2" ;
+    olb:temPaiImediato ex:L99001_art5 ;
+    olb:temVersao ex:v_L99001_art5_par2_2015-05-12 .
+
+ex:L99001_art6 a olb:Artigo ;
+    olb:idFragmento "art6" ;
+    olb:parteDe ex:L99001 ;
+    olb:rotulo "art6" ;
+    olb:temPaiImediato ex:L99001 .
+
+ex:L99002_art1 a olb:Artigo ;
+    olb:idFragmento "art1" ;
+    olb:parteDe ex:L99002 ;
+    olb:rotulo "art1" ;
+    olb:temPaiImediato ex:L99002 .
+
+ex:L99002_art2 a olb:Artigo ;
+    olb:idFragmento "art2" ;
+    olb:parteDe ex:L99002 ;
+    olb:rotulo "art2" ;
+    olb:temPaiImediato ex:L99002 .
+
+ex:v_L99001_art5_2015-05-12 a olb:Versao ;
+    olb:fimVigencia "2022-09-18"^^xsd:date ;
+    olb:hashTexto "e716c4bfee9ae0b5067673809dc6781306f1f1ef074d0e59cb6d3648562488ba818fab30ea62eff6ccd3c5b79f0d6698" ;
+    olb:inicioVigencia "2015-05-12"^^xsd:date ;
+    olb:textoLiteral "O registro terá validade de cinco anos, contados da data de sua emissão." ;
+    olb:versaoDe ex:L99001_art5_cpt .
+
+ex:v_L99001_art5_2022-09-18 a olb:Versao ;
+    olb:hashTexto "37a89fe35da57db8a2e6e746c75808260fbe4d740c1655c3ecb4ae6cd5e83d2f42787dfbbaa8628b7bea99338f07cb25" ;
+    olb:inicioVigencia "2022-09-18"^^xsd:date ;
+    olb:textoLiteral "O registro terá validade de oito anos, contados da data de sua emissão." ;
+    olb:versaoDe ex:L99001_art5_cpt .
+
+dj:Ac1 a olb:DecisaoJudicial ;
+    olb:dataJulgamento "2020-08-12"^^xsd:date ;
+    olb:ementaDecisao "Registro de embarcação de recreio. Validade de cinco anos, contada da emissão (art. 5º da Lei nº 99.001). Texto sintético." ;
+    olb:forcaDoPrecedente olbv:persuasivo ;
+    olb:identificadorDecisao "Acórdão sintético 1/2020" ;
+    olb:orgaoJulgador ex:TribunalF ;
+    olb:rotulo "Acórdão 1/2020 (sintético)" ;
+    olb:tipoDecisaoJudicial olbv:acordao .
+
+dj:Ac2 a olb:DecisaoJudicial ;
+    olb:dataJulgamento "2023-04-18"^^xsd:date ;
+    olb:ementaDecisao "Validade do registro. Aplicação da redação da Lei nº 99.002 ao art. 5º da Lei nº 99.001. Texto sintético." ;
+    olb:forcaDoPrecedente olbv:observanciaObrigatoria ;
+    olb:fundamentoDaForca "CPC, art. 927, III (a conferir)" ;
+    olb:identificadorDecisao "Acórdão sintético 2/2023, incidente de resolução de demandas repetitivas" ;
+    olb:orgaoJulgador ex:TribunalF ;
+    olb:rotulo "Acórdão 2/2023 (sintético)" ;
+    olb:temTese ex:Tese_Ac2 ;
+    olb:tipoDecisaoJudicial olbv:acordao .
+
+ex:L99001_art5_par3 a olb:Paragrafo ;
+    olb:idFragmento "art5_par3" ;
+    olb:parteDe ex:L99001_art5 ;
+    olb:rotulo "art5_par3" ;
+    olb:temPaiImediato ex:L99001_art5 ;
+    olb:temVersao ex:v_L99001_art5_par3_2015-05-12,
+        ex:v_L99001_art5_par3_2022-09-18 .
+
+ex:L99002_art1_cpt a olb:Caput ;
+    olb:idFragmento "art1_cpt" ;
+    olb:parteDe ex:L99002_art1 ;
+    olb:temPaiImediato ex:L99002_art1 ;
+    olb:temVersao ex:v_L99002_art1_2022-09-18 .
+
+ex:D99003_art2 a olb:Artigo ;
+    olb:idFragmento "art2" ;
+    olb:parteDe ex:D99003 ;
+    olb:rotulo "art2" ;
+    olb:temPaiImediato ex:D99003 .
+
+ex:L99001_art1 a olb:Artigo ;
+    olb:idFragmento "art1" ;
+    olb:parteDe ex:L99001 ;
+    olb:rotulo "art1" ;
+    olb:temPaiImediato ex:L99001 .
+
+ex:L99002 a olb:LeiOrdinaria ;
+    olb:dataEpigrafe "2022-06-20"^^xsd:date ;
+    olb:dataPublicacao "2022-06-20"^^xsd:date ;
+    olb:ementa "Altera a Lei nº 99.001, de 12 de maio de 2015, para dispor sobre o prazo de validade do registro." ;
+    olb:inicioVigencia "2022-09-18"^^xsd:date ;
+    olb:prazoVacatioDias 90 ;
+    olb:rotulo "Lei nº 99.002, de 20 de junho de 2022 (sintética)" ;
+    olb:urn "urn:lex:br:federal:lei:2022-06-20;99002" .
+
+ex:TribunalF a olb:OrgaoColegiado ;
+    olb:rotulo "Tribunal F (sintético)" .
+
+ex:L99001_art1_cpt_inc2 a olb:Inciso ;
+    olb:idFragmento "art1_cpt_inc2" ;
+    olb:parteDe ex:L99001_art1_cpt ;
+    olb:rotulo "art1_cpt_inc2" ;
+    olb:temPaiImediato ex:L99001_art1_cpt ;
+    olb:temVersao ex:v_L99001_art1_cpt_inc2_2015-05-12 .
+
+ex:L99001_art1_cpt_inc2_ali2 a olb:Alinea ;
+    olb:idFragmento "art1_cpt_inc2_ali2" ;
+    olb:parteDe ex:L99001_art1_cpt_inc2 ;
+    olb:rotulo "art1_cpt_inc2_ali2" ;
+    olb:temPaiImediato ex:L99001_art1_cpt_inc2 ;
+    olb:temVersao ex:v_L99001_art1_cpt_inc2_ali2_2015-05-12 .
+
+ex:D99003 a olb:Decreto ;
+    olb:dataEpigrafe "2016-03-01"^^xsd:date ;
+    olb:dataPublicacao "2016-03-01"^^xsd:date ;
+    olb:ementa "Regulamenta a Lei nº 99.001, de 12 de maio de 2015, que dispõe sobre o registro sintético usado nos testes da obra." ;
+    olb:inicioVigencia "2016-03-01"^^xsd:date ;
+    olb:rotulo "Decreto nº 99.003, de 1 de março de 2016 (sintética)" ;
+    olb:urn "urn:lex:br:federal:decreto:2016-03-01;99003" .
+
+ex:L99001 a olb:LeiOrdinaria ;
+    olb:dataEpigrafe "2015-05-12"^^xsd:date ;
+    olb:dataPublicacao "2015-05-12"^^xsd:date ;
+    olb:ementa "Dispõe sobre o registro sintético usado nos testes da obra." ;
+    olb:inicioVigencia "2015-05-12"^^xsd:date ;
+    olb:rotulo "Lei nº 99.001, de 12 de maio de 2015 (sintética)" ;
+    olb:urn "urn:lex:br:federal:lei:2015-05-12;99001" .
+
+ex:L99001_art5_cpt a olb:Caput ;
+    olb:idFragmento "art5_cpt" ;
+    olb:parteDe ex:L99001_art5 ;
+    olb:temPaiImediato ex:L99001_art5 ;
+    olb:temVersao ex:v_L99001_art5_2015-05-12,
+        ex:v_L99001_art5_2022-09-18 .
+
+ex:L99001_art1_cpt a olb:Caput ;
+    olb:idFragmento "art1_cpt" ;
+    olb:parteDe ex:L99001_art1 ;
+    olb:temPaiImediato ex:L99001_art1 ;
+    olb:temVersao ex:v_L99001_art1_2015-05-12 .
+
+ex:L99001_art5 a olb:Artigo ;
+    olb:idFragmento "art5" ;
+    olb:parteDe ex:L99001 ;
+    olb:rotulo "art5" ;
+    olb:temPaiImediato ex:L99001 .
+
