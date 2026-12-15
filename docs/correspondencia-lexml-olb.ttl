@@ -1,0 +1,73 @@
+# OLB · Correspondência entre os eventos do ciclo de vida do LexML e o catálogo da OLB
+# Ontologia da Legislação Brasileira (OLB) · v2.0.0 · 15 de dezembro de 2026 · Gerson Rolim e Sueli Rolim
+# Fonte do LexML: esquema XML 4.1.0 (lexml-base.xsd, repositório lexml-xml-schemas, commit 5323d47),
+# elementos de CicloDeVida/Evento e de AlteracaoFragmento. Os nomes dos elementos são citados, e o esquema não é redistribuído.
+# Direções opostas: o LexML registra o evento na norma que o sofre (refURNAlvo aponta o fragmento afetado).
+# A OLB registra a relação a partir da norma que a produz (olb:origem -> olb:destino), com estado, confiança e decisão.
+# Arquivo novo: não altera olb.ttl, vocab.ttl nem shapes.ttl.
+# Licença: CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix olb:  <https://w3id.org/olb#> .
+@prefix olbv: <https://w3id.org/olb/vocab#> .
+@prefix lxe:  <https://w3id.org/olb/correspondencia-lexml#> .
+
+lxe:esquemaEventosLexML a skos:ConceptScheme ;
+    skos:prefLabel "Eventos do ciclo de vida do LexML (esquema 4.1.0)"@pt ;
+    skos:definition "Elementos do esquema XML do LexML que registram o que acontece com a norma, com a correspondência para o catálogo da OLB."@pt ;
+    dct:source "LexML Brasil, esquema XML 4.1.0, lexml-base.xsd: CicloDeVida, Evento e AlteracaoFragmento." ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> .
+
+# ---------------------------------------------------------------- alteração de fragmento (AlteracaoFragmento)
+lxe:ModificacaoTextual a skos:Concept ; skos:inScheme lxe:esquemaEventosLexML ; skos:notation "ModificacaoTextual" ;
+    skos:prefLabel "modificação textual"@pt ;
+    skos:closeMatch olbv:altera ;
+    skos:scopeNote "Mesma ocorrência vista de lados opostos. O LexML registra a modificação no fragmento que a sofre; a OLB registra a relação 'altera' a partir do dispositivo que dá a nova redação."@pt .
+lxe:RevogacaoParcial a skos:Concept ; skos:inScheme lxe:esquemaEventosLexML ; skos:notation "RevogacaoParcial" ;
+    skos:prefLabel "revogação parcial"@pt ;
+    skos:closeMatch olbv:revoga_dispositivo ;
+    skos:scopeNote "Revogação de um fragmento. Na OLB, 'revoga dispositivo', da norma revogadora para o dispositivo ou agrupador revogado."@pt .
+lxe:AnulamentoParcial a skos:Concept ; skos:inScheme lxe:esquemaEventosLexML ; skos:notation "AnulamentoParcial" ;
+    skos:prefLabel "anulamento parcial"@pt ;
+    skos:relatedMatch olbv:declara_inconstitucional_dispositivo , olbv:declaradoInconstitucional ;
+    skos:scopeNote "Eixo da invalidade, e não da revogação. A OLB separa a relação (declara inconstitucional dispositivo) da situação do dispositivo (declarado inconstitucional). Correspondência aproximada: o esquema não define o anulamento."@pt .
+lxe:DerrubadaVetoParcial a skos:Concept ; skos:inScheme lxe:esquemaEventosLexML ; skos:notation "DerrubadaVetoParcial" ;
+    skos:prefLabel "derrubada de veto parcial"@pt ;
+    skos:relatedMatch olbv:vetado ;
+    skos:scopeNote "O catálogo de relações da OLB 1.1.0 não tem tipo para a derrubada de veto. Ela se relaciona com a situação 'vetado' do dispositivo, que deixa de valer quando o veto é derrubado."@pt .
+
+# ---------------------------------------------------------------- eventos sobre a norma inteira
+lxe:RevogacaoTotal a skos:Concept ; skos:inScheme lxe:esquemaEventosLexML ; skos:notation "RevogacaoTotal" ;
+    skos:prefLabel "revogação total"@pt ;
+    skos:closeMatch olbv:revoga ;
+    skos:scopeNote "Na OLB, 'revoga', da norma revogadora para a norma revogada."@pt .
+lxe:AnulamentoTotal a skos:Concept ; skos:inScheme lxe:esquemaEventosLexML ; skos:notation "AnulamentoTotal" ;
+    skos:prefLabel "anulamento total"@pt ;
+    skos:relatedMatch olbv:declara_inconstitucional ;
+    skos:scopeNote "Eixo da invalidade. Correspondência aproximada: o esquema não define o anulamento."@pt .
+lxe:MensagemVetoAplicado a skos:Concept ; skos:inScheme lxe:esquemaEventosLexML ; skos:notation "MensagemVetoAplicado" ;
+    skos:prefLabel "mensagem de veto aplicada"@pt ;
+    skos:relatedMatch olbv:vetado ;
+    skos:scopeNote "Na OLB, o veto aparece como situação do dispositivo, e não como relação do catálogo."@pt .
+lxe:Retificacao a skos:Concept ; skos:inScheme lxe:esquemaEventosLexML ; skos:notation "Retificacao" ;
+    skos:prefLabel "retificação"@pt ;
+    skos:relatedMatch olbv:retificacao ;
+    skos:scopeNote "Na OLB, a retificação é tipo de documento, com o efeito registrado à parte (reinicia a vacância ou lei nova)."@pt .
+lxe:Publicacao a skos:Concept ; skos:inScheme lxe:esquemaEventosLexML ; skos:notation "Publicacao" ;
+    skos:prefLabel "publicação"@pt ;
+    rdfs:seeAlso olb:dataPublicacao ;
+    skos:scopeNote "Na OLB, a data de publicação é atributo da norma, vinculado à edição do Diário Oficial que a comprova."@pt .
+lxe:EntradaEmVigor a skos:Concept ; skos:inScheme lxe:esquemaEventosLexML ; skos:notation "EntradaEmVigor" ;
+    skos:prefLabel "entrada em vigor"@pt ;
+    rdfs:seeAlso olb:inicioVigencia ;
+    skos:scopeNote "Na OLB, o início de vigência é atributo da norma e de cada versão, com a indicação de que foi calculado ou declarado."@pt .
+lxe:Republicacao a skos:Concept ; skos:inScheme lxe:esquemaEventosLexML ; skos:notation "Republicacao" ;
+    skos:prefLabel "republicação"@pt ;
+    rdfs:seeAlso olbv:publicacaoOficial ;
+    skos:scopeNote "Na OLB, nova publicação oficial do mesmo ato, como documento da norma."@pt .
+lxe:Criacao a skos:Concept ; skos:inScheme lxe:esquemaEventosLexML ; skos:notation "Criacao" ;
+    skos:prefLabel "criação"@pt ;
+    rdfs:seeAlso olb:dataEpigrafe ;
+    skos:scopeNote "Único evento presente nos exemplos consultados do LexJson. Na OLB, corresponde à data da epígrafe."@pt .

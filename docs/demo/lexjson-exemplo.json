@@ -1,0 +1,166 @@
+{
+ "schemaVersion": "1.0",
+ "document": {
+  "metadata": {
+   "identification": {
+    "urn": "urn:lex:br:federal:lei:2022-06-20;99002",
+    "species": "lei",
+    "authority": "federal",
+    "date": "2022-06-20",
+    "number": "99002",
+    "year": 2022
+   },
+   "lifeCycle": [
+    {
+     "id": "ev1",
+     "date": "2022-06-20",
+     "kind": "creation"
+    }
+   ],
+   "notes": [
+    "Documento sintético, escrito para os testes da obra. Normas, números, datas e textos inventados."
+   ]
+  },
+  "norm": {
+   "language": "pt-BR",
+   "initialPart": {
+    "epigraph": {
+     "text": "LEI Nº 99.002, DE 20 DE JUNHO DE 2022"
+    },
+    "summary": {
+     "text": "Altera a Lei nº 99.001, de 12 de maio de 2015, para dispor sobre o prazo de validade do registro."
+    },
+    "preamble": {
+     "text": "O PRESIDENTE DA REPÚBLICA Faço saber que o Congresso Nacional decreta e eu sanciono a seguinte Lei:"
+    }
+   },
+   "articulation": {
+    "children": [
+     {
+      "kind": "article",
+      "id": "art1",
+      "label": "Art. 1º",
+      "children": [
+       {
+        "kind": "caput",
+        "id": "art1_cpt",
+        "label": "",
+        "blocks": [
+         {
+          "text": "O art. 5º da Lei nº 99.001, de 12 de maio de 2015, passa a vigorar com a seguinte redação:",
+          "inline": [
+           {
+            "kind": "text",
+            "text": "O art. 5º da "
+           },
+           {
+            "kind": "reference",
+            "href": "../2015/lei/l99001.htm",
+            "text": "Lei nº 99.001, de 12 de maio de 2015"
+           },
+           {
+            "kind": "text",
+            "text": ", passa a vigorar com a seguinte redação:"
+           }
+          ]
+         }
+        ],
+        "children": [
+         {
+          "kind": "alteration",
+          "id": "art1_cpt_alt1",
+          "label": "",
+          "children": [
+           {
+            "kind": "article",
+            "id": "art1_cpt_alt1_art5",
+            "label": "Art. 5º",
+            "quote": {
+             "opens": true
+            },
+            "children": [
+             {
+              "kind": "caput",
+              "id": "art1_cpt_alt1_art5_cpt",
+              "label": "",
+              "blocks": [
+               {
+                "text": "O registro terá validade de oito anos, contados da data de sua emissão."
+               }
+              ]
+             },
+             {
+              "kind": "omissis",
+              "id": "art1_cpt_alt1_art5_omi1",
+              "label": "..."
+             },
+             {
+              "kind": "paragraph",
+              "id": "art1_cpt_alt1_art5_par3",
+              "label": "§ 3º",
+              "quote": {
+               "closes": true,
+               "amendmentNote": "(NR)"
+              },
+              "blocks": [
+               {
+                "text": "A renovação será requerida com antecedência de sessenta dias."
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "article",
+      "id": "art2",
+      "label": "Art. 2º",
+      "children": [
+       {
+        "kind": "caput",
+        "id": "art2_cpt",
+        "label": "",
+        "blocks": [
+         {
+          "text": "Esta Lei entra em vigor após decorridos noventa dias de sua publicação oficial."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "finalPart": {
+    "locationDate": {
+     "text": "Brasília, 20 de junho de 2022; 201º da Independência e 134º da República."
+    },
+    "signatures": [
+     "PRESIDENTE DA REPÚBLICA (assinatura sintética)"
+    ]
+   }
+  }
+ },
+ "conversion": {
+  "status": "ok",
+  "warnings": [
+   {
+    "code": "AVISO_SINTETICO_ASSINATURA_PRESUMIDA",
+    "severity": "info",
+    "message": "Assinatura presumida na linha seguinte ao fecho (aviso sintético, para ilustrar).",
+    "line": 9,
+    "context": {
+     "texto": "PRESIDENTE DA REPÚBLICA (assinatura sintética)"
+    }
+   }
+  ],
+  "ontology": {
+   "ok": true,
+   "violations": []
+  }
+ }
+}
