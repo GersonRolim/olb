@@ -5,6 +5,7 @@ Gera:
   docs/demo/dados.json      tabelas do caso, vetores das versões, vigência lida do grafo e execução antecipada das regras
   docs/demo/index.html      a mesma interface do motor, ligada ao adaptador local
   docs/demo/adaptador.js    as rotas da API, portadas para JavaScript (busca, citador, precedentes, fila, regras)
+  docs/demo/lexjson.js      aba LexJson (v2.0.0), montada por tools/montar_aba_lexjson.py
   motor/testes/esperado.json  respostas do motor em Python, usadas pelo teste de paridade com o JavaScript
 Sem expressão regular."""
 import os, sys, json, shutil, tempfile, importlib.util
@@ -100,6 +101,8 @@ def main():
            '# 0 violações e 1 aviso (R82, o alerta que o livro mostra de propósito).\n'
            '# CASO SINTÉTICO: normas, números, textos, datas e pessoas inventados. Licença: CC BY 4.0. https://creativecommons.org/licenses/by/4.0/\n\n')
     open(os.path.join(RAIZ, 'docs', 'grafo-projetado.ttl'), 'w', encoding='utf-8').write(cab + M.g.serialize(format='turtle'))
+    sm = importlib.util.spec_from_file_location('aba_lexjson', os.path.join(RAIZ, 'tools', 'montar_aba_lexjson.py'))
+    aba = importlib.util.module_from_spec(sm); sm.loader.exec_module(aba); aba.main()   # v2.0.0: aba LexJson
     print('demo exportada em', DEMO)
 
 if __name__ == '__main__':

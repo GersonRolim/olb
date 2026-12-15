@@ -1,0 +1,33 @@
+@prefix olb:  <https://w3id.org/olb#> .
+@prefix olbv: <https://w3id.org/olb/vocab#> .
+@prefix lj:   <https://w3id.org/olb/lexjson-exemplo#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Gerado por lexjson/camada_semantica.py a partir de um LexJson. Só entra no grafo o que o arquivo sustenta.
+# Caso sintético: normas, números, datas e textos inventados. Licença: CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+
+# ============================================================ NORMAS
+lj:L99001 a olb:LeiOrdinaria ; olb:urn "urn:lex:br:federal:lei:2015-05-12;99001" ;
+    olb:rotulo "Norma alterada, identificada pela URN urn:lex:br:federal:lei:2015-05-12;99001" ;
+    olb:dataEpigrafe "2015-05-12"^^xsd:date ;
+    olb:pendenciaData "Norma conhecida só pela URN, obtida pelo catálogo. A data de publicação e o início de vigência não constam do LexJson da norma alteradora, e nenhuma data é estimada." .
+lj:L99002 a olb:LeiOrdinaria ; olb:urn "urn:lex:br:federal:lei:2022-06-20;99002" ;
+    olb:rotulo "LEI Nº 99.002, DE 20 DE JUNHO DE 2022 (lida do LexJson)" ;
+    olb:dataEpigrafe "2022-06-20"^^xsd:date ;
+    olb:pendenciaData "O LexJson registra só a criação (2022-06-20). A data de publicação e o início de vigência não constam do arquivo, e nenhuma data é estimada." .
+
+# ============================================================ ARTIGOS (o texto fica no caput, que exigiria versão com data)
+lj:L99001_art5 a olb:Artigo ; olb:idFragmento "art5" ; olb:temPaiImediato lj:L99001 .
+lj:L99002_art1 a olb:Artigo ; olb:idFragmento "art1" ; olb:temPaiImediato lj:L99002 .
+
+# ============================================================ COMANDOS E RELAÇÕES
+lj:C1 a olb:ComandoAlteracao ; olb:enunciadoEm lj:L99002_art1 ; olb:alvo lj:L99001_art5 ;
+    olb:verbo olbv:daNovaRedacao ; olb:estado olbv:cmdPendente ; olb:causaPendencia olbv:causaTextoAnteriorAusente ;
+    olb:textoCitado "Art. 5º O registro terá validade de oito anos, contados da data de sua emissão. (...) § 3º A renovação será requerida com antecedência de sessenta dias." ;
+    olb:motivoPendencia "O LexJson da norma alteradora traz o novo texto, mas não o texto anterior do alvo. Nenhuma versão é gerada até a carga do texto oficial." .
+lj:R1 a olb:RelacaoNormativa ; olb:origem lj:L99002_art1 ; olb:destino lj:L99001_art5 ;
+    olb:tipoRelacao olbv:altera ; olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:pendente ;
+    olb:derivadaDe lj:C1 ;
+    olb:pendenciaData "O início de efeito depende da vigência da norma alteradora, que não consta do LexJson. Nenhuma data é estimada." ;
+    olb:fundamentoLegal "Comando expresso na LEI Nº 99.002, DE 20 DE JUNHO DE 2022, Art. 1º (bloco art1_cpt_alt1 do LexJson)" ;
+    olb:evidencia "LexJson: remissão ../2015/lei/l99001.htm, convertida pelo catálogo em urn:lex:br:federal:lei:2015-05-12;99001; conferência de legística do documento sem violações (1 aviso)." .
