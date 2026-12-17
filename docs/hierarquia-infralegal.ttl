@@ -13,6 +13,7 @@
 @prefix olbv: <https://w3id.org/olb/vocab#> .
 @prefix hi:   <https://w3id.org/olb/hi#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 hi:Uniao a olb:EnteFederativo ; olb:esfera olbv:esferaFederal ; olb:rotulo "União" .
 hi:CNSP a olb:OrgaoColegiado ; olb:orgaoDe hi:Uniao ; olb:rotulo "Conselho Nacional de Seguros Privados (CNSP)" .
@@ -46,14 +47,14 @@ hi:ResSUSEP081_2026 a olb:Resolucao ;
     olb:emitidaPor hi:ConselhoDiretorSUSEP ; olb:tornadaPublicaPor hi:SUSEP ;
     olb:dataDeliberacao "2026-03-25"^^xsd:date ; olb:dataEpigrafe "2026-03-26"^^xsd:date ; olb:dataPublicacao "2026-03-30"^^xsd:date ;
     olb:inicioVigencia "2026-04-01"^^xsd:date ;
-    olb:condicaoDeAplicacao "Sem marco de aplicação separado: o texto traz apenas a data de início de vigência." .
+    rdfs:comment "Nota sobre a fonte: o texto traz apenas a data de início de vigência, sem marco de aplicação separado."@pt .
 # Início de vigência: art. 18 da Resolução SUSEP 081/2026, "entra em vigor em 1º de abril de 2026". O art. 17 revoga a Resolução SUSEP 67/2025.
-# Aplicação: a Resolução SUSEP 081/2026 não traz regra de transição nem data de aplicação separada. Por isso não há olb:inicioAplicacaoObrigatoria, e olb:condicaoDeAplicacao registra essa informação.
+# Aplicação: a Resolução SUSEP 081/2026 não traz regra de transição nem data de aplicação separada. Por isso não há olb:inicioAplicacaoObrigatoria, e a informação fica em nota (rdfs:comment), porque olb:condicaoDeAplicacao é reservada às situações a que uma data de aplicação se refere.
 # Preâmbulo: o Superintendente torna público o que o Conselho Diretor decidiu em reunião ordinária de 25.03.2026, com base no art. 8º, caput, V e XI,
 # do Anexo I da Resolução CNSP 483/2025. Conferido no DOU em 11 nov. 2026.
 
 # ============================================================ v2.1.0 · ATOS REVOGADOS E RELAÇÕES DE REVOGAÇÃO
-# Os dois atos revogados trazem só a identificação, o emissor e as datas que as fontes sustentam. Conferidos em bases secundárias (Legisweb, Legismap e Okai) e na comunicação da SUSEP, e não no PDF do DOU.
+# Os dois atos revogados trazem só a identificação, o emissor e as datas que as fontes sustentam. Resolução CNSP 407/2021: epígrafe de 29.03.2021, deliberação em sessão ordinária de 26.03.2021 (preâmbulo) e vigência em 1º.04.2021 (art. 32), conferidas no documento oficial hospedado pela SUSEP (https://www2.susep.gov.br/safe/scripts/bnweb/bnmapi.exe?router=upload%2F24494). A publicação em 31.03.2021 e os dados da Resolução SUSEP 67/2025 vêm de bases secundárias (Legisweb, Legismap e Okai).
 hi:ResCNSP407_2021 a olb:Resolucao ;
     olb:urn "urn:lex:br:conselho.nacional.seguros.privados:resolucao:2021-03-29;407" ;
     olb:rotulo "Resolução CNSP nº 407, de 29.03.2021 (seguros de danos para grandes riscos)" ; olb:ambitoTerritorial hi:Uniao ;

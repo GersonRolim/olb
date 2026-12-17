@@ -17,11 +17,11 @@ A 2.1.0 separa, na ontologia e na ABox de exemplo, a decisão e a aplicação da
 O que entrou:
 
 - Três propriedades em `olb.ttl`: `olb:dataDeliberacao` (data da deliberação do órgão emissor sobre o ato normativo, distinta de `olb:dataDecisao`, que registra a decisão de uma pessoa ou agente no Capítulo 23), `olb:inicioAplicacaoObrigatoria` (data a partir da qual a norma se aplica obrigatoriamente, quando a própria norma a separa da vigência) e `olb:condicaoDeAplicacao` (as situações a que a data se refere, ou a informação de que o texto não traz marco de aplicação separado).
-- Em `docs/hierarquia-infralegal.ttl`: a decisão, a aplicação obrigatória da Resolução CNSP nº 496/2026 (05.01.2027, para contratos formados ou renovados) e as duas revogações reais, `olbv:revoga`, da Resolução CNSP nº 407/2021 pela nº 496 e da Resolução SUSEP nº 67/2025 pela nº 81, com os dois atos revogados. A Resolução SUSEP nº 81/2026 não traz data de aplicação separada, e a ABox preserva essa informação.
+- Em `docs/hierarquia-infralegal.ttl`: a decisão, a aplicação obrigatória da Resolução CNSP nº 496/2026 (05.01.2027, para contratos formados ou renovados) e as duas revogações reais, `olbv:revoga`, da Resolução CNSP nº 407/2021 pela nº 496 e da Resolução SUSEP nº 67/2025 pela nº 81, com os dois atos revogados. A Resolução SUSEP nº 81/2026 não traz data de aplicação separada: a ABox não preenche `olb:inicioAplicacaoObrigatoria` nem `olb:condicaoDeAplicacao` e registra a ausência em nota (`rdfs:comment`).
 - Duas regras: R91 (a deliberação é uma data única e não é posterior à epígrafe) e R92 (a aplicação obrigatória é uma data única, vem com a condição de aplicação e não precede a vigência), com testes negativos T92, T93 e T94 em `docs/testes-negativos.ttl`.
 - `tools/testar_hierarquia_infralegal.py`: dez testes por consultas SPARQL que recuperam essas informações e conferem a conformidade com as 91 regras.
 
-Os atos revogados foram conferidos em bases secundárias e na comunicação da SUSEP, e não no PDF do Diário Oficial.
+Na Resolução CNSP nº 407/2021, a epígrafe, a deliberação e a vigência foram conferidas no documento oficial hospedado pela SUSEP. A publicação dela e os dados da Resolução SUSEP nº 67/2025 vêm de bases secundárias, e a conferência em fonte primária está pendente.
 
 ## Versão 2.0.0 (15 de dezembro de 2026)
 

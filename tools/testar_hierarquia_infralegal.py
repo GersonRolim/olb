@@ -27,8 +27,9 @@ confere('3 deliberação <= epígrafe <= publicação nos três atos com deliber
 r = um('SELECT ?a ?c WHERE { hi:ResCNSP496_2026 olb:inicioAplicacaoObrigatoria ?a ; olb:condicaoDeAplicacao ?c }')
 confere('4 CNSP 496: aplicação obrigatória em 2027-01-05 com condição de aplicação', len(r) == 1 and r[0][0] == '2027-01-05' and 'formados ou renovados' in r[0][1], str(r))
 r = um('SELECT ?a WHERE { hi:ResSUSEP081_2026 olb:inicioAplicacaoObrigatoria ?a }')
-c = um('SELECT ?c WHERE { hi:ResSUSEP081_2026 olb:condicaoDeAplicacao ?c }')
-confere('5 SUSEP 81: sem data de aplicação separada, com a informação de que não há marco separado', r == [] and len(c) == 1 and 'Sem marco' in c[0][0], str(r) + str(c))
+c = um('PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT ?c WHERE { hi:ResSUSEP081_2026 rdfs:comment ?c }')
+c2 = um('SELECT ?c WHERE { hi:ResSUSEP081_2026 olb:condicaoDeAplicacao ?c }')
+confere('5 SUSEP 81: sem data de aplicação separada, sem condição de aplicação, e a ausência de marco registrada em nota', r == [] and c2 == [] and len(c) == 1 and 'sem marco de aplicação separado' in c[0][0], str(r) + str(c))
 r = um('SELECT ?v ?a WHERE { hi:ResCNSP496_2026 olb:inicioVigencia ?v ; olb:inicioAplicacaoObrigatoria ?a }')
 confere('6 CNSP 496: a aplicação não precede a vigência e as duas datas são distintas', len(r) == 1 and r[0][0] < r[0][1], str(r))
 # 7 a 9: revogação
