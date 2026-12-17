@@ -60,23 +60,31 @@ def regras():
         if i < 0: break
         j = s.index('"@pt', i); msg = s[i + len('sh:message "'):j]
         cat.setdefault(msg[:3], msg); i = j
-    neg = open(os.path.join(DOCS, 'testes-negativos.ttl'), encoding='utf-8').read().split('\n')
-    blocos = {}; k = 0
-    while k < len(neg):
-        ln = neg[k]
-        if ln.startswith('# T') and ' · R' in ln:
-            partes = ln[2:].split(' · '); tid, rid = partes[0], partes[1].split(' ')[0]; desc = partes[-1]
-            corpo = []; k += 1
-            while k < len(neg) and neg[k].strip() != '': corpo.append(neg[k]); k += 1
-            blocos.setdefault(rid, []).append({'teste': tid, 'descricao': desc, 'turtle': '\n'.join(corpo)})
-        k += 1
+    def blocos_de(arquivo):
+        neg = open(os.path.join(DOCS, arquivo), encoding='utf-8').read().split('\n'); res = {}; k = 0
+        while k < len(neg):
+            ln = neg[k]
+            if ln.startswith('# ') and ' · ' in ln:
+                partes = [x.strip() for x in ln[2:].split(' · ')]
+                tid = next((x.split(' ')[0] for x in partes if x[:1] in ('T', 'H') and x.split(' ')[0][1:].replace('T', '').isdigit()), None)
+                rid = next((x.split(' ')[0] for x in partes if x[:1] == 'R' and x.split(' ')[0][1:].isdigit()), None)
+                if tid and rid:
+                    corpo = []; k += 1
+                    while k < len(neg) and neg[k].strip() != '' and not neg[k].startswith('#'): corpo.append(neg[k]); k += 1
+                    k -= 1
+                    res.setdefault(rid, []).append({'teste': tid, 'descricao': partes[-1], 'turtle': '\n'.join(corpo), 'arquivo': arquivo})
+            k += 1
+        return res
     from pyshacl import validate
-    g = Graph()
-    for n in ('testes-negativos.ttl', 'olb.ttl', 'vocab.ttl'): g.parse(os.path.join(DOCS, n))
-    _, rg, _ = validate(g, shacl_graph=Graph().parse(os.path.join(DOCS, 'shapes.ttl')), inference='none', advanced=True)
     disp = {}
-    for r in rg.subjects(SH.resultMessage, None):
-        m = str(rg.value(r, SH.resultMessage))[:3]; disp.setdefault(m, set()).add(str(rg.value(r, SH.focusNode)).rsplit('#', 1)[-1])
+    for arquivo, extras in (('testes-negativos.ttl', []), ('testes-hierarquia-infralegal.ttl', ['hierarquia-infralegal.ttl'])):
+        g = Graph()
+        for n in [arquivo] + extras + ['olb.ttl', 'vocab.ttl']: g.parse(os.path.join(DOCS, n))
+        _, rg, _ = validate(g, shacl_graph=Graph().parse(os.path.join(DOCS, 'shapes.ttl')), inference='none', advanced=True)
+        for r in rg.subjects(SH.resultMessage, None):
+            m = str(rg.value(r, SH.resultMessage))[:3]; disp.setdefault(m, set()).add(str(rg.value(r, SH.focusNode)).rsplit('#', 1)[-1])
+    blocos = blocos_de('testes-negativos.ttl')
+    for rid, l in blocos_de('testes-hierarquia-infralegal.ttl').items(): blocos.setdefault(rid, []).extend(l)
     out = []
     for rid in sorted(cat):
         out.append({'regra': rid, 'mensagem': cat[rid], 'severidade': 'aviso' if rid in avisos else 'violação',
@@ -93,19 +101,19 @@ def hierarquia(g):
 BOTOES = ' <button role="tab" aria-selected="false" data-aba="consultas">Consultas</button>\n <button role="tab" aria-selected="false" data-aba="catalogo">Catálogo de regras</button>\n <button role="tab" aria-selected="false" data-aba="hierarquia">Órgãos emissores e suas relações</button>\n'
 SECOES = '''<section id="consultas" hidden>
  <div class="cartao"><h3>Perguntas que a ontologia responde</h3>
-  <div class="meta">Cada pergunta é uma consulta em <abbr title="SPARQL Protocol and RDF Query Language: a linguagem do W3C para consultar grafos de conhecimento.">SPARQL</abbr>, rodada sobre a <abbr title="ABox: a parte da ontologia que guarda os fatos (os atos e suas datas). Arquivo docs/hierarquia-infralegal.ttl.">ABox</abbr> da OLB 2.1.0 durante a geração da demonstração. O texto da consulta e o resultado foram calculados com os arquivos do pacote. Não são consultas interativas no navegador.</div></div>
+  <div class="meta">Cada pergunta é uma consulta em <abbr title="SPARQL Protocol and RDF Query Language: a linguagem do W3C para consultar grafos de conhecimento.">SPARQL</abbr>, rodada sobre a <abbr title="ABox: a parte da ontologia que guarda os fatos (os atos e suas datas). Arquivo docs/hierarquia-infralegal.ttl.">ABox</abbr> da OLB 2.1.0 durante a geração da demonstração. <b>Dados: atos reais.</b> O texto da consulta e o resultado foram calculados com os arquivos do pacote. Não são consultas interativas no navegador.</div></div>
  <div id="saidaConsultas"></div>
 </section>
 <section id="catalogo" hidden>
- <div class="cartao"><h3>As 93 regras de validação, com o teste negativo de cada uma</h3>
-  <div class="meta"><abbr title="Violação: erro de preenchimento, o dado deve ser corrigido.">Violação</abbr> pede correção. <abbr title="Aviso: a combinação de dados requer conferência da fonte.">Aviso</abbr> pede conferência. O teste negativo é um trecho de dados feito para violar a regra de propósito. Cada teste mostra o resultado esperado (a regra deve disparar) e o efetivamente executado durante a geração da demonstração.</div>
+ <div class="cartao"><h3>As 93 regras de validação e seus testes</h3>
+  <div class="meta"><abbr title="Violação: erro de preenchimento, o dado deve ser corrigido.">Violação</abbr> pede correção. <abbr title="Aviso: a combinação de dados requer conferência da fonte.">Aviso</abbr> pede conferência. O teste negativo é um trecho de dados sintético, feito para violar a regra de propósito. Cada teste mostra o resultado esperado (a regra deve disparar) e o efetivamente executado durante a geração da demonstração.</div>
   <div class="linha" style="margin-top:10px"><div><label for="rgBusca">Buscar na regra</label><input type="text" id="rgBusca" placeholder="ex.: vigência, versão, R88"></div>
   <div><label for="rgSev">Tipo</label><select id="rgSev"><option value="">todos</option><option>violação</option><option>aviso</option></select></div></div></div>
  <div id="saidaCatalogo"></div>
 </section>
 <section id="hierarquia" hidden>
  <div class="cartao"><h3>Órgãos emissores e suas relações</h3>
-  <div class="meta">Quatro relações diferentes, que não se confundem: autoria e publicação (quem decidiu e quem tornou público), vinculação administrativa (a que órgão pertence), precedência normativa (quem fixa as diretrizes que outro executa) e o nível da espécie do ato. A <abbr title="Nível hierárquico: posição da espécie normativa na pirâmide. Nível 0 é a Constituição. Nível menor prevalece sobre nível maior.">hierarquia</abbr> decide primeiro pela espécie do ato. Entre atos do mesmo nível, a <abbr title="Precedência normativa: um órgão fixa as diretrizes que outro executa. Diferente de prevalência, que é o resultado da escolha entre duas normas.">precedência entre emissores</abbr> decide antes da competência. Quando o critério não está registrado, a regra R88 avisa.</div></div>
+  <div class="meta"><b>Dados: atos e órgãos reais.</b> Quatro relações diferentes, que não se confundem: autoria e publicação (quem decidiu e quem tornou público), vinculação administrativa (a que órgão pertence), precedência normativa (quem fixa as diretrizes que outro executa) e o nível da espécie do ato. A <abbr title="Nível hierárquico: posição da espécie normativa na pirâmide. Nível 0 é a Constituição. Nível menor prevalece sobre nível maior.">hierarquia</abbr> decide primeiro pela espécie do ato. Entre atos do mesmo nível, a <abbr title="Precedência normativa: um órgão fixa as diretrizes que outro executa. Diferente de prevalência, que é o resultado da escolha entre duas normas.">precedência entre emissores</abbr> decide antes da competência. Quando o critério não está registrado, a regra R88 avisa.</div></div>
  <div id="saidaHierarquia"></div>
 </section>
 '''
@@ -130,8 +138,8 @@ SCRIPT = '''<script>
   function pintar(){
     const q=$('#rgBusca').value.toLowerCase(), sv=$('#rgSev').value;
     const l=REGRAS.filter(r=>(!sv||r.severidade===sv)&&(!q||(r.regra+' '+r.mensagem).toLowerCase().includes(q)));
-    $('#saidaCatalogo').innerHTML=`<p class="meta">${l.length} de ${REGRAS.length} regras.</p>`+l.map(r=>`<div class="cartao"><h3>${esc(r.regra)} ${selo(r.severidade,r.severidade==='aviso'?'aviso':'perigo')}</h3><div>${esc(r.mensagem.slice(r.regra.length+1).trim())}</div>
-      ${r.testes.map(t=>`<details><summary class="meta">Teste negativo ${esc(t.teste)}: ${esc(t.descricao)} ${selo('esperado: '+r.regra+' dispara','neutro')} ${t.disparou?selo('executado: disparou','ok'):selo('executado: não disparou','perigo')}</summary><pre class="mono" style="white-space:pre-wrap;font-size:12px">${esc(t.turtle)}</pre></details>`).join('')||'<p class="meta">Sem teste negativo dedicado nesta versão.</p>'}</div>`).join('');
+    $('#saidaCatalogo').innerHTML=`<p class="meta">${l.length} de ${REGRAS.length} regras. ${REGRAS.filter(r=>r.testes.length).length} têm ao menos um teste negativo dedicado, num total de ${REGRAS.reduce((a,r)=>a+r.testes.length,0)} testes.</p>`+l.map(r=>`<div class="cartao"><h3>${esc(r.regra)} ${selo(r.severidade,r.severidade==='aviso'?'aviso':'perigo')}</h3><div>${esc(r.mensagem.slice(r.regra.length+1).trim())}</div>
+      ${r.testes.map(t=>`<details><summary class="meta">Teste negativo ${esc(t.teste)}: ${esc(t.descricao)} ${selo('esperado: '+r.regra+' dispara','neutro')} ${t.disparou?selo('executado: disparou','ok'):selo('executado: não disparou','perigo')}</summary><pre class="mono" style="white-space:pre-wrap;font-size:12px">${esc(t.turtle)}</pre></details>`).join('')||'<p class="meta">Sem teste negativo dedicado nesta versão. Dados: testes sintéticos.</p>'}</div>`).join('');
   }
   async function catalogo(){
     try{ REGRAS=await (await fetch('regras-catalogo.json')).json(); $('#rgBusca').oninput=pintar; $('#rgSev').onchange=pintar; pintar(); }

@@ -89,7 +89,7 @@ def main():
     os.makedirs(DEMO, exist_ok=True)
     json.dump(dados(M), open(os.path.join(DEMO, 'dados.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     html = open(os.path.join(AQUI, 'static', 'index.html'), encoding='utf-8').read()
-    faixa = '<div class="faixa" style="background:#e3f1e6;color:#2f6b3f">Demonstração no navegador: roda inteira nesta página, sem servidor, sobre o caso sintético já calculado. Nada é gravado e nenhum dado seu sai do navegador. A decisão da fila é uma simulação.</div>\n'
+    faixa = '<div class="faixa" style="background:#e3f1e6;color:#2f6b3f">Demonstração no navegador, com dados e resultados preparados a partir do pacote OLB. Reúne um caso sintético e exemplos de atos reais. As validações e consultas apresentadas foram executadas durante a geração da demonstração, e a página só serve arquivos estáticos, sem executar o motor em servidor. Nada é gravado e nenhum dado seu sai do navegador. A decisão na fila de revisão é simulada.</div>\n'
     html = html.replace('<div class="faixa">', faixa + '<div class="faixa">', 1)
     html = html.replace('<script>\nconst $=', '<script src="adaptador.js"></script>\n<script>\nconst $=', 1)
     assert 'adaptador.js' in html

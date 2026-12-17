@@ -43,7 +43,7 @@ table{border-collapse:collapse;width:100%;font:14px system-ui,sans-serif}th,td{t
 </head>
 <body>
 <header><h1>Motor público de busca da OLB</h1><span>Implementação de referência do livro "Do Barro ao Significado"</span></header>
-<div class="faixa">A demonstração reúne um caso sintético (abas Busca a Regras, com normas, decisões, números e datas inventados) e exemplos de atos reais (abas Ciclo de vida do ato, Dados inválidos, Consultas, Catálogo de regras e Órgãos emissores). Cada aba identifica a origem dos seus dados. Informação, não parecer.</div>
+<div class="faixa">Cada aba identifica se apresenta dados de atos reais, dados sintéticos ou alterações criadas para testar as regras. Informação, não parecer.</div>
 <nav role="tablist">
  <button role="tab" aria-selected="true" data-aba="busca">Busca</button>
  <button role="tab" aria-selected="false" data-aba="citador">Citador</button>
@@ -79,7 +79,7 @@ table{border-collapse:collapse;width:100%;font:14px system-ui,sans-serif}th,td{t
  <div class="linha"><div><label for="rd">Dispositivo</label><input type="text" id="rd" style="min-width:260px" value="L99001:art5"></div><div><label for="rdata">Data</label><input type="date" id="rdata" value="2024-01-10"></div><button class="pri" id="bRegra">Qual redação vigora?</button><button class="sec" id="bReexec">Reexecutar as regras agora</button></div>
  <div id="saidaRegra"></div>
 </section>
-<div class="rodape">Motor da OLB v2.1.0 · caso sintético · o vetor encontra, o grafo filtra e relaciona, o relacional prova. Nenhum modelo foi treinado: o pipeline é determinístico.</div>
+<div class="rodape">Motor da OLB v2.1.0 · o vetor encontra, o grafo filtra e relaciona, o relacional prova. Nenhum modelo foi treinado: o pipeline é determinístico.</div>
 </main>
 <script>
 const $=s=>document.querySelector(s), esc=s=>String(s==null?'':s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;');
