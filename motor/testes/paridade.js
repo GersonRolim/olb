@@ -1,4 +1,4 @@
-// Motor da OLB v2.1.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
+// Motor da OLB v2.1.1 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 // Paridade: o adaptador JavaScript (demonstração no navegador) deve responder como o motor em Python.
 const fs = require('fs'), path = require('path');
 const { criarAdaptador } = require(path.join(__dirname, '..', 'adaptador.js'));

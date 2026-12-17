@@ -1,4 +1,4 @@
-# OLB v2.1.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
+# OLB v2.1.1 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 """Acrescenta à demonstração no navegador (docs/demo) as abas "Ciclo de vida do ato" e "Dados inválidos".
 
 As duas leem a ABox docs/hierarquia-infralegal.ttl e as regras de docs/shapes.ttl no momento da montagem:
@@ -86,7 +86,7 @@ def invalidos():
 BOTOES = ' <button role="tab" aria-selected="false" data-aba="ciclo">Ciclo de vida do ato</button>\n <button role="tab" aria-selected="false" data-aba="invalidos">Dados inválidos</button>\n'
 SECOES = '''<section id="ciclo" hidden>
  <div class="cartao"><h3>Da deliberação à aplicação: o ciclo de vida de quatro Resoluções reais</h3>
-  <div class="meta"><b>Dados: atos reais.</b> Cada data abaixo é lida da <abbr title="ABox: a parte da ontologia que guarda os fatos (os atos e suas datas), e não as definições. Arquivo docs/hierarquia-infralegal.ttl.">ABox</abbr> de exemplo da OLB, versão 2.1.0. <abbr title="Vigorar é o ato entrar em vigor. Aplicar é a regra passar a valer para os casos a que se refere. As duas datas podem coincidir, e podem se separar.">Vigência e aplicação</abbr> são fatos distintos, e a OLB os registra em propriedades diferentes. Passe o mouse ou toque nos termos sublinhados para ler a explicação.</div></div>
+  <div class="meta"><b>Dados: atos reais.</b> Cada data abaixo é lida da <abbr title="ABox: a parte da ontologia que guarda os fatos (os atos e suas datas), e não as definições. Arquivo docs/hierarquia-infralegal.ttl.">ABox</abbr> de exemplo da OLB, versão 2.1.1. <abbr title="Vigorar é o ato entrar em vigor. Aplicar é a regra passar a valer para os casos a que se refere. As duas datas podem coincidir, e podem se separar.">Vigência e aplicação</abbr> são fatos distintos, e a OLB os registra em propriedades diferentes. Passe o mouse ou toque nos termos sublinhados para ler a explicação.</div></div>
  <div id="saidaCiclo"></div>
 </section>
 <section id="invalidos" hidden>

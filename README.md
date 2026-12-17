@@ -10,11 +10,11 @@ Artefatos da Ontologia da Legislação Brasileira (OLB). Identificadores persist
 - Em detalhe: CC BY 4.0 para o que os autores escreveram (`olb.ttl`, `vocab.ttl`, `shapes.ttl`, `caso`, `grafo-projetado`, `comunidades`, `decisoes-judiciais`, `testes-negativos`, `ht`, `correspondencia-lexml-olb`, `lexjson-exemplo` e os exemplos sintéticos de `lexjson/exemplos/`), CC0 1.0 para os fatos sobre atos oficiais (`cf`, `mh`, `pr`, `hi`) e Apache 2.0 para o código. Ver `LICENSE.md` e `NOTICE`.
 - Contato: Gerson Rolim.
 
-## Versão 2.1.0 (17 de dezembro de 2026)
+## Versão 2.1.1 (17 de dezembro de 2026)
 
-A 2.1.0 separa, na ontologia e na ABox de exemplo, a decisão e a aplicação da epígrafe, da publicação e da vigência (Capítulo 15, seção 15.4 do livro). Nada do que existia na 2.0.0 deixou de funcionar. `shapes.ttl` passa de 89 para 93 regras (R91 a R94, com R57 ainda reservada), e os avisos passam de nove para onze e o catálogo (`vocab.ttl`) é o mesmo.
+A 2.1.1 separa, na ontologia e na ABox de exemplo, a decisão e a aplicação da epígrafe, da publicação e da vigência (Capítulo 15, seção 15.4 do livro). Nada do que existia na 2.0.0 deixou de funcionar. `shapes.ttl` passa de 89 para 93 regras (R91 a R94, com R57 ainda reservada), e os avisos passam de nove para onze e o catálogo (`vocab.ttl`) é o mesmo.
 
-A versão 2.1.0 corrige a severidade efetiva das regras R36, R37, R63, R68, R74 e R75. Embora documentadas como avisos, suas formas não declaravam essa severidade, e a validação as reportava como violações. Agora produzem avisos. Aplicações que usam a severidade dos resultados devem considerar essa mudança.
+A versão 2.1.1 corrige a severidade efetiva das regras R36, R37, R63, R68, R74 e R75. Embora documentadas como avisos, suas formas não declaravam essa severidade, e a validação as reportava como violações. Agora produzem avisos. Aplicações que usam a severidade dos resultados devem considerar essa mudança.
 
 O que entrou:
 
@@ -43,7 +43,7 @@ O que entrou, sem alterar a ontologia, o catálogo nem as 89 regras (`olb.ttl`, 
 
 O LexJson é o formato em JSON da Secretaria Especial para Assuntos Jurídicos (SAJ), da Casa Civil da Presidência da República. O mérito do formato é da SAJ. Os conversores são da obra, escritos a partir dos exemplos consultados, e não são oficiais. Nenhum arquivo da SAJ acompanha o pacote.
 
-Testes: `python3 lexjson/testar.py` (acrescente `--xsd caminho/lexml-br-rigido.xsd` para validar no esquema oficial do LexML, que não acompanha o pacote), `python3 motor/testar.py`, `python3 motor/testar_demo.py` e `python3 motor/validar.py` e, desde a 2.1.0, `python3 tools/testar_hierarquia_infralegal.py`.
+Testes: `python3 lexjson/testar.py` (acrescente `--xsd caminho/lexml-br-rigido.xsd` para validar no esquema oficial do LexML, que não acompanha o pacote), `python3 motor/testar.py`, `python3 motor/testar_demo.py` e `python3 motor/validar.py` e, desde a 2.1.1, `python3 tools/testar_hierarquia_infralegal.py`.
 
 ## Como citar
 

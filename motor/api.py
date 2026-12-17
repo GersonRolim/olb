@@ -1,4 +1,4 @@
-# Motor da OLB v2.1.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
+# Motor da OLB v2.1.1 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 # Caso sintético. API HTTP do motor público de busca. Somente leitura, exceto a decisão humana na fila de revisão.
 import os, sys, importlib.util
 from flask import Flask, jsonify, request, send_from_directory

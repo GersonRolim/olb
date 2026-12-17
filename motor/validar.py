@@ -1,4 +1,4 @@
-# Motor da OLB v2.1.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0). Caso sintético. Validação regra a regra do grafo projetado.
+# Motor da OLB v2.1.1 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0). Caso sintético. Validação regra a regra do grafo projetado.
 import os, sys, importlib.util
 os.environ['OLB_RELOGIO_FIXO'] = '1'
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -7,7 +7,7 @@ reg = mot.reg; bc = mot.bc
 bc.verificar_artefatos()
 M = mot.Motor(); g = M.g
 val = reg.validar_por_regra(g, bc.TEC)
-print('Motor da OLB v2.1.0 · validação do grafo projetado do caso sintético')
+print('Motor da OLB v2.1.1 · validação do grafo projetado do caso sintético')
 print('artefatos: olb.ttl, vocab.ttl, shapes.ttl (SHA-256 conferido contra SHA256SUMS.txt)')
 print('triplas do grafo projetado: %d' % val['triplas'])
 print('regras declaradas em shapes.ttl: %d' % val['regras_declaradas'])

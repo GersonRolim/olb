@@ -1,6 +1,6 @@
 # Motor da OLB
 
-Implementação de referência do livro *Do Barro ao Significado*: um motor público de busca e um motor de regras, sobre o caso sintético. Informação, não parecer. Licença Apache 2.0. Versão 2.1.0, de 17 de dezembro de 2026.
+Implementação de referência do livro *Do Barro ao Significado*: um motor público de busca e um motor de regras, sobre o caso sintético. Informação, não parecer. Licença Apache 2.0. Versão 2.1.1, de 17 de dezembro de 2026.
 
 O vetor encontra, o grafo filtra e liga, o relacional prova. Nenhum modelo foi treinado: o pipeline é determinístico. Nenhuma norma, decisão, número ou data do caso é real.
 

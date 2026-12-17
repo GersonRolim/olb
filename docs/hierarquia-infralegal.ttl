@@ -1,6 +1,6 @@
 # OLB · ABox de exemplo · hierarquia infralegal entre emissores (CNSP e SUSEP)
-# OLB · v2.1.0 · 17 de dezembro de 2026 · Gerson Rolim e Sueli Rolim
-# Na v2.1.0: a data da decisão (olb:dataDeliberacao), a aplicação obrigatória da Resolução CNSP 496/2026 (olb:inicioAplicacaoObrigatoria e olb:condicaoDeAplicacao) e as duas revogações (olbv:revoga), com os dois atos revogados. Sobre a v0.14 de 11 de novembro de 2026.
+# OLB · v2.1.1 · 17 de dezembro de 2026 · Gerson Rolim e Sueli Rolim
+# Na v2.1.1: a data da decisão (olb:dataDeliberacao), a aplicação obrigatória da Resolução CNSP 496/2026 (olb:inicioAplicacaoObrigatoria e olb:condicaoDeAplicacao) e as duas revogações (olbv:revoga), com os dois atos revogados. Sobre a v0.14 de 11 de novembro de 2026.
 # DADOS REAIS, de exemplo. Fundamento da precedência: Decreto-Lei 73/1966, art. 32, I, II e IV, e art. 36, caput (redação da LC 213/2025).
 # Os incisos I e II e o art. 36 foram conferidos no texto compilado do Planalto em 11 nov. 2026. O inciso IV consta do preâmbulo da Resolução CNSP 496/2026 no DOU.
 # Resolução CNSP 496/2026 e Resolução SUSEP 081/2026: conferidas no DOU em 11 nov. 2026, em PDF das páginas do in.gov.br.
@@ -54,7 +54,7 @@ hi:ResSUSEP081_2026 a olb:Resolucao ;
 # Preâmbulo: o Superintendente torna público o que o Conselho Diretor decidiu em reunião ordinária de 25.03.2026, com base no art. 8º, caput, V e XI,
 # do Anexo I da Resolução CNSP 483/2025. Conferido no DOU em 11 nov. 2026.
 
-# ============================================================ v2.1.0 · ATOS REVOGADOS E RELAÇÕES DE REVOGAÇÃO
+# ============================================================ v2.1.1 · ATOS REVOGADOS E RELAÇÕES DE REVOGAÇÃO
 # Os dois atos revogados trazem só a identificação, o emissor e as datas que as fontes sustentam, com as conferências abaixo e seus limites de acesso.
 # Resolução CNSP 407/2021: epígrafe de 29.03.2021, deliberação em sessão ordinária de 26.03.2021 (preâmbulo) e vigência em 1º.04.2021 (art. 32), conferidas no documento oficial hospedado pela SUSEP (https://www2.susep.gov.br/safe/scripts/bnweb/bnmapi.exe?router=upload%2F24494). A publicação em 31.03.2021, Seção 1, p. 162-163, consta do informativo do Conselho da Justiça Federal (https://www.cjf.jus.br/cjf/2021/04/douinforme-31-03-2021), fonte institucional, e não foi lida no fac-símile do DOU.
 # Resolução SUSEP 67/2025: deliberação em 05.11.2025 (reunião ordinária do Conselho Diretor, preâmbulo), epígrafe de 06.11.2025 e vigência em 08.11.2025 (art. 14), lidas na página 51 do DOU nº 213, de 07.11.2025, Seção 1, em reprodução do fac-símile hospedada por terceiro (https://diaoficial.com/documento/2075254/2025_11_07_ASSINADO_do1), e não no servidor da Imprensa Nacional. A publicação em 07.11.2025, Seção 1, p. 51, consta também do art. 17 da Resolução SUSEP 81/2026, no documento oficial da SUSEP (https://www2.susep.gov.br/safe/scripts/bnweb/bnmapi.exe?router=upload%2F31317).
