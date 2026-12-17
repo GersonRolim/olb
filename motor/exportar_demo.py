@@ -6,6 +6,7 @@ Gera:
   docs/demo/index.html      a mesma interface do motor, ligada ao adaptador local
   docs/demo/adaptador.js    as rotas da API, portadas para JavaScript (busca, citador, precedentes, fila, regras)
   docs/demo/lexjson.js      aba LexJson (v2.0.0), montada por tools/montar_aba_lexjson.py
+  docs/demo/ciclo.json e invalidos.json  abas do ciclo de vida do ato e dos dados inválidos (v2.1.0), montadas por tools/montar_aba_ciclo.py
   motor/testes/esperado.json  respostas do motor em Python, usadas pelo teste de paridade com o JavaScript
 Sem expressão regular."""
 import os, sys, json, shutil, tempfile, importlib.util
@@ -103,6 +104,10 @@ def main():
     open(os.path.join(RAIZ, 'docs', 'grafo-projetado.ttl'), 'w', encoding='utf-8').write(cab + M.g.serialize(format='turtle'))
     sm = importlib.util.spec_from_file_location('aba_lexjson', os.path.join(RAIZ, 'tools', 'montar_aba_lexjson.py'))
     aba = importlib.util.module_from_spec(sm); sm.loader.exec_module(aba); aba.main()   # v2.0.0: aba LexJson
+    sc = importlib.util.spec_from_file_location('aba_ciclo', os.path.join(RAIZ, 'tools', 'montar_aba_ciclo.py'))
+    abc = importlib.util.module_from_spec(sc); sc.loader.exec_module(abc); abc.main()   # v2.1.0: abas do ciclo de vida do ato e dos dados inválidos
+    sd = importlib.util.spec_from_file_location('abas_extras', os.path.join(RAIZ, 'tools', 'montar_abas_extras.py'))
+    abx = importlib.util.module_from_spec(sd); sd.loader.exec_module(abx); abx.main()   # v2.1.0: consultas, catálogo de regras e hierarquia
     print('demo exportada em', DEMO)
 
 if __name__ == '__main__':

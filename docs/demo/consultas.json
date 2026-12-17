@@ -1,0 +1,228 @@
+[
+ {
+  "titulo": "Quais Resoluções registradas vigoravam em uma data?",
+  "nota": "Vigência lida de olb:inicioVigencia e olb:fimVigencia. O fim da vigência é exclusivo: no dia em que o ato revogador passa a valer, o revogado já não vigora.",
+  "sparql": "SELECT ?rotulo WHERE {\n  ?r a olb:Resolucao ; olb:rotulo ?rotulo ; olb:inicioVigencia ?i .\n  OPTIONAL { ?r olb:fimVigencia ?f }\n  FILTER (?i <= \"2026-04-01\"^^xsd:date && (!BOUND(?f) || ?f > \"2026-04-01\"^^xsd:date))\n} ORDER BY ?rotulo",
+  "por_data": [
+   {
+    "data": "2026-03-31",
+    "legivel": "31.03.2026",
+    "colunas": [
+     "rotulo"
+    ],
+    "linhas": [
+     [
+      "Resolução CNSP nº 407, de 29.03.2021 (seguros de danos para grandes riscos)"
+     ],
+     [
+      "Resolução SUSEP nº 067, de 06.11.2025 (estrutura da DISUC)"
+     ]
+    ]
+   },
+   {
+    "data": "2026-04-01",
+    "legivel": "01.04.2026",
+    "colunas": [
+     "rotulo"
+    ],
+    "linhas": [
+     [
+      "Resolução CNSP nº 407, de 29.03.2021 (seguros de danos para grandes riscos)"
+     ],
+     [
+      "Resolução SUSEP nº 081, de 26.03.2026 (estrutura da DISUC)"
+     ]
+    ]
+   },
+   {
+    "data": "2026-08-17",
+    "legivel": "17.08.2026",
+    "colunas": [
+     "rotulo"
+    ],
+    "linhas": [
+     [
+      "Resolução CNSP nº 407, de 29.03.2021 (seguros de danos para grandes riscos)"
+     ],
+     [
+      "Resolução SUSEP nº 081, de 26.03.2026 (estrutura da DISUC)"
+     ]
+    ]
+   },
+   {
+    "data": "2026-08-18",
+    "legivel": "18.08.2026",
+    "colunas": [
+     "rotulo"
+    ],
+    "linhas": [
+     [
+      "Resolução CNSP nº 496, de 17.08.2026"
+     ],
+     [
+      "Resolução SUSEP nº 081, de 26.03.2026 (estrutura da DISUC)"
+     ]
+    ]
+   },
+   {
+    "data": "2025-11-07",
+    "legivel": "07.11.2025",
+    "colunas": [
+     "rotulo"
+    ],
+    "linhas": [
+     [
+      "Resolução CNSP nº 407, de 29.03.2021 (seguros de danos para grandes riscos)"
+     ]
+    ]
+   },
+   {
+    "data": "2025-11-08",
+    "legivel": "08.11.2025",
+    "colunas": [
+     "rotulo"
+    ],
+    "linhas": [
+     [
+      "Resolução CNSP nº 407, de 29.03.2021 (seguros de danos para grandes riscos)"
+     ],
+     [
+      "Resolução SUSEP nº 067, de 06.11.2025 (estrutura da DISUC)"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "titulo": "Que atos foram revogados, por quem, e desde quando?",
+  "nota": "As revogações são relações do tipo olbv:revoga, com origem, destino, início do efeito e fundamento legal.",
+  "sparql": "SELECT ?revogador ?revogado ?desde ?fundamento WHERE {\n  ?rel a olb:RelacaoNormativa ; olb:tipoRelacao olbv:revoga ; olb:origem ?o ; olb:destino ?d ;\n       olb:inicioEfeito ?desde ; olb:fundamentoLegal ?fundamento .\n  ?o olb:rotulo ?revogador . ?d olb:rotulo ?revogado .\n} ORDER BY ?desde",
+  "colunas": [
+   "revogador",
+   "revogado",
+   "desde",
+   "fundamento"
+  ],
+  "linhas": [
+   [
+    "Resolução SUSEP nº 081, de 26.03.2026 (estrutura da DISUC)",
+    "Resolução SUSEP nº 067, de 06.11.2025 (estrutura da DISUC)",
+    "2026-04-01",
+    "Art. 17 da Resolução SUSEP 081/2026"
+   ],
+   [
+    "Resolução CNSP nº 496, de 17.08.2026",
+    "Resolução CNSP nº 407, de 29.03.2021 (seguros de danos para grandes riscos)",
+    "2026-08-18",
+    "Art. 53 da Resolução CNSP 496/2026"
+   ]
+  ]
+ },
+ {
+  "titulo": "Que atos têm aplicação obrigatória separada da vigência?",
+  "nota": "Só aparece quando o ato separa as duas datas. A Resolução SUSEP nº 81/2026 não aparece: o texto não traz marco de aplicação separado.",
+  "sparql": "SELECT ?rotulo ?vigencia ?aplicacao ?condicao WHERE {\n  ?r olb:rotulo ?rotulo ; olb:inicioVigencia ?vigencia ; olb:inicioAplicacaoObrigatoria ?aplicacao ;\n     olb:condicaoDeAplicacao ?condicao .\n}",
+  "colunas": [
+   "rotulo",
+   "vigencia",
+   "aplicacao",
+   "condicao"
+  ],
+  "linhas": [
+   [
+    "Resolução CNSP nº 496, de 17.08.2026",
+    "2026-08-18",
+    "2027-01-05",
+    "Contratos de seguros de danos formados ou renovados a partir desta data. Os planos já registrados devem ser adaptados até 04.01.2027."
+   ]
+  ]
+ },
+ {
+  "titulo": "Quais são as datas de cada ato, da deliberação à publicação?",
+  "nota": "Quatro datas distintas, cada uma em sua propriedade. A deliberação e a epígrafe podem coincidir.",
+  "sparql": "SELECT ?rotulo ?deliberacao ?epigrafe ?publicacao ?vigencia WHERE {\n  ?r a olb:Resolucao ; olb:rotulo ?rotulo ; olb:dataDeliberacao ?deliberacao ; olb:dataEpigrafe ?epigrafe ;\n     olb:dataPublicacao ?publicacao ; olb:inicioVigencia ?vigencia .\n} ORDER BY ?epigrafe",
+  "colunas": [
+   "rotulo",
+   "deliberacao",
+   "epigrafe",
+   "publicacao",
+   "vigencia"
+  ],
+  "linhas": [
+   [
+    "Resolução CNSP nº 407, de 29.03.2021 (seguros de danos para grandes riscos)",
+    "2021-03-26",
+    "2021-03-29",
+    "2021-03-31",
+    "2021-04-01"
+   ],
+   [
+    "Resolução SUSEP nº 067, de 06.11.2025 (estrutura da DISUC)",
+    "2025-11-05",
+    "2025-11-06",
+    "2025-11-07",
+    "2025-11-08"
+   ],
+   [
+    "Resolução SUSEP nº 081, de 26.03.2026 (estrutura da DISUC)",
+    "2026-03-25",
+    "2026-03-26",
+    "2026-03-30",
+    "2026-04-01"
+   ],
+   [
+    "Resolução CNSP nº 496, de 17.08.2026",
+    "2026-08-17",
+    "2026-08-17",
+    "2026-08-18",
+    "2026-08-18"
+   ]
+  ]
+ },
+ {
+  "titulo": "Quem decidiu e quem tornou público cada ato?",
+  "nota": "O Conselho Diretor da SUSEP decide em reunião, e o Superintendente torna público o ato (preâmbulo da Resolução SUSEP nº 81/2026).",
+  "sparql": "SELECT ?rotulo ?decidiu ?tornouPublico WHERE {\n  ?r a olb:Resolucao ; olb:rotulo ?rotulo ; olb:emitidaPor ?e ; olb:tornadaPublicaPor ?p .\n  ?e olb:rotulo ?decidiu . ?p olb:rotulo ?tornouPublico .\n} ORDER BY ?rotulo",
+  "colunas": [
+   "rotulo",
+   "decidiu",
+   "tornouPublico"
+  ],
+  "linhas": [
+   [
+    "Resolução CNSP nº 407, de 29.03.2021 (seguros de danos para grandes riscos)",
+    "Conselho Nacional de Seguros Privados (CNSP)",
+    "Superintendência de Seguros Privados (SUSEP)"
+   ],
+   [
+    "Resolução CNSP nº 496, de 17.08.2026",
+    "Conselho Nacional de Seguros Privados (CNSP)",
+    "Superintendência de Seguros Privados (SUSEP)"
+   ],
+   [
+    "Resolução SUSEP nº 081, de 26.03.2026 (estrutura da DISUC)",
+    "Conselho Diretor da Superintendência de Seguros Privados (SUSEP)",
+    "Superintendência de Seguros Privados (SUSEP)"
+   ]
+  ]
+ },
+ {
+  "titulo": "Que órgão precede normativamente outro?",
+  "nota": "A precedência entre emissores decide antes da competência (regra R88).",
+  "sparql": "SELECT ?precede ?precedido WHERE {\n  ?a olb:precedeNormativamente ?b . ?a olb:rotulo ?precede . ?b olb:rotulo ?precedido .\n}",
+  "colunas": [
+   "precede",
+   "precedido"
+  ],
+  "linhas": [
+   [
+    "Conselho Nacional de Seguros Privados (CNSP)",
+    "Superintendência de Seguros Privados (SUSEP)"
+   ],
+   [
+    "Conselho Nacional de Seguros Privados (CNSP)",
+    "Conselho Diretor da Superintendência de Seguros Privados (SUSEP)"
+   ]
+  ]
+ }
+]

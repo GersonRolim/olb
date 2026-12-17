@@ -1,0 +1,1069 @@
+[
+ {
+  "regra": "R01",
+  "mensagem": "R01. Todo dispositivo tem exatamente um pai imediato.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T01",
+    "descricao": "inciso órfão, sem pai imediato",
+    "turtle": "t:T01 a olb:Inciso ; olb:idFragmento \"art1_cpt_inc9\" .\nt:vT01 a olb:Versao ; olb:versaoDe t:T01 ; olb:inicioVigencia \"2020-01-13\"^^xsd:date ; olb:textoLiteral \"inciso órfão;\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R02",
+  "mensagem": "R02. Todo dispositivo tem exatamente um identificador de fragmento.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T57",
+    "descricao": "caput sem identificador de fragmento",
+    "turtle": "t:T57_art a olb:Artigo ; olb:idFragmento \"art57\" ; olb:temPaiImediato t:LeiZ .\nt:T57 a olb:Caput ; olb:temPaiImediato t:T57_art .\nt:vT57 a olb:Versao ; olb:versaoDe t:T57 ; olb:inicioVigencia \"2022-03-02\"^^xsd:date ; olb:textoLiteral \"Texto sintético.\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R03",
+  "mensagem": "R03. Um dispositivo pertence a no máximo um agrupador imediato.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T58",
+    "descricao": "parágrafo agrupado em dois agrupadores imediatos",
+    "turtle": "t:T58_art a olb:Artigo ; olb:idFragmento \"art58\" ; olb:temPaiImediato t:LeiZ .\nt:T58_cap1 a olb:Capitulo ; olb:idFragmento \"cap58a\" ; olb:temPaiImediato t:LeiZ .\nt:T58_cap2 a olb:Capitulo ; olb:idFragmento \"cap58b\" ; olb:temPaiImediato t:LeiZ .\nt:T58 a olb:Paragrafo ; olb:idFragmento \"art58_par1u\" ; olb:temPaiImediato t:T58_art ; olb:agrupadoEm t:T58_cap1 , t:T58_cap2 .\nt:vT58 a olb:Versao ; olb:versaoDe t:T58 ; olb:inicioVigencia \"2022-03-02\"^^xsd:date ; olb:textoLiteral \"Texto sintético.\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R04",
+  "mensagem": "R04. Ciclo na hierarquia de dispositivos: nenhum dispositivo é parte de si mesmo.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T03",
+    "descricao": "ciclo entre dois incisos",
+    "turtle": "t:T03a a olb:Inciso ; olb:idFragmento \"c1\" ; olb:temPaiImediato t:T03b .\nt:T03b a olb:Inciso ; olb:idFragmento \"c2\" ; olb:temPaiImediato t:T03a .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R05",
+  "mensagem": "R05. O pai imediato do artigo é a norma.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T59",
+    "descricao": "artigo cujo pai imediato é outro artigo, e não a norma",
+    "turtle": "t:T59_art a olb:Artigo ; olb:idFragmento \"art59\" ; olb:temPaiImediato t:LeiZ .\nt:T59 a olb:Artigo ; olb:idFragmento \"art59b\" ; olb:temPaiImediato t:T59_art .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R06",
+  "mensagem": "R06. Um artigo tem no máximo um caput.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T60",
+    "descricao": "artigo com dois caputs",
+    "turtle": "t:T60_art a olb:Artigo ; olb:idFragmento \"art60\" ; olb:temPaiImediato t:LeiZ .\nt:T60_cpt a olb:Caput ; olb:idFragmento \"art60_cpt\" ; olb:temPaiImediato t:T60_art .\nt:vT60_cpt a olb:Versao ; olb:versaoDe t:T60_cpt ; olb:inicioVigencia \"2022-03-02\"^^xsd:date ; olb:textoLiteral \"Texto sintético.\" .\nt:T60 a olb:Caput ; olb:idFragmento \"art60_cpt2\" ; olb:temPaiImediato t:T60_art .\nt:vT60 a olb:Versao ; olb:versaoDe t:T60 ; olb:inicioVigencia \"2022-03-02\"^^xsd:date ; olb:textoLiteral \"Texto sintético.\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R07",
+  "mensagem": "R07. O pai imediato do caput e do parágrafo é o artigo.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T61",
+    "descricao": "caput cujo pai imediato é a norma, e não o artigo",
+    "turtle": "t:T61 a olb:Caput ; olb:idFragmento \"art61_cpt\" ; olb:temPaiImediato t:LeiZ .\nt:vT61 a olb:Versao ; olb:versaoDe t:T61 ; olb:inicioVigencia \"2022-03-02\"^^xsd:date ; olb:textoLiteral \"Texto sintético.\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R08",
+  "mensagem": "R08. O inciso pende do caput ou de parágrafo.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T62",
+    "descricao": "inciso que pende diretamente do artigo",
+    "turtle": "t:T62_art a olb:Artigo ; olb:idFragmento \"art62\" ; olb:temPaiImediato t:LeiZ .\nt:T62 a olb:Inciso ; olb:idFragmento \"art62_inc1\" ; olb:temPaiImediato t:T62_art .\nt:vT62 a olb:Versao ; olb:versaoDe t:T62 ; olb:inicioVigencia \"2022-03-02\"^^xsd:date ; olb:textoLiteral \"Texto sintético.\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R09",
+  "mensagem": "R09. A alínea pende de inciso.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T02",
+    "descricao": "alínea pendurada no caput (pai errado)",
+    "turtle": "t:T02 a olb:Alinea ; olb:idFragmento \"art1_cpt_ali1\" ; olb:temPaiImediato t:X_art1_cpt .\nt:vT02 a olb:Versao ; olb:versaoDe t:T02 ; olb:inicioVigencia \"2020-01-13\"^^xsd:date ; olb:textoLiteral \"alínea sem inciso;\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R10",
+  "mensagem": "R10. O item pende de alínea.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T63",
+    "descricao": "item que pende de inciso, e não de alínea",
+    "turtle": "t:T63_art a olb:Artigo ; olb:idFragmento \"art63\" ; olb:temPaiImediato t:LeiZ .\nt:T63_cpt a olb:Caput ; olb:idFragmento \"art63_cpt\" ; olb:temPaiImediato t:T63_art .\nt:vT63_cpt a olb:Versao ; olb:versaoDe t:T63_cpt ; olb:inicioVigencia \"2022-03-02\"^^xsd:date ; olb:textoLiteral \"Texto sintético.\" .\nt:T63_inc a olb:Inciso ; olb:idFragmento \"art63_cpt_inc1\" ; olb:temPaiImediato t:T63_cpt .\nt:vT63_inc a olb:Versao ; olb:versaoDe t:T63_inc ; olb:inicioVigencia \"2022-03-02\"^^xsd:date ; olb:textoLiteral \"Texto sintético.\" .\nt:T63 a olb:Item ; olb:idFragmento \"art63_cpt_inc1_ite1\" ; olb:temPaiImediato t:T63_inc .\nt:vT63 a olb:Versao ; olb:versaoDe t:T63 ; olb:inicioVigencia \"2022-03-02\"^^xsd:date ; olb:textoLiteral \"Texto sintético.\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R11",
+  "mensagem": "R11. Dispositivo com texto tem ao menos uma versão. O artigo não tem: seu texto está no caput.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T64",
+    "descricao": "caput sem nenhuma versão",
+    "turtle": "t:T64_art a olb:Artigo ; olb:idFragmento \"art64\" ; olb:temPaiImediato t:LeiZ .\nt:T64 a olb:Caput ; olb:idFragmento \"art64_cpt\" ; olb:temPaiImediato t:T64_art .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R12",
+  "mensagem": "R12. A norma tem exatamente uma URN LexML (urn:lex:br...).",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T11",
+    "descricao": "URN fora do padrão e publicação posterior à vigência",
+    "turtle": "t:T11 a olb:LeiOrdinaria ; olb:urn \"lei-12-2020\" ;\n    olb:dataEpigrafe \"2020-02-01\"^^xsd:date ; olb:dataPublicacao \"2020-03-01\"^^xsd:date ; olb:inicioVigencia \"2020-02-15\"^^xsd:date .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R13",
+  "mensagem": "R13. A data da epígrafe existe e não é posterior à da publicação.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T65",
+    "descricao": "norma com data de epígrafe posterior à da publicação",
+    "turtle": "t:T65 a olb:LeiOrdinaria ; olb:urn \"urn:lex:br:federal:lei:2022-04-10;9165\" ; olb:dataEpigrafe \"2022-04-10\"^^xsd:date ; olb:dataPublicacao \"2022-04-05\"^^xsd:date ; olb:inicioVigencia \"2022-04-05\"^^xsd:date .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R14",
+  "mensagem": "R14. A publicação, quando registrada, não é posterior ao início de vigência.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T66",
+    "descricao": "norma com publicação posterior ao início de vigência",
+    "turtle": "t:T66 a olb:LeiOrdinaria ; olb:urn \"urn:lex:br:federal:lei:2022-05-01;9166\" ; olb:dataEpigrafe \"2022-05-01\"^^xsd:date ; olb:dataPublicacao \"2022-05-10\"^^xsd:date ; olb:inicioVigencia \"2022-05-05\"^^xsd:date .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R15",
+  "mensagem": "R15. A norma tem no máximo um início de vigência.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T67",
+    "descricao": "norma com dois inícios de vigência",
+    "turtle": "t:T67 a olb:LeiOrdinaria ; olb:urn \"urn:lex:br:federal:lei:2022-06-01;9167\" ; olb:dataEpigrafe \"2022-06-01\"^^xsd:date ; olb:dataPublicacao \"2022-06-02\"^^xsd:date ; olb:inicioVigencia \"2022-06-02\"^^xsd:date , \"2022-06-03\"^^xsd:date .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R16",
+  "mensagem": "R16. Todo documento é documento de exatamente uma norma.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T68",
+    "descricao": "documento sem norma de origem",
+    "turtle": "t:T68 a olb:Documento ; olb:tipoDocumento olbv:publicacaoOficial .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R17",
+  "mensagem": "R17. Todo documento tem tipo: publicação oficial, compilação, ficha de metadados ou retificação.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T69",
+    "descricao": "documento com tipo fora do vocabulário",
+    "turtle": "t:T69 a olb:Documento ; olb:documentoDe t:LeiZ ; olb:tipoDocumento olbv:tipoInexistente .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R18",
+  "mensagem": "R18. Toda versão é versão de exatamente um dispositivo.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T70",
+    "descricao": "versão sem dispositivo",
+    "turtle": "t:T70 a olb:Versao ; olb:inicioVigencia \"2022-03-02\"^^xsd:date ; olb:textoLiteral \"Texto sintético.\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R19",
+  "mensagem": "R19. A versão tem um início de vigência não posterior ao fim, quando houver fim. Início igual ao fim só com versão nula (R76).",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T71",
+    "descricao": "versão com fim de vigência anterior ao início",
+    "turtle": "t:T71_art a olb:Artigo ; olb:idFragmento \"art71\" ; olb:temPaiImediato t:LeiZ .\nt:T71_cpt a olb:Caput ; olb:idFragmento \"art71_cpt\" ; olb:temPaiImediato t:T71_art .\nt:T71 a olb:Versao ; olb:versaoDe t:T71_cpt ; olb:inicioVigencia \"2022-09-10\"^^xsd:date ; olb:fimVigencia \"2022-09-01\"^^xsd:date ; olb:textoLiteral \"Texto sintético.\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R20",
+  "mensagem": "R20. Toda versão tem texto literal.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T05",
+    "descricao": "versão sem texto literal",
+    "turtle": "t:X_art2 a olb:Artigo ; olb:idFragmento \"art2\" ; olb:temPaiImediato t:LeiX .\nt:X_art2_cpt a olb:Caput ; olb:idFragmento \"art2_cpt\" ; olb:temPaiImediato t:X_art2 .\nt:vT05 a olb:Versao ; olb:versaoDe t:X_art2_cpt ; olb:inicioVigencia \"2020-01-13\"^^xsd:date .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R21",
+  "mensagem": "R21. A situação vem do vocabulário controlado.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T72",
+    "descricao": "versão com situação fora do vocabulário",
+    "turtle": "t:T72_art a olb:Artigo ; olb:idFragmento \"art72\" ; olb:temPaiImediato t:LeiZ .\nt:T72_cpt a olb:Caput ; olb:idFragmento \"art72_cpt\" ; olb:temPaiImediato t:T72_art .\nt:T72 a olb:Versao ; olb:versaoDe t:T72_cpt ; olb:inicioVigencia \"2022-03-02\"^^xsd:date ; olb:textoLiteral \"Texto sintético.\" ; olb:situacao olbv:situacaoInexistente .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R22",
+  "mensagem": "R22. Duas versões do mesmo dispositivo não podem vigorar no mesmo dia.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T04",
+    "descricao": "duas versões do mesmo caput vigorando no mesmo período",
+    "turtle": "t:vT04 a olb:Versao ; olb:versaoDe t:X_art1_cpt ; olb:inicioVigencia \"2020-06-01\"^^xsd:date ; olb:textoLiteral \"Versão sobreposta.\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R23",
+  "mensagem": "R23. Nenhuma versão começa antes da vigência da norma a que o dispositivo pertence.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T15",
+    "descricao": "versão que começa antes da vigência da própria norma",
+    "turtle": "t:vT15 a olb:Versao ; olb:versaoDe t:Y_art1_cpt ; olb:inicioVigencia \"2019-01-01\"^^xsd:date ; olb:fimVigencia \"2019-06-01\"^^xsd:date ;\n    olb:textoLiteral \"Versão anterior à existência do decreto.\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R24",
+  "mensagem": "R24. A relação tem exatamente uma origem.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T73",
+    "descricao": "relação sem origem",
+    "turtle": "t:T73 a olb:RelacaoNormativa ; olb:destino t:LeiX ; olb:tipoRelacao olbv:referencia ; olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:declarada ; olb:fundamentoLegal \"texto sintético\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R25",
+  "mensagem": "R25. A relação tem exatamente um destino.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T74",
+    "descricao": "relação sem destino",
+    "turtle": "t:T74 a olb:RelacaoNormativa ; olb:origem t:LeiZ ; olb:tipoRelacao olbv:referencia ; olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:declarada ; olb:fundamentoLegal \"texto sintético\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R26",
+  "mensagem": "R26. O tipo vem do catálogo de relações normativas.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T75",
+    "descricao": "relação com tipo fora do catálogo",
+    "turtle": "t:T75 a olb:RelacaoNormativa ; olb:origem t:LeiZ ; olb:destino t:LeiX ; olb:tipoRelacao olbv:tipoInexistente ; olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:declarada ; olb:fundamentoLegal \"texto sintético\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R27",
+  "mensagem": "R27. A relação declara sua camada de origem.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T76",
+    "descricao": "relação com camada de origem fora do vocabulário",
+    "turtle": "t:T76 a olb:RelacaoNormativa ; olb:origem t:LeiZ ; olb:destino t:LeiX ; olb:tipoRelacao olbv:referencia ; olb:camadaOrigem olbv:camadaInexistente ; olb:estado olbv:declarada ; olb:fundamentoLegal \"texto sintético\" ; olb:evidencia \"trecho sintético\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R28",
+  "mensagem": "R28. A relação tem exatamente um estado do ciclo de vida.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T77",
+    "descricao": "relação com estado fora do ciclo de vida",
+    "turtle": "t:T77 a olb:RelacaoNormativa ; olb:origem t:LeiZ ; olb:destino t:LeiX ; olb:tipoRelacao olbv:referencia ; olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:estadoInexistente ; olb:fundamentoLegal \"texto sintético\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R29",
+  "mensagem": "R29. Toda relação indica seu fundamento.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T78",
+    "descricao": "relação sem fundamento",
+    "turtle": "t:T78 a olb:RelacaoNormativa ; olb:origem t:LeiZ ; olb:destino t:LeiX ; olb:tipoRelacao olbv:referencia ; olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:declarada .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R30",
+  "mensagem": "R30. Relação que revoga ou altera tem data de início de efeito, ou registra a pendência.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T79",
+    "descricao": "relação que altera, sem início de efeito e sem pendência",
+    "turtle": "t:T79 a olb:RelacaoNormativa ; olb:origem t:LeiZ ; olb:destino t:LeiX ; olb:tipoRelacao olbv:altera ; olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:declarada ; olb:fundamentoLegal \"texto sintético\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R31",
+  "mensagem": "R31. Relação inferida só é canônica com decisão humana aprovada e registrada.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T06",
+    "descricao": "relação inferida por IA marcada como canônica sem decisão humana",
+    "turtle": "t:T06 a olb:RelacaoNormativa ; olb:origem t:Y_art1_cpt ; olb:destino t:X_art1_cpt ;\n    olb:tipoRelacao olbv:referencia ; olb:camadaOrigem olbv:camadaInferidaIA ; olb:estado olbv:canonica ;\n    olb:fundamentoLegal \"sintético\" ; olb:evidencia \"trecho sintético\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R32",
+  "mensagem": "R32. Relação com decisão de rejeição vigente não pode ser canônica: fica arquivada como proposta.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T13",
+    "descricao": "relação canônica apesar de decisão de rejeição vigente",
+    "turtle": "t:Dec13 a olb:Decisao ; olb:autor \"Pessoa do caso sintético\" ; olb:cargo \"sintético\" ; olb:dataDecisao \"2021-06-02T09:00:00\"^^xsd:dateTime ;\n    olb:resultado olbv:rejeitada ; olb:justificativa \"sintética\" .\nt:T13 a olb:RelacaoNormativa ; olb:origem t:Y_art1_cpt ; olb:destino t:X_art1_cpt ;\n    olb:tipoRelacao olbv:referencia ; olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:canonica ;\n    olb:decididaPor t:Dec13 ; olb:fundamentoLegal \"sintético\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R33",
+  "mensagem": "R33. Relação implícita (conflita_com, revoga_tacitamente) não pode ser declarada: nasce como proposta.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T07",
+    "descricao": "revogação tácita registrada como declarada",
+    "turtle": "t:T07 a olb:RelacaoNormativa ; olb:origem t:LeiX ; olb:destino t:Y_art1_cpt ;\n    olb:tipoRelacao olbv:revoga_tacitamente ; olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:proposta ;\n    olb:fundamentoLegal \"sintético\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R34",
+  "mensagem": "R34. Relação inferida carrega evidência literal.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T80",
+    "descricao": "relação inferida sem evidência literal",
+    "turtle": "t:T80 a olb:RelacaoNormativa ; olb:origem t:LeiZ ; olb:destino t:LeiX ; olb:tipoRelacao olbv:referencia ; olb:camadaOrigem olbv:camadaInferidaRegra ; olb:estado olbv:proposta ; olb:fundamentoLegal \"texto sintético\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R35",
+  "mensagem": "R35. Antinomia indica o critério de solução aplicável.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T14",
+    "descricao": "antinomia sem critério de solução",
+    "turtle": "t:T14 a olb:RelacaoNormativa ; olb:origem t:Y_art1_cpt ; olb:destino t:X_art1_cpt ;\n    olb:tipoRelacao olbv:conflita_com ; olb:camadaOrigem olbv:camadaInferidaIA ; olb:estado olbv:proposta ;\n    olb:fundamentoLegal \"sintético\" ; olb:evidencia \"trecho sintético\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R36",
+  "mensagem": "R36. Alerta de conflito hierárquico: a norma de origem tem nível inferior ao da norma de destino. Não bloqueia; pede revisão.",
+  "severidade": "aviso",
+  "testes": [
+   {
+    "teste": "T08",
+    "descricao": "decreto revoga dispositivo de lei",
+    "turtle": "t:T08 a olb:RelacaoNormativa ; olb:origem t:Y_art1_cpt ; olb:destino t:X_art1 ;\n    olb:tipoRelacao olbv:revoga_dispositivo ; olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:declarada ;\n    olb:inicioEfeito \"2021-05-06\"^^xsd:date ; olb:fundamentoLegal \"Decreto Y, art. 1º\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R37",
+  "mensagem": "R37. O efeito começa antes da vigência da norma que comanda. Em regra, o início de efeito de uma revogação ou de uma alteração coincide com o início de vigência do dispositivo que a comanda, e não com a publicação. Base legal: LINDB (Decreto-Lei nº 4.657/1942), arts. 1º e 2º, e Lei Complementar nº 95/1998, art. 8º, sobre a indicação expressa da vigência. A própria lei pode fixar vigências diferentes para partes do seu texto, como faz a Lei nº 13.709/2018, art. 65. Não dispara se a relação declara efeito retroativo, como a inconstitucionalidade.",
+  "severidade": "aviso",
+  "testes": [
+   {
+    "teste": "T81",
+    "descricao": "efeito que começa antes da vigência da norma que comanda",
+    "turtle": "t:T81 a olb:RelacaoNormativa ; olb:origem t:LeiZ ; olb:destino t:LeiX ; olb:tipoRelacao olbv:altera ; olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:declarada ; olb:fundamentoLegal \"texto sintético\" ; olb:inicioEfeito \"2022-01-15\"^^xsd:date .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R38",
+  "mensagem": "R38. O comando é enunciado em exatamente um dispositivo.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T82",
+    "descricao": "comando sem dispositivo que o enuncia",
+    "turtle": "t:T82 a olb:ComandoAlteracao ; olb:alvo t:Z_alvo ; olb:verbo olbv:acrescenta ; olb:estado olbv:cmdJaAplicado .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R39",
+  "mensagem": "R39. O comando tem exatamente um alvo.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T83",
+    "descricao": "comando sem alvo",
+    "turtle": "t:T83 a olb:ComandoAlteracao ; olb:enunciadoEm t:Z_enun ; olb:verbo olbv:acrescenta ; olb:estado olbv:cmdJaAplicado .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R40",
+  "mensagem": "R40. O comando está pendente, materializado ou já aplicado pela fonte.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T84",
+    "descricao": "comando com estado fora do ciclo de vida",
+    "turtle": "t:T84 a olb:ComandoAlteracao ; olb:enunciadoEm t:Z_enun ; olb:alvo t:Z_alvo ; olb:verbo olbv:acrescenta ; olb:estado olbv:estadoInexistente .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R41",
+  "mensagem": "R41. Comando pendente não materializa versão e informa o motivo (nunca fabricar redação).",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T09",
+    "descricao": "comando pendente que mesmo assim gerou versão (fabricação)",
+    "turtle": "t:vT09 a olb:Versao ; olb:versaoDe t:X_art2_cpt ; olb:inicioVigencia \"2021-05-06\"^^xsd:date ; olb:textoLiteral \"Redação plausível inventada.\" .\nt:T09 a olb:ComandoAlteracao ; olb:enunciadoEm t:Y_art1_cpt ; olb:alvo t:X_art2_cpt ;\n    olb:verbo olbv:daNovaRedacao ; olb:estado olbv:cmdPendente ; olb:materializa t:vT09 .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R42",
+  "mensagem": "R42. Comando materializado gera versão do próprio alvo.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T85",
+    "descricao": "comando materializado sem versão do alvo",
+    "turtle": "t:T85 a olb:ComandoAlteracao ; olb:enunciadoEm t:Z_enun ; olb:alvo t:Z_alvo ; olb:verbo olbv:acrescenta ; olb:estado olbv:cmdMaterializado .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R43",
+  "mensagem": "R43. Recorte literal: o texto da versão materializada é idêntico ao texto citado no comando.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T10",
+    "descricao": "versão materializada com texto diferente do citado (paráfrase)",
+    "turtle": "t:X_art3 a olb:Artigo ; olb:idFragmento \"art3\" ; olb:temPaiImediato t:LeiX .\nt:X_art3_cpt a olb:Caput ; olb:idFragmento \"art3_cpt\" ; olb:temPaiImediato t:X_art3 .\nt:vT10 a olb:Versao ; olb:versaoDe t:X_art3_cpt ; olb:inicioVigencia \"2021-05-06\"^^xsd:date ; olb:textoLiteral \"O prazo será de dez dias.\" .\nt:T10 a olb:ComandoAlteracao ; olb:enunciadoEm t:Y_art1_cpt ; olb:alvo t:X_art3_cpt ;\n    olb:verbo olbv:daNovaRedacao ; olb:estado olbv:cmdMaterializado ;\n    olb:textoCitado \"O prazo será de dez dias úteis.\" ; olb:materializa t:vT10 .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R44",
+  "mensagem": "R44. A decisão registra o autor.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T86",
+    "descricao": "decisão sem autor",
+    "turtle": "t:T86 a olb:Decisao ; olb:cargo \"Cargo sintético\" ; olb:dataDecisao \"2022-03-02T10:00:00\"^^xsd:dateTime ; olb:justificativa \"sintética\" ; olb:resultado olbv:aprovada .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R45",
+  "mensagem": "R45. A decisão registra o cargo.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T12",
+    "descricao": "decisão sem cargo",
+    "turtle": "t:T12 a olb:Decisao ; olb:autor \"Pessoa do caso sintético\" ; olb:dataDecisao \"2021-06-01T09:00:00\"^^xsd:dateTime ;\n    olb:resultado olbv:aprovada ; olb:justificativa \"sintética\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R46",
+  "mensagem": "R46. A decisão registra data e hora.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T87",
+    "descricao": "decisão com data sem hora",
+    "turtle": "t:T87 a olb:Decisao ; olb:autor \"Pessoa do caso sintético\" ; olb:cargo \"Cargo sintético\" ; olb:justificativa \"sintética\" ; olb:resultado olbv:aprovada ; olb:dataDecisao \"2022-03-02\"^^xsd:date .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R47",
+  "mensagem": "R47. A decisão registra a justificativa.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T88",
+    "descricao": "decisão sem justificativa",
+    "turtle": "t:T88 a olb:Decisao ; olb:autor \"Pessoa do caso sintético\" ; olb:cargo \"Cargo sintético\" ; olb:dataDecisao \"2022-03-02T10:00:00\"^^xsd:dateTime ; olb:resultado olbv:aprovada .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R48",
+  "mensagem": "R48. A decisão aprova ou rejeita.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T89",
+    "descricao": "decisão com resultado fora de aprovada e rejeitada",
+    "turtle": "t:T89 a olb:Decisao ; olb:autor \"Pessoa do caso sintético\" ; olb:cargo \"Cargo sintético\" ; olb:dataDecisao \"2022-03-02T10:00:00\"^^xsd:dateTime ; olb:justificativa \"sintética\" ; olb:resultado olbv:talvez .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R49",
+  "mensagem": "R49. Norma sem data de publicação ou de vigência registra a pendência: a data ausente não é estimada (nunca fabricar).",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T16",
+    "descricao": "norma sem data de publicação e sem pendência registrada",
+    "turtle": "t:T16 a olb:LeiOrdinaria ; olb:urn \"urn:lex:br:federal:lei:1890-01-07;9003\" ; olb:dataEpigrafe \"1890-01-07\"^^xsd:date .\n# T17 · R51 · texto modernizado sem regime ortográfico de origem\nt:vT17 a olb:Versao ; olb:versaoDe t:X_art3_cpt ; olb:inicioVigencia \"2020-01-13\"^^xsd:date ; olb:fimVigencia \"2021-05-06\"^^xsd:date ;\n    olb:textoLiteral \"O prazo será de cinco dias.\" ; olb:textoModernizado \"O prazo será de cinco dias.\" .\n# T18 · R50 · regime ortográfico fora do vocabulário\nt:vT18 a olb:Versao ; olb:versaoDe t:Y_art1_cpt ; olb:inicioVigencia \"2023-01-01\"^^xsd:date ; olb:textoLiteral \"Texto sintético.\" ;\n    olb:regimeOrtografico olbv:revogado .\n# T19 · R31 · tese doutrinária marcada como canônica sem decisão\nt:T19 a olb:RelacaoNormativa ; olb:origem t:LeiX ; olb:destino t:DecretoY ;\n    olb:tipoRelacao olbv:sucessor_logico_de ; olb:camadaOrigem olbv:camadaDoutrinaria ; olb:estado olbv:canonica ;\n    olb:fundamentoLegal \"sintético\" ; olb:evidencia \"trecho sintético\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R50",
+  "mensagem": "R50. O regime ortográfico da versão vem do vocabulário controlado.",
+  "severidade": "violação",
+  "testes": []
+ },
+ {
+  "regra": "R51",
+  "mensagem": "R51. Texto modernizado só existe ao lado do literal e com o regime ortográfico de origem declarado.",
+  "severidade": "violação",
+  "testes": []
+ },
+ {
+  "regra": "R52",
+  "mensagem": "R52. A forma de edição da Constituição vem do vocabulário controlado.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T90",
+    "descricao": "Constituição com forma de edição fora do vocabulário",
+    "turtle": "t:T90 a olb:Constituicao ; olb:urn \"urn:lex:br:federal:constituicao:1988-10-05;9190\" ; olb:dataEpigrafe \"1988-10-05\"^^xsd:date ; olb:dataPublicacao \"1988-10-05\"^^xsd:date ; olb:inicioVigencia \"1988-10-05\"^^xsd:date ; olb:formaEdicao olbv:formaInexistente .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R53",
+  "mensagem": "R53. Dispositivo com cláusula de revogação genérica não indica destino: a relação derivada dele nasce como proposta, nunca declarada.",
+  "severidade": "violação",
+  "testes": []
+ },
+ {
+  "regra": "R54",
+  "mensagem": "R54. A causa da pendência vem do vocabulário controlado.",
+  "severidade": "violação",
+  "testes": []
+ },
+ {
+  "regra": "R55",
+  "mensagem": "R55. Comando com leitura ambígua registra de duas a oito leituras possíveis; acima de oito, a causa é leitura ambígua por limite.",
+  "severidade": "violação",
+  "testes": []
+ },
+ {
+  "regra": "R56",
+  "mensagem": "R56. Relação derivada de comando com leitura ambígua nasce como proposta: nunca canônica sem decisão humana registrada.",
+  "severidade": "violação",
+  "testes": []
+ },
+ {
+  "regra": "R58",
+  "mensagem": "R58. Ato infralegal registra o órgão emissor: sem ele não há como resolver conflito por competência.",
+  "severidade": "violação",
+  "testes": []
+ },
+ {
+  "regra": "R59",
+  "mensagem": "R59. Competência tem exatamente um órgão ou ente competente.",
+  "severidade": "violação",
+  "testes": []
+ },
+ {
+  "regra": "R60",
+  "mensagem": "R60. Ato de efeito concreto não é norma: não origina nem recebe relação normativa.",
+  "severidade": "violação",
+  "testes": []
+ },
+ {
+  "regra": "R61",
+  "mensagem": "R61. Conflito resolvido pelo critério de competência aponta a competência invocada.",
+  "severidade": "violação",
+  "testes": []
+ },
+ {
+  "regra": "R62",
+  "mensagem": "R62. Competência compartilhada (comum, concorrente, suplementar) não resolve o conflito sozinha: a relação é proposta até decisão humana aprovada.",
+  "severidade": "violação",
+  "testes": []
+ },
+ {
+  "regra": "R63",
+  "mensagem": "R63. Resolução é ato de órgão colegiado (perfil do Decreto 12.002/2024): emissor singular pede revisão da espécie ou do órgão.",
+  "severidade": "aviso",
+  "testes": []
+ },
+ {
+  "regra": "R64",
+  "mensagem": "R64. Comunidade declara o tipo.",
+  "severidade": "violação",
+  "testes": []
+ },
+ {
+  "regra": "R65",
+  "mensagem": "R65. Comunidade é derivada: não tem estado do ciclo de vida, nunca é canônica e nunca é origem ou destino de relação normativa.",
+  "severidade": "violação",
+  "testes": []
+ },
+ {
+  "regra": "R66",
+  "mensagem": "R66. Resumo gerado cita ao menos uma versão, e só versões de dispositivos que são membros ou pertencem a normas membros.",
+  "severidade": "violação",
+  "testes": []
+ },
+ {
+  "regra": "R67",
+  "mensagem": "R67. Impacto implícito revelado por comunidade nasce como proposta: nunca declarado nem canônico sem decisão humana aprovada.",
+  "severidade": "violação",
+  "testes": []
+ },
+ {
+  "regra": "R68",
+  "mensagem": "R68. Um membro ganhou versão depois da geração: a comunidade e o resumo devem ser regenerados.",
+  "severidade": "aviso",
+  "testes": []
+ },
+ {
+  "regra": "R69",
+  "mensagem": "R69. Subcomunidade tem o mesmo tipo da comunidade-mãe, nível inferior e só membros que também são da mãe.",
+  "severidade": "violação",
+  "testes": []
+ },
+ {
+  "regra": "R70",
+  "mensagem": "R70. O hash registrado não corresponde ao texto literal: o texto foi alterado depois de registrado.",
+  "severidade": "violação",
+  "testes": []
+ },
+ {
+  "regra": "R71",
+  "mensagem": "R71. Cadeia de decisões rompida: o hash da decisão não confere com seus campos, ou o hash anterior não confere com a decisão anterior.",
+  "severidade": "violação",
+  "testes": []
+ },
+ {
+  "regra": "R72",
+  "mensagem": "R72. A raiz diária tem data.",
+  "severidade": "violação",
+  "testes": []
+ },
+ {
+  "regra": "R73",
+  "mensagem": "R73. Retificação antes da vigência (reiniciaVacatio) exige que o início de vigência da norma não seja anterior à data da retificação (LINDB, art. 1º, § 3º).",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T39",
+    "descricao": "retificação que reinicia a vacância, mas a vigência da norma ficou anterior à data da retificação",
+    "turtle": "t:T39 a olb:Documento ; olb:documentoDe t:LeiX ; olb:tipoDocumento olbv:retificacao ; olb:efeitoRetificacao olbv:reiniciaVacatio ; olb:dataRetificacao \"2020-02-01\"^^xsd:date .",
+    "disparou": true
+   },
+   {
+    "teste": "T40",
+    "descricao": "retificação de lei em vigor (lei nova) sem versão nova na data da retificação",
+    "turtle": "t:T40 a olb:Documento ; olb:documentoDe t:DecretoY ; olb:tipoDocumento olbv:retificacao ; olb:efeitoRetificacao olbv:leiNova ; olb:dataRetificacao \"2021-07-01\"^^xsd:date .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R74",
+  "mensagem": "R74. Versão que repete o texto de versão anterior já encerrada do mesmo dispositivo parece restauração. Sem cláusula expressa ou declaração de inconstitucionalidade da norma revogadora, a lei revogada não se restaura (LINDB, art. 2º, § 3º).",
+  "severidade": "aviso",
+  "testes": [
+   {
+    "teste": "T41",
+    "descricao": "versão que repete texto antigo depois do fim, sem cláusula expressa de restauração",
+    "turtle": "t:vT41a a olb:Versao ; olb:versaoDe t:Y_art1_cpt ; olb:inicioVigencia \"2021-05-01\"^^xsd:date ; olb:fimVigencia \"2021-09-01\"^^xsd:date ; olb:textoLiteral \"Texto restaurado sem cláusula.\" .\nt:vT41b a olb:Versao ; olb:versaoDe t:Y_art1_cpt ; olb:inicioVigencia \"2022-01-01\"^^xsd:date ; olb:textoLiteral \"Texto restaurado sem cláusula.\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R75",
+  "mensagem": "R75. Relação de medida provisória com fim de efeito: o dispositivo alvo precisa de versão que retome a eficácia na data do fim, porque a MP não convertida nunca revogou (CF, art. 62; STF, ADI 221).",
+  "severidade": "aviso",
+  "testes": [
+   {
+    "teste": "T42",
+    "descricao": "relação de medida provisória com fim de efeito e sem versão que retome a eficácia do alvo",
+    "turtle": "t:MPT42 a olb:MedidaProvisoria ; olb:urn \"urn:lex:br:federal:medida.provisoria:2021-01-04;1000\" ;\n    olb:dataEpigrafe \"2021-01-04\"^^xsd:date ; olb:dataPublicacao \"2021-01-04\"^^xsd:date ; olb:inicioVigencia \"2021-01-04\"^^xsd:date ; olb:fimVigencia \"2021-05-04\"^^xsd:date .\nt:MPT42_art1 a olb:Artigo ; olb:idFragmento \"art1\" ; olb:temPaiImediato t:MPT42 .\nt:MPT42_cpt a olb:Caput ; olb:idFragmento \"art1_cpt\" ; olb:temPaiImediato t:MPT42_art1 .\nt:vMPT42 a olb:Versao ; olb:versaoDe t:MPT42_cpt ; olb:inicioVigencia \"2021-01-04\"^^xsd:date ; olb:fimVigencia \"2021-05-04\"^^xsd:date ; olb:textoLiteral \"Fica revogado o art. 1º da Lei X.\" .\nt:T42 a olb:RelacaoNormativa ; olb:origem t:MPT42_cpt ; olb:destino t:X_art1_cpt ; olb:tipoRelacao olbv:revoga_dispositivo ;\n    olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:declarada ; olb:inicioEfeito \"2021-01-04\"^^xsd:date ; olb:fimEfeito \"2021-05-04\"^^xsd:date ; olb:fundamentoLegal \"MP, art. 1º\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R76",
+  "mensagem": "R76. Versão de duração zero (início igual ao fim) só é aceita com a marca de versão nula.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T43",
+    "descricao": "versão de duração zero sem a marca de versão nula",
+    "turtle": "t:vT43 a olb:Versao ; olb:versaoDe t:X_art2_cpt ; olb:inicioVigencia \"2020-02-02\"^^xsd:date ; olb:fimVigencia \"2020-02-02\"^^xsd:date ; olb:textoLiteral \"Duração zero sem marca.\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R77",
+  "mensagem": "R77. Toda decisão judicial tem órgão julgador, data de julgamento, identificador e tipo.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T44",
+    "descricao": "decisão judicial sem data de julgamento",
+    "turtle": "t:T44 a olb:DecisaoJudicial ; olb:tipoDecisaoJudicial olbv:acordao ; olb:orgaoJulgador t:TribT ; olb:identificadorDecisao \"Dec sem data\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R78",
+  "mensagem": "R78. A relação interpreta ou aplica liga uma decisão judicial a um dispositivo e registra a versão interpretada, que é versão desse dispositivo e vigia na data do julgamento.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T45",
+    "descricao": "a versão interpretada não vigia na data do julgamento (julgado em 2022; versão encerrada em 2021)",
+    "turtle": "t:T45 a olb:RelacaoNormativa ; olb:origem t:DecC ; olb:destino t:J_art1_cpt ; olb:tipoRelacao olbv:interpreta ; olb:versaoInterpretada t:vJ1 ;\n    olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:declarada ; olb:fundamentoLegal \"ementa\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R79",
+  "mensagem": "R79. A relação distingue ou supera liga uma decisão judicial a outra decisão judicial.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T46",
+    "descricao": "supera cujo destino é um dispositivo, e não uma decisão",
+    "turtle": "t:T46 a olb:RelacaoNormativa ; olb:origem t:DecB ; olb:destino t:J_art1_cpt ; olb:tipoRelacao olbv:supera ;\n    olb:camadaOrigem olbv:camadaInferidaIA ; olb:estado olbv:proposta ; olb:evidencia \"trecho\" ; olb:fundamentoLegal \"CPC, art. 489, § 1º, VI\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R80",
+  "mensagem": "R80. A tese é recorte literal e pertence a uma decisão; a súmula tem número, tribunal emissor e texto.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T47",
+    "descricao": "tese sem texto",
+    "turtle": "t:T47 a olb:Tese .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R81",
+  "mensagem": "R81. Precedente de observância obrigatória registra o dispositivo que a impõe; sem fundamento, o precedente é persuasivo.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T48",
+    "descricao": "precedente de observância obrigatória sem o dispositivo que a impõe",
+    "turtle": "t:T48 a olb:DecisaoJudicial ; olb:tipoDecisaoJudicial olbv:acordao ; olb:orgaoJulgador t:TribT ; olb:identificadorDecisao \"Dec obrigatória\" ;\n    olb:dataJulgamento \"2021-03-03\"^^xsd:date ; olb:forcaDoPrecedente olbv:observanciaObrigatoria .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R82",
+  "mensagem": "R82. Alerta de precedente sobre redação superada: a versão interpretada ou aplicada já não está em vigor. Não invalida a decisão; pede que a pessoa confira se o entendimento subsiste.",
+  "severidade": "aviso",
+  "testes": [
+   {
+    "teste": "T49",
+    "descricao": "precedente sobre redação superada (aviso): interpretou a versão que depois foi encerrada",
+    "turtle": "t:T49 a olb:RelacaoNormativa ; olb:origem t:DecA ; olb:destino t:J_art1_cpt ; olb:tipoRelacao olbv:interpreta ; olb:versaoInterpretada t:vJ1 ;\n    olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:declarada ; olb:fundamentoLegal \"ementa\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R83",
+  "mensagem": "R83. A decisão que supera é posterior, no julgamento, à decisão superada.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T50",
+    "descricao": "a decisão que supera é anterior à superada",
+    "turtle": "t:T50 a olb:RelacaoNormativa ; olb:origem t:DecA ; olb:destino t:DecB ; olb:tipoRelacao olbv:supera ;\n    olb:camadaOrigem olbv:camadaInferidaIA ; olb:estado olbv:proposta ; olb:evidencia \"trecho\" ; olb:fundamentoLegal \"CPC, art. 489, § 1º, VI\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R84",
+  "mensagem": "R84. Decisão judicial não altera, revoga nem regulamenta norma: só interpreta, aplica, distingue, supera ou declara a inconstitucionalidade.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T51",
+    "descricao": "decisão judicial que pretende alterar norma",
+    "turtle": "t:T51 a olb:RelacaoNormativa ; olb:origem t:DecC ; olb:destino t:J_art1_cpt ; olb:tipoRelacao olbv:altera ; olb:inicioEfeito \"2022-02-02\"^^xsd:date ;\n    olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:declarada ; olb:fundamentoLegal \"ementa\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R85",
+  "mensagem": "R85. A conversão em lei liga uma lei ordinária (origem) a uma medida provisória (destino), e a lei não é publicada antes da medida.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T52",
+    "descricao": "conversão cuja origem é um decreto, e não uma lei ordinária",
+    "turtle": "t:T52 a olb:RelacaoNormativa ; olb:origem t:DecretoY ; olb:destino t:MPz ; olb:tipoRelacao olbv:converte_em_lei ;\n    olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:declarada ; olb:fundamentoLegal \"epígrafe\" .",
+    "disparou": true
+   },
+   {
+    "teste": "T53",
+    "descricao": "lei de conversão publicada antes da medida provisória",
+    "turtle": "t:T53 a olb:RelacaoNormativa ; olb:origem t:LeiX ; olb:destino t:MPz ; olb:tipoRelacao olbv:converte_em_lei ;\n    olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:declarada ; olb:fundamentoLegal \"epígrafe\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R86",
+  "mensagem": "R86. Alteração vetada não produz efeito: não tem início de efeito e não deriva de comando materializado.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T54",
+    "descricao": "alteração vetada com início de efeito",
+    "turtle": "t:T54 a olb:RelacaoNormativa ; olb:origem t:LeiX ; olb:destino t:DecretoY ; olb:tipoRelacao olbv:alteracao_vetada ; olb:inicioEfeito \"2020-01-13\"^^xsd:date ;\n    olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:declarada ; olb:fundamentoLegal \"mensagem de veto\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R87",
+  "mensagem": "R87. Relação que altera ou revoga, com origem em medida provisória, sem caráter provisório declarado: o efeito depende da conversão. Não bloqueia; pede revisão.",
+  "severidade": "aviso",
+  "testes": [
+   {
+    "teste": "T55",
+    "descricao": "relação altera com origem em medida provisória, sem caráter provisório declarado",
+    "turtle": "t:T55 a olb:RelacaoNormativa ; olb:origem t:MPz ; olb:destino t:LeiX ; olb:tipoRelacao olbv:altera ; olb:inicioEfeito \"2020-03-02\"^^xsd:date ;\n    olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:declarada ; olb:fundamentoLegal \"texto da medida\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R88",
+  "mensagem": "R88. Conflito entre atos do mesmo nível em que um emissor precede normativamente o outro: a precedência entre emissores decide antes da competência. Registre o critério hierárquico ou justifique. Não bloqueia, pede revisão.",
+  "severidade": "aviso",
+  "testes": []
+ },
+ {
+  "regra": "R89",
+  "mensagem": "R89. Todo dispositivo é de um dos sete tipos: artigo, caput, parágrafo, inciso, alínea, item ou subitem. Declare o tipo.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T56",
+    "descricao": "dispositivo sem nenhum dos sete tipos (declarado apenas como olb:Dispositivo)",
+    "turtle": "t:T56 a olb:Dispositivo ; olb:idFragmento \"art1_x56\" ; olb:temPaiImediato t:Y_art1 .\nt:vT56 a olb:Versao ; olb:versaoDe t:T56 ; olb:inicioVigencia \"2021-05-06\"^^xsd:date ; olb:textoLiteral \"dispositivo sem tipo.\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R90",
+  "mensagem": "R90. O subitem pende de item.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T91",
+    "descricao": "subitem que pende de inciso, e não de item",
+    "turtle": "t:T91_art a olb:Artigo ; olb:idFragmento \"art91\" ; olb:temPaiImediato t:LeiZ .\nt:T91_cpt a olb:Caput ; olb:idFragmento \"art91_cpt\" ; olb:temPaiImediato t:T91_art .\nt:vT91_cpt a olb:Versao ; olb:versaoDe t:T91_cpt ; olb:inicioVigencia \"2022-03-02\"^^xsd:date ; olb:textoLiteral \"Texto sintético.\" .\nt:T91_inc a olb:Inciso ; olb:idFragmento \"art91_cpt_inc1\" ; olb:temPaiImediato t:T91_cpt .\nt:vT91_inc a olb:Versao ; olb:versaoDe t:T91_inc ; olb:inicioVigencia \"2022-03-02\"^^xsd:date ; olb:textoLiteral \"Texto sintético.\" .\nt:T91 a olb:Subitem ; olb:idFragmento \"art91_cpt_inc1_sub1\" ; olb:temPaiImediato t:T91_inc .\nt:vT91 a olb:Versao ; olb:versaoDe t:T91 ; olb:inicioVigencia \"2022-03-02\"^^xsd:date ; olb:textoLiteral \"Texto sintético.\" .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R91",
+  "mensagem": "R91. A data da deliberação, quando registrada, é uma data única.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T95",
+    "descricao": "deliberação com duas datas",
+    "turtle": "t:T95 a olb:Resolucao ; olb:urn \"urn:lex:br:federal:resolucao:2022-03-02;95\" ; olb:dataDeliberacao \"2022-03-01\"^^xsd:date , \"2022-03-02\"^^xsd:date ; olb:dataEpigrafe \"2022-03-02\"^^xsd:date ; olb:dataPublicacao \"2022-03-03\"^^xsd:date ; olb:inicioVigencia \"2022-03-03\"^^xsd:date .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R92",
+  "mensagem": "R92. A aplicação obrigatória é uma data única.",
+  "severidade": "violação",
+  "testes": [
+   {
+    "teste": "T93",
+    "descricao": "aplicação obrigatória sem condição de aplicação",
+    "turtle": "t:T93 a olb:Resolucao ; olb:urn \"urn:lex:br:federal:resolucao:2022-03-02;93\" ; olb:dataEpigrafe \"2022-03-02\"^^xsd:date ; olb:dataPublicacao \"2022-03-03\"^^xsd:date ; olb:inicioVigencia \"2022-03-03\"^^xsd:date ; olb:inicioAplicacaoObrigatoria \"2023-01-01\"^^xsd:date .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R93",
+  "mensagem": "R93. A deliberação é posterior à epígrafe: confira a fonte, pois a data de deliberação costuma anteceder a do ato.",
+  "severidade": "aviso",
+  "testes": [
+   {
+    "teste": "T92",
+    "descricao": "deliberação posterior à epígrafe",
+    "turtle": "t:T92 a olb:Resolucao ; olb:urn \"urn:lex:br:federal:resolucao:2022-03-02;92\" ; olb:dataDeliberacao \"2022-03-05\"^^xsd:date ; olb:dataEpigrafe \"2022-03-02\"^^xsd:date ; olb:dataPublicacao \"2022-03-03\"^^xsd:date ; olb:inicioVigencia \"2022-03-03\"^^xsd:date .",
+    "disparou": true
+   }
+  ]
+ },
+ {
+  "regra": "R94",
+  "mensagem": "R94. A aplicação obrigatória é anterior ao início de vigência: confira a fonte, pois a norma pode ter efeito retroativo.",
+  "severidade": "aviso",
+  "testes": [
+   {
+    "teste": "T94",
+    "descricao": "aplicação obrigatória anterior ao início de vigência",
+    "turtle": "t:T94 a olb:Resolucao ; olb:urn \"urn:lex:br:federal:resolucao:2022-03-02;94\" ; olb:dataEpigrafe \"2022-03-02\"^^xsd:date ; olb:dataPublicacao \"2022-03-03\"^^xsd:date ; olb:inicioVigencia \"2022-03-03\"^^xsd:date ; olb:inicioAplicacaoObrigatoria \"2022-01-01\"^^xsd:date ; olb:condicaoDeAplicacao \"Contratos sintéticos.\" .",
+    "disparou": true
+   }
+  ]
+ }
+]

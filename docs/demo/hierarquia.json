@@ -1,0 +1,58 @@
+{
+ "niveis": [
+  [
+   "0",
+   "Constituição"
+  ],
+  [
+   "0",
+   "Emenda Constitucional"
+  ],
+  [
+   "2",
+   "Decreto-Lei"
+  ],
+  [
+   "2",
+   "Lei Complementar"
+  ],
+  [
+   "2",
+   "Lei Delegada"
+  ],
+  [
+   "2",
+   "Lei Ordinária"
+  ],
+  [
+   "2",
+   "Medida Provisória"
+  ],
+  [
+   "3",
+   "Decreto"
+  ],
+  [
+   "4",
+   "Instrução Normativa"
+  ],
+  [
+   "4",
+   "Portaria"
+  ],
+  [
+   "4",
+   "Resolução"
+  ]
+ ],
+ "precedencias": [
+  [
+   "Conselho Nacional de Seguros Privados (CNSP)",
+   "Superintendência de Seguros Privados (SUSEP)"
+  ],
+  [
+   "Conselho Nacional de Seguros Privados (CNSP)",
+   "Conselho Diretor da Superintendência de Seguros Privados (SUSEP)"
+  ]
+ ]
+}

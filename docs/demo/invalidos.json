@@ -1,0 +1,64 @@
+[
+ {
+  "titulo": "Dado original, sem alteração",
+  "mudanca": "Resolução CNSP nº 496/2026 como está na ABox: deliberação 17.08.2026, epígrafe 17.08.2026, vigência 18.08.2026, aplicação obrigatória 05.01.2027 com condição de aplicação.",
+  "resultado": [],
+  "porque": "Nenhuma regra nova dispara: o ato conforma a todas as regras de shapes.ttl."
+ },
+ {
+  "titulo": "Deliberação com duas datas",
+  "mudanca": "Acrescenta uma segunda data de deliberação, 16.08.2026, ao lado de 17.08.2026.",
+  "original": "olb:dataDeliberacao \"2026-08-17\"",
+  "alterado": "olb:dataDeliberacao \"2026-08-17\", \"2026-08-16\"",
+  "resultado": [
+   {
+    "regra": "R91",
+    "severidade": "Violation",
+    "mensagem": "R91. A data da deliberação, quando registrada, é uma data única."
+   }
+  ],
+  "porque": "A deliberação é um fato único. Duas datas são erro de preenchimento, e a regra o rejeita como violação."
+ },
+ {
+  "titulo": "Aplicação obrigatória sem condição de aplicação",
+  "mudanca": "Remove a condição de aplicação e mantém a data de 05.01.2027.",
+  "original": "olb:inicioAplicacaoObrigatoria \"2027-01-05\" ;\nolb:condicaoDeAplicacao \"Contratos de seguros de danos formados ou renovados a partir desta data…\"",
+  "alterado": "olb:inicioAplicacaoObrigatoria \"2027-01-05\"   (sem condição)",
+  "resultado": [
+   {
+    "regra": "R92",
+    "severidade": "Violation",
+    "mensagem": "R92. A aplicação obrigatória vem com a condição de aplicação."
+   }
+  ],
+  "porque": "Uma data isolada não diz a quem a aplicação se refere. Aqui, a condição é \"contratos formados ou renovados a partir de…\". Sem ela, a regra rejeita como violação."
+ },
+ {
+  "titulo": "Deliberação posterior à epígrafe",
+  "mudanca": "Troca a deliberação de 17.08.2026 por 20.08.2026, depois da epígrafe.",
+  "original": "olb:dataDeliberacao \"2026-08-17\"  (epígrafe: 2026-08-17)",
+  "alterado": "olb:dataDeliberacao \"2026-08-20\"  (epígrafe: 2026-08-17)",
+  "resultado": [
+   {
+    "regra": "R93",
+    "severidade": "Warning",
+    "mensagem": "R93. A deliberação é posterior à epígrafe: confira a fonte, pois a data de deliberação costuma anteceder a do ato."
+   }
+  ],
+  "porque": "O ato costuma ser datado depois de deliberado. A ordem inversa pede conferência da fonte, e por isso é aviso, não violação."
+ },
+ {
+  "titulo": "Aplicação obrigatória anterior à vigência",
+  "mudanca": "Troca a aplicação de 05.01.2027 por 01.08.2026, antes da vigência de 18.08.2026.",
+  "original": "olb:inicioAplicacaoObrigatoria \"2027-01-05\"  (vigência: 2026-08-18)",
+  "alterado": "olb:inicioAplicacaoObrigatoria \"2026-08-01\"  (vigência: 2026-08-18)",
+  "resultado": [
+   {
+    "regra": "R94",
+    "severidade": "Warning",
+    "mensagem": "R94. A aplicação obrigatória é anterior ao início de vigência: confira a fonte, pois a norma pode ter efeito retroativo."
+   }
+  ],
+  "porque": "Em regra, um ato não se aplica antes de vigorar. Há exceções, como a norma de efeito retroativo, e por isso a regra avisa e pede conferência."
+ }
+]

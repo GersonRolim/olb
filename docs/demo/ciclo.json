@@ -1,0 +1,207 @@
+[
+ {
+  "id": "ResCNSP496_2026",
+  "rotulo": "Resolução CNSP nº 496, de 17.08.2026",
+  "papel": "Ato vigente, com aplicação obrigatória separada",
+  "emissor": "Conselho Nacional de Seguros Privados (CNSP)",
+  "tornou_publico": "Superintendência de Seguros Privados (SUSEP)",
+  "passos": [
+   {
+    "rotulo": "Deliberação",
+    "data": "2026-08-17",
+    "propriedade": "olb:dataDeliberacao",
+    "dica": "Dia em que o órgão decidiu o ato, em sessão ou reunião."
+   },
+   {
+    "rotulo": "Epígrafe",
+    "data": "2026-08-17",
+    "propriedade": "olb:dataEpigrafe",
+    "dica": "Data que consta no título do ato."
+   },
+   {
+    "rotulo": "Publicação no Diário Oficial da União",
+    "data": "2026-08-18",
+    "propriedade": "olb:dataPublicacao",
+    "dica": "Dia em que o ato foi tornado público oficialmente."
+   },
+   {
+    "rotulo": "Início da vigência",
+    "data": "2026-08-18",
+    "propriedade": "olb:inicioVigencia",
+    "dica": "Vigorar: o ato passa a existir como norma em vigor."
+   },
+   {
+    "rotulo": "Aplicação obrigatória",
+    "data": "2027-01-05",
+    "propriedade": "olb:inicioAplicacaoObrigatoria",
+    "dica": "Aplicar: a partir de quando a regra vale para os casos a que se refere. Só aparece quando o ato separa essa data da vigência."
+   }
+  ],
+  "condicao": "Contratos de seguros de danos formados ou renovados a partir desta data. Os planos já registrados devem ser adaptados até 04.01.2027.",
+  "nota": null,
+  "relacoes": [
+   {
+    "papel": "revoga",
+    "outro": "Resolução CNSP nº 407, de 29.03.2021 (seguros de danos para grandes riscos)",
+    "inicio_efeito": "2026-08-18",
+    "fundamento": "Art. 53 da Resolução CNSP 496/2026"
+   }
+  ],
+  "fontes": [
+   "Deliberação, epígrafe, publicação no DOU, vigência (art. 54) e aplicação (arts. 46 e 50): conferidas no DOU de 16.12.2026. Comunicação da SUSEP sobre os planos adaptados até 04.01.2027 e os contratos anteriores."
+  ]
+ },
+ {
+  "id": "ResSUSEP081_2026",
+  "rotulo": "Resolução SUSEP nº 081, de 26.03.2026 (estrutura da DISUC)",
+  "papel": "Ato vigente, sem marco de aplicação separado",
+  "emissor": "Conselho Diretor da Superintendência de Seguros Privados (SUSEP)",
+  "tornou_publico": "Superintendência de Seguros Privados (SUSEP)",
+  "passos": [
+   {
+    "rotulo": "Deliberação",
+    "data": "2026-03-25",
+    "propriedade": "olb:dataDeliberacao",
+    "dica": "Dia em que o órgão decidiu o ato, em sessão ou reunião."
+   },
+   {
+    "rotulo": "Epígrafe",
+    "data": "2026-03-26",
+    "propriedade": "olb:dataEpigrafe",
+    "dica": "Data que consta no título do ato."
+   },
+   {
+    "rotulo": "Publicação no Diário Oficial da União",
+    "data": "2026-03-30",
+    "propriedade": "olb:dataPublicacao",
+    "dica": "Dia em que o ato foi tornado público oficialmente."
+   },
+   {
+    "rotulo": "Início da vigência",
+    "data": "2026-04-01",
+    "propriedade": "olb:inicioVigencia",
+    "dica": "Vigorar: o ato passa a existir como norma em vigor."
+   }
+  ],
+  "condicao": null,
+  "nota": "Nota sobre a fonte: o texto traz apenas a data de início de vigência, sem marco de aplicação separado.",
+  "relacoes": [
+   {
+    "papel": "revoga",
+    "outro": "Resolução SUSEP nº 067, de 06.11.2025 (estrutura da DISUC)",
+    "inicio_efeito": "2026-04-01",
+    "fundamento": "Art. 17 da Resolução SUSEP 081/2026"
+   }
+  ],
+  "fontes": [
+   "Preâmbulo (reunião ordinária de 25.03.2026), epígrafe e arts. 17 e 18: documento oficial hospedado pela SUSEP.",
+   "O texto não traz regra de transição nem data de aplicação separada: a ausência de marco é uma observação sobre a fonte e fica em nota."
+  ]
+ },
+ {
+  "id": "ResCNSP407_2021",
+  "rotulo": "Resolução CNSP nº 407, de 29.03.2021 (seguros de danos para grandes riscos)",
+  "papel": "Ato revogado pela Resolução CNSP nº 496/2026",
+  "emissor": "Conselho Nacional de Seguros Privados (CNSP)",
+  "tornou_publico": "Superintendência de Seguros Privados (SUSEP)",
+  "passos": [
+   {
+    "rotulo": "Deliberação",
+    "data": "2021-03-26",
+    "propriedade": "olb:dataDeliberacao",
+    "dica": "Dia em que o órgão decidiu o ato, em sessão ou reunião."
+   },
+   {
+    "rotulo": "Epígrafe",
+    "data": "2021-03-29",
+    "propriedade": "olb:dataEpigrafe",
+    "dica": "Data que consta no título do ato."
+   },
+   {
+    "rotulo": "Publicação no Diário Oficial da União",
+    "data": "2021-03-31",
+    "propriedade": "olb:dataPublicacao",
+    "dica": "Dia em que o ato foi tornado público oficialmente."
+   },
+   {
+    "rotulo": "Início da vigência",
+    "data": "2021-04-01",
+    "propriedade": "olb:inicioVigencia",
+    "dica": "Vigorar: o ato passa a existir como norma em vigor."
+   },
+   {
+    "rotulo": "Fim da vigência",
+    "data": "2026-08-18",
+    "propriedade": "olb:fimVigencia",
+    "dica": "Dia em que outro ato passou a valer no lugar deste (data exclusiva)."
+   }
+  ],
+  "condicao": null,
+  "nota": null,
+  "relacoes": [
+   {
+    "papel": "revogado por",
+    "outro": "Resolução CNSP nº 496, de 17.08.2026",
+    "inicio_efeito": "2026-08-18",
+    "fundamento": "Art. 53 da Resolução CNSP 496/2026"
+   }
+  ],
+  "fontes": [
+   "Epígrafe (29.03.2021), deliberação em sessão ordinária de 26.03.2021 (preâmbulo) e vigência em 1º.04.2021 (art. 32): documento oficial hospedado pela SUSEP.",
+   "Publicação em 31.03.2021, Seção 1, p. 162-163: informativo do Conselho da Justiça Federal, fonte institucional. O fac-símile do DOU não foi lido."
+  ]
+ },
+ {
+  "id": "ResSUSEP067_2025",
+  "rotulo": "Resolução SUSEP nº 067, de 06.11.2025 (estrutura da DISUC)",
+  "papel": "Ato revogado pela Resolução SUSEP nº 81/2026",
+  "emissor": "Conselho Diretor da Superintendência de Seguros Privados (SUSEP)",
+  "tornou_publico": null,
+  "passos": [
+   {
+    "rotulo": "Deliberação",
+    "data": "2025-11-05",
+    "propriedade": "olb:dataDeliberacao",
+    "dica": "Dia em que o órgão decidiu o ato, em sessão ou reunião."
+   },
+   {
+    "rotulo": "Epígrafe",
+    "data": "2025-11-06",
+    "propriedade": "olb:dataEpigrafe",
+    "dica": "Data que consta no título do ato."
+   },
+   {
+    "rotulo": "Publicação no Diário Oficial da União",
+    "data": "2025-11-07",
+    "propriedade": "olb:dataPublicacao",
+    "dica": "Dia em que o ato foi tornado público oficialmente."
+   },
+   {
+    "rotulo": "Início da vigência",
+    "data": "2025-11-08",
+    "propriedade": "olb:inicioVigencia",
+    "dica": "Vigorar: o ato passa a existir como norma em vigor."
+   },
+   {
+    "rotulo": "Fim da vigência",
+    "data": "2026-04-01",
+    "propriedade": "olb:fimVigencia",
+    "dica": "Dia em que outro ato passou a valer no lugar deste (data exclusiva)."
+   }
+  ],
+  "condicao": null,
+  "nota": null,
+  "relacoes": [
+   {
+    "papel": "revogado por",
+    "outro": "Resolução SUSEP nº 081, de 26.03.2026 (estrutura da DISUC)",
+    "inicio_efeito": "2026-04-01",
+    "fundamento": "Art. 17 da Resolução SUSEP 081/2026"
+   }
+  ],
+  "fontes": [
+   "Deliberação (05.11.2025), epígrafe (06.11.2025) e vigência (art. 14, 08.11.2025): página 51 do DOU nº 213, de 07.11.2025, em reprodução do fac-símile hospedada por terceiro, e não no servidor da Imprensa Nacional.",
+   "A publicação em 07.11.2025, Seção 1, p. 51, consta também do art. 17 da Resolução SUSEP nº 81/2026, em documento oficial da SUSEP."
+  ]
+ }
+]
