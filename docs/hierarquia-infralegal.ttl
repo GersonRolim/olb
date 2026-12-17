@@ -69,7 +69,7 @@ hi:ResCNSP407_2021 a olb:Resolucao ;
 hi:ResSUSEP067_2025 a olb:Resolucao ;
     olb:urn "urn:lex:br:superintendencia.seguros.privados:resolucao:2025-11-06;67" ;
     olb:rotulo "Resolução SUSEP nº 067, de 06.11.2025 (estrutura da DISUC)" ; olb:ambitoTerritorial hi:Uniao ;
-    olb:emitidaPor hi:ConselhoDiretorSUSEP ;
+    olb:emitidaPor hi:ConselhoDiretorSUSEP ; olb:tornadaPublicaPor hi:SUSEP ;
     olb:dataDeliberacao "2025-11-05"^^xsd:date ; olb:dataEpigrafe "2025-11-06"^^xsd:date ; olb:dataPublicacao "2025-11-07"^^xsd:date ;
     olb:inicioVigencia "2025-11-08"^^xsd:date ; olb:fimVigencia "2026-04-01"^^xsd:date .
 # Fim de vigência (exclusivo): a Resolução SUSEP 081/2026, art. 17, a revoga, e a nova resolução vigora desde 01.04.2026.

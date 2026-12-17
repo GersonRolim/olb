@@ -1,6 +1,6 @@
 # Motor da OLB
 
-Implementação de referência do livro *Do Barro ao Significado*: um motor público de busca e um motor de regras, sobre o caso sintético. Informação, não parecer. Licença Apache 2.0. Versão 1.1.0, de 12 de dezembro de 2026.
+Implementação de referência do livro *Do Barro ao Significado*: um motor público de busca e um motor de regras, sobre o caso sintético. Informação, não parecer. Licença Apache 2.0. Versão 2.1.0, de 17 de dezembro de 2026.
 
 O vetor encontra, o grafo filtra e liga, o relacional prova. Nenhum modelo foi treinado: o pipeline é determinístico. Nenhuma norma, decisão, número ou data do caso é real.
 
@@ -37,7 +37,7 @@ O motor usa `olb.ttl`, `vocab.ttl` e `shapes.ttl` exatamente como publicados. Ao
 
 As regras rodam de duas formas, com o mesmo resultado.
 
-- **Antecipada (offline).** Roda fora do fluxo da consulta, quando o conhecimento muda: carga inicial, decisão humana registrada, nova versão dos artefatos. Valida o grafo contra as 89 regras SHACL, calcula a linha do tempo de vigência de cada dispositivo, os alertas da regra R82, a cadeia de hashes (R71) e a conferência dos hashes de texto. O resultado fica materializado em `materializado/regras.json`, com a impressão digital das entradas.
+- **Antecipada (offline).** Roda fora do fluxo da consulta, quando o conhecimento muda: carga inicial, decisão humana registrada, nova versão dos artefatos. Valida o grafo contra as 93 regras SHACL, calcula a linha do tempo de vigência de cada dispositivo, os alertas da regra R82, a cadeia de hashes (R71) e a conferência dos hashes de texto. O resultado fica materializado em `materializado/regras.json`, com a impressão digital das entradas.
 - **Online.** Responde à consulta lendo a materialização. O que depende da data ou da pergunta é decidido na consulta, comparando a data com datas já materializadas. Se a impressão digital das entradas mudou, a materialização está desatualizada: o motor não responde com ela, recalcula na hora e informa a origem da resposta.
 
 Conhecer não é autorizar: o resultado de uma regra nunca executa ação. O motor localiza, liga e confere. A interpretação e a decisão são de pessoa habilitada.

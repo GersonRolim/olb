@@ -4,6 +4,11 @@ deliberação, epígrafe, publicação, vigência, aplicação obrigatória e re
 Sem expressão regular. Uso: python3 tools/testar_hierarquia_infralegal.py"""
 import os, sys
 from rdflib import Graph
+try:
+    from pyshacl import validate
+except ImportError:
+    print('FALHA pyshacl ausente: as verificações SHACL são obrigatórias. Instale com: pip install pyshacl')
+    sys.exit(2)
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(RAIZ, 'docs')
 P = 'PREFIX olb: <https://w3id.org/olb#> PREFIX olbv: <https://w3id.org/olb/vocab#> PREFIX hi: <https://w3id.org/olb/hi#> '
@@ -42,17 +47,18 @@ for (o, dst), (f, i) in rev.items():
     r = um('SELECT ?vi ?fim WHERE { hi:%s olb:inicioVigencia ?vi . hi:%s olb:fimVigencia ?fim }' % (o, dst))
     ok = ok and len(r) == 1 and r[0][0] == r[0][1] == i
 confere('8 o fim de vigência do ato revogado coincide com o início de vigência do ato revogador e com o início do efeito', ok)
-r = um('SELECT ?e WHERE { hi:ResCNSP407_2021 olb:emitidaPor ?e ; olb:tornadaPublicaPor ?p . hi:ResSUSEP067_2025 olb:emitidaPor ?e2 }')
-confere('9 os atos revogados têm emissor registrado', len(r) == 1)
+esperado = {'ResCNSP496_2026': ('CNSP', 'SUSEP'), 'ResSUSEP081_2026': ('ConselhoDiretorSUSEP', 'SUSEP'),
+            'ResCNSP407_2021': ('CNSP', 'SUSEP'), 'ResSUSEP067_2025': ('ConselhoDiretorSUSEP', 'SUSEP')}
+obtido = {}
+for ato in esperado:
+    r = um('SELECT ?e ?p WHERE { hi:%s olb:emitidaPor ?e ; olb:tornadaPublicaPor ?p }' % ato)
+    obtido[ato] = tuple(x.rsplit('#', 1)[1] for x in r[0]) if len(r) == 1 else None
+confere('9 os quatro atos, inclusive os revogados, têm um emissor e um publicador registrados', obtido == esperado, str(obtido))
 # 10: conformidade às regras
-try:
-    from pyshacl import validate
-    ok, _, txt = validate(g, shacl_graph=Graph().parse(os.path.join(D, 'shapes.ttl')), inference='none', advanced=True)
-    confere('10 a ABox conforma às 93 regras de shapes.ttl', ok, txt[:300])
-except ImportError:
-    print('aviso: pyshacl ausente, teste 10 não executado')
+ok, _, txt = validate(g, shacl_graph=Graph().parse(os.path.join(D, 'shapes.ttl')), inference='none', advanced=True)
+confere('10 a ABox conforma às 93 regras de shapes.ttl', ok, txt[:300])
 # 11: dados inválidos nas novas propriedades: violações (R91, R92) e avisos (R93, R94)
-try:
+if True:
     from rdflib import Namespace
     SH = Namespace('http://www.w3.org/ns/shacl#')
     n = Graph()
@@ -63,8 +69,6 @@ try:
         m = str(rg.value(r, SH.resultMessage))[:3]
         sev = str(rg.value(r, SH.resultSeverity)).rsplit('#', 1)[1]
         if m in ('R91', 'R92', 'R93', 'R94'): foco.setdefault((m, sev), set()).add(str(rg.value(r, SH.focusNode)).rsplit('#', 1)[1])
-    esp = {('R91', 'Violation'): {'T95'}, ('R92', 'Violation'): {'T93'}, ('R93', 'Warning'): {'T92'}, ('R94', 'Warning'): {'T94'}}
+    esp = {('R91', 'Violation'): {'T95'}, ('R92', 'Violation'): {'T93', 'T96', 'T97', 'T98', 'T99'}, ('R93', 'Warning'): {'T92'}, ('R94', 'Warning'): {'T94'}}
     confere('11 dados inválidos: R91 e R92 são violações, R93 e R94 são avisos, cada um no seu caso', foco == esp, str(foco))
-except ImportError:
-    pass
 print('%d falhas' % len(falhas)); sys.exit(1 if falhas else 0)

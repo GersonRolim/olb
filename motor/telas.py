@@ -1,4 +1,4 @@
-# Motor da OLB v1.1.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0). Caso sintético. Captura as telas do livro (Capítulo 25, seções 25.4 e 25.6).
+# Motor da OLB v2.1.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0). Caso sintético. Captura as telas do livro (Capítulo 25, seções 25.4 e 25.6).
 import os, sys, threading, time, importlib.util
 from playwright.sync_api import sync_playwright
 os.environ['OLB_RELOGIO_FIXO'] = '1'

@@ -499,7 +499,7 @@
  {
   "regra": "R36",
   "mensagem": "R36. Alerta de conflito hierárquico: a norma de origem tem nível inferior ao da norma de destino. Não bloqueia; pede revisão.",
-  "severidade": "aviso",
+  "severidade": "violação",
   "testes": [
    {
     "teste": "T08",
@@ -513,7 +513,7 @@
  {
   "regra": "R37",
   "mensagem": "R37. O efeito começa antes da vigência da norma que comanda. Em regra, o início de efeito de uma revogação ou de uma alteração coincide com o início de vigência do dispositivo que a comanda, e não com a publicação. Base legal: LINDB (Decreto-Lei nº 4.657/1942), arts. 1º e 2º, e Lei Complementar nº 95/1998, art. 8º, sobre a indicação expressa da vigência. A própria lei pode fixar vigências diferentes para partes do seu texto, como faz a Lei nº 13.709/2018, art. 65. Não dispara se a relação declara efeito retroativo, como a inconstitucionalidade.",
-  "severidade": "aviso",
+  "severidade": "violação",
   "testes": [
    {
     "teste": "T81",
@@ -750,7 +750,7 @@
  },
  {
   "regra": "R54",
-  "mensagem": "R54. A causa da pendência vem do vocabulário controlado.",
+  "mensagem": "R54. A causa da pendência vem do vocabulário controlado. Comando pendente registra a causa da pendência, além do motivo.",
   "severidade": "violação",
   "testes": [
    {
@@ -806,7 +806,7 @@
  },
  {
   "regra": "R59",
-  "mensagem": "R59. Competência tem exatamente um órgão ou ente competente.",
+  "mensagem": "R59. Competência tem exatamente um órgão ou ente competente. Competência indica ao menos uma matéria. Competência aponta o dispositivo que a atribui: competência sem fundamento legal é presunção. Competência declara o tipo (privativa, exclusiva, comum, concorrente, suplementar, interesse local). Competência é datada: tem início de vigência ou pendência de data registrada, nunca data estimada.",
   "severidade": "violação",
   "testes": [
    {
@@ -863,7 +863,7 @@
  {
   "regra": "R63",
   "mensagem": "R63. Resolução é ato de órgão colegiado (perfil do Decreto 12.002/2024): emissor singular pede revisão da espécie ou do órgão.",
-  "severidade": "aviso",
+  "severidade": "violação",
   "testes": [
    {
     "teste": "T29",
@@ -876,7 +876,7 @@
  },
  {
   "regra": "R64",
-  "mensagem": "R64. Comunidade declara o tipo.",
+  "mensagem": "R64. Comunidade declara o tipo. Comunidade declara o método: por regra ou por algoritmo. Comunidade é datada pelo estado do grafo em que foi gerada. Comunidade tem ao menos dois membros. Comunidade detectada por algoritmo registra o algoritmo e os parâmetros; o método deve ser o esperado para o tipo.",
   "severidade": "violação",
   "testes": [
    {
@@ -933,7 +933,7 @@
  {
   "regra": "R68",
   "mensagem": "R68. Um membro ganhou versão depois da geração: a comunidade e o resumo devem ser regenerados.",
-  "severidade": "aviso",
+  "severidade": "violação",
   "testes": [
    {
     "teste": "T34",
@@ -988,7 +988,7 @@
  },
  {
   "regra": "R72",
-  "mensagem": "R72. A raiz diária tem data.",
+  "mensagem": "R72. A raiz diária tem data. A raiz diária tem valor. A raiz diária tem carimbo de tempo do sistema. A raiz diária declara o algoritmo de hash. A raiz anterior é de data anterior, e só a raiz de gênese não tem anterior.",
   "severidade": "violação",
   "testes": [
    {
@@ -1002,7 +1002,7 @@
  },
  {
   "regra": "R73",
-  "mensagem": "R73. Retificação antes da vigência (reiniciaVacatio) exige que o início de vigência da norma não seja anterior à data da retificação (LINDB, art. 1º, § 3º).",
+  "mensagem": "R73. Retificação antes da vigência (reiniciaVacatio) exige que o início de vigência da norma não seja anterior à data da retificação (LINDB, art. 1º, § 3º). Retificação de lei já em vigor (leiNova) gera versão nova na data da retificação, sem retroagir (LINDB, art. 1º, § 4º).",
   "severidade": "violação",
   "testes": [
    {
@@ -1024,7 +1024,7 @@
  {
   "regra": "R74",
   "mensagem": "R74. Versão que repete o texto de versão anterior já encerrada do mesmo dispositivo parece restauração. Sem cláusula expressa ou declaração de inconstitucionalidade da norma revogadora, a lei revogada não se restaura (LINDB, art. 2º, § 3º).",
-  "severidade": "aviso",
+  "severidade": "violação",
   "testes": [
    {
     "teste": "T41",
@@ -1038,7 +1038,7 @@
  {
   "regra": "R75",
   "mensagem": "R75. Relação de medida provisória com fim de efeito: o dispositivo alvo precisa de versão que retome a eficácia na data do fim, porque a MP não convertida nunca revogou (CF, art. 62; STF, ADI 221).",
-  "severidade": "aviso",
+  "severidade": "violação",
   "testes": [
    {
     "teste": "T42",
@@ -1136,7 +1136,7 @@
  {
   "regra": "R82",
   "mensagem": "R82. Alerta de precedente sobre redação superada: a versão interpretada ou aplicada já não está em vigor. Não invalida a decisão; pede que a pessoa confira se o entendimento subsiste.",
-  "severidade": "aviso",
+  "severidade": "violação",
   "testes": [
    {
     "teste": "T49",
@@ -1213,7 +1213,7 @@
  {
   "regra": "R87",
   "mensagem": "R87. Relação que altera ou revoga, com origem em medida provisória, sem caráter provisório declarado: o efeito depende da conversão. Não bloqueia; pede revisão.",
-  "severidade": "aviso",
+  "severidade": "violação",
   "testes": [
    {
     "teste": "T55",
@@ -1226,8 +1226,8 @@
  },
  {
   "regra": "R88",
-  "mensagem": "R88. Conflito entre atos do mesmo nível em que um emissor precede normativamente o outro: a precedência entre emissores decide antes da competência. Registre o critério hierárquico ou justifique. Não bloqueia, pede revisão.",
-  "severidade": "aviso",
+  "mensagem": "R88. Requer revisão: conflito entre atos do mesmo nível, com precedência declarada entre emissores e sem critério hierárquico registrado. O tratamento do aviso depende dos controles da aplicação e da governança.",
+  "severidade": "violação",
   "testes": [
    {
     "teste": "HT1",
@@ -1282,7 +1282,7 @@
  },
  {
   "regra": "R92",
-  "mensagem": "R92. A aplicação obrigatória é uma data única.",
+  "mensagem": "R92. A aplicação obrigatória é uma data única. A aplicação obrigatória vem com a condição de aplicação. A condição de aplicação é um texto (xsd:string) com ao menos uma letra: não pode ser vazia, só de espaços, número ou endereço.",
   "severidade": "violação",
   "testes": [
    {
@@ -1291,13 +1291,41 @@
     "turtle": "t:T93 a olb:Resolucao ; olb:urn \"urn:lex:br:federal:resolucao:2022-03-02;93\" ; olb:dataEpigrafe \"2022-03-02\"^^xsd:date ; olb:dataPublicacao \"2022-03-03\"^^xsd:date ; olb:inicioVigencia \"2022-03-03\"^^xsd:date ; olb:inicioAplicacaoObrigatoria \"2023-01-01\"^^xsd:date .",
     "arquivo": "testes-negativos.ttl",
     "disparou": true
+   },
+   {
+    "teste": "T96",
+    "descricao": "condição de aplicação vazia",
+    "turtle": "t:T96 a olb:Resolucao ; olb:urn \"urn:lex:br:federal:resolucao:2022-03-02;96\" ; olb:dataEpigrafe \"2022-03-02\"^^xsd:date ; olb:dataPublicacao \"2022-03-03\"^^xsd:date ; olb:inicioVigencia \"2022-03-03\"^^xsd:date ; olb:inicioAplicacaoObrigatoria \"2023-01-01\"^^xsd:date ; olb:condicaoDeAplicacao \"\" .",
+    "arquivo": "testes-negativos.ttl",
+    "disparou": true
+   },
+   {
+    "teste": "T97",
+    "descricao": "condição de aplicação só com espaços",
+    "turtle": "t:T97 a olb:Resolucao ; olb:urn \"urn:lex:br:federal:resolucao:2022-03-02;97\" ; olb:dataEpigrafe \"2022-03-02\"^^xsd:date ; olb:dataPublicacao \"2022-03-03\"^^xsd:date ; olb:inicioVigencia \"2022-03-03\"^^xsd:date ; olb:inicioAplicacaoObrigatoria \"2023-01-01\"^^xsd:date ; olb:condicaoDeAplicacao \"   \" .",
+    "arquivo": "testes-negativos.ttl",
+    "disparou": true
+   },
+   {
+    "teste": "T98",
+    "descricao": "condição de aplicação numérica",
+    "turtle": "t:T98 a olb:Resolucao ; olb:urn \"urn:lex:br:federal:resolucao:2022-03-02;98\" ; olb:dataEpigrafe \"2022-03-02\"^^xsd:date ; olb:dataPublicacao \"2022-03-03\"^^xsd:date ; olb:inicioVigencia \"2022-03-03\"^^xsd:date ; olb:inicioAplicacaoObrigatoria \"2023-01-01\"^^xsd:date ; olb:condicaoDeAplicacao 123 .",
+    "arquivo": "testes-negativos.ttl",
+    "disparou": true
+   },
+   {
+    "teste": "T99",
+    "descricao": "condição de aplicação em forma de endereço (IRI)",
+    "turtle": "t:T99 a olb:Resolucao ; olb:urn \"urn:lex:br:federal:resolucao:2022-03-02;99\" ; olb:dataEpigrafe \"2022-03-02\"^^xsd:date ; olb:dataPublicacao \"2022-03-03\"^^xsd:date ; olb:inicioVigencia \"2022-03-03\"^^xsd:date ; olb:inicioAplicacaoObrigatoria \"2023-01-01\"^^xsd:date ; olb:condicaoDeAplicacao <https://example.org/condicao> .",
+    "arquivo": "testes-negativos.ttl",
+    "disparou": true
    }
   ]
  },
  {
   "regra": "R93",
   "mensagem": "R93. A deliberação é posterior à epígrafe: confira a fonte, pois a data de deliberação costuma anteceder a do ato.",
-  "severidade": "aviso",
+  "severidade": "violação",
   "testes": [
    {
     "teste": "T92",
@@ -1311,7 +1339,7 @@
  {
   "regra": "R94",
   "mensagem": "R94. A aplicação obrigatória é anterior ao início de vigência: confira a fonte, pois a norma pode ter efeito retroativo.",
-  "severidade": "aviso",
+  "severidade": "violação",
   "testes": [
    {
     "teste": "T94",

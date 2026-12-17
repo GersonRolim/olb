@@ -1,4 +1,4 @@
-# OLB · grafo projetado do caso sintético pelo motor (v1.1.0), 12 de dezembro de 2026.
+# OLB · grafo projetado do caso sintético pelo motor (v2.1.0), 17 de dezembro de 2026.
 # Gerado por motor/exportar_demo.py a partir do banco relacional do caso. É a ABox que o motor valida com shapes.ttl:
 # 0 violações e 1 aviso (R82, o alerta que o livro mostra de propósito).
 # CASO SINTÉTICO: normas, números, textos, datas e pessoas inventados. Licença: CC BY 4.0. https://creativecommons.org/licenses/by/4.0/

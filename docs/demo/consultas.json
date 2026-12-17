@@ -200,6 +200,11 @@
     "Superintendência de Seguros Privados (SUSEP)"
    ],
    [
+    "Resolução SUSEP nº 067, de 06.11.2025 (estrutura da DISUC)",
+    "Conselho Diretor da Superintendência de Seguros Privados (SUSEP)",
+    "Superintendência de Seguros Privados (SUSEP)"
+   ],
+   [
     "Resolução SUSEP nº 081, de 26.03.2026 (estrutura da DISUC)",
     "Conselho Diretor da Superintendência de Seguros Privados (SUSEP)",
     "Superintendência de Seguros Privados (SUSEP)"
@@ -208,7 +213,7 @@
  },
  {
   "titulo": "Que órgão precede normativamente outro?",
-  "nota": "A precedência entre emissores decide antes da competência (regra R88).",
+  "nota": "A precedência declarada entre emissores fundamenta a análise, e a regra R88 sinaliza a combinação para revisão.",
   "sparql": "SELECT ?precede ?precedido WHERE {\n  ?a olb:precedeNormativamente ?b . ?a olb:rotulo ?precede . ?b olb:rotulo ?precedido .\n}",
   "colunas": [
    "precede",

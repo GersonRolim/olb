@@ -1,4 +1,4 @@
-# Motor da OLB v1.1.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0). Caso sintético. Testes do motor (sem rede, sem modelo treinado).
+# Motor da OLB v2.1.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0). Caso sintético. Testes do motor (sem rede, sem modelo treinado).
 import os, sys, importlib.util
 import tempfile, time
 os.environ['OLB_RELOGIO_FIXO'] = '1'

@@ -1,4 +1,4 @@
-# Motor da OLB v1.1.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
+# Motor da OLB v2.1.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 """Motor de regras da OLB: execução antecipada (offline) e consulta online.
 
 Duas formas de executar as regras, com o mesmo resultado:
@@ -17,7 +17,7 @@ from rdflib import Graph, Namespace, RDF
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 SH = Namespace('http://www.w3.org/ns/shacl#')
-VERSAO_REGRAS = '1.1.0'
+VERSAO_REGRAS = '2.1.0'
 ARQUIVO = os.environ.get('OLB_MATERIALIZADO', os.path.join(AQUI, 'materializado', 'regras.json'))
 
 

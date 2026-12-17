@@ -35,7 +35,7 @@ def consultas(g):
       'SELECT ?rotulo ?deliberacao ?epigrafe ?publicacao ?vigencia WHERE {\n  ?r a olb:Resolucao ; olb:rotulo ?rotulo ; olb:dataDeliberacao ?deliberacao ; olb:dataEpigrafe ?epigrafe ;\n     olb:dataPublicacao ?publicacao ; olb:inicioVigencia ?vigencia .\n} ORDER BY ?epigrafe', False),
      ('Quem decidiu e quem tornou público cada ato?', 'O Conselho Diretor da SUSEP decide em reunião, e o Superintendente torna público o ato (preâmbulo da Resolução SUSEP nº 81/2026).',
       'SELECT ?rotulo ?decidiu ?tornouPublico WHERE {\n  ?r a olb:Resolucao ; olb:rotulo ?rotulo ; olb:emitidaPor ?e ; olb:tornadaPublicaPor ?p .\n  ?e olb:rotulo ?decidiu . ?p olb:rotulo ?tornouPublico .\n} ORDER BY ?rotulo', False),
-     ('Que órgão precede normativamente outro?', 'A precedência entre emissores decide antes da competência (regra R88).',
+     ('Que órgão precede normativamente outro?', 'A precedência declarada entre emissores fundamenta a análise, e a regra R88 sinaliza a combinação para revisão.',
       'SELECT ?precede ?precedido WHERE {\n  ?a olb:precedeNormativamente ?b . ?a olb:rotulo ?precede . ?b olb:rotulo ?precedido .\n}', False),
     ]
     out = []
@@ -59,7 +59,11 @@ def regras():
         i = s.find('sh:message "R', i)
         if i < 0: break
         j = s.index('"@pt', i); msg = s[i + len('sh:message "'):j]
-        cat.setdefault(msg[:3], msg); i = j
+        if msg[:3] not in cat: cat[msg[:3]] = msg
+        else:
+            resto = msg[msg.index('. ') + 2:]
+            if resto not in cat[msg[:3]]: cat[msg[:3]] += ' ' + resto
+        i = j
     def blocos_de(arquivo):
         neg = open(os.path.join(DOCS, arquivo), encoding='utf-8').read().split('\n'); res = {}; k = 0
         while k < len(neg):
@@ -113,7 +117,7 @@ SECOES = '''<section id="consultas" hidden>
 </section>
 <section id="hierarquia" hidden>
  <div class="cartao"><h3>Órgãos emissores e suas relações</h3>
-  <div class="meta"><b>Dados: atos e órgãos reais.</b> Quatro relações diferentes, que não se confundem: autoria e publicação (quem decidiu e quem tornou público), vinculação administrativa (a que órgão pertence), precedência normativa (quem fixa as diretrizes que outro executa) e o nível da espécie do ato. A <abbr title="Nível hierárquico: posição da espécie normativa na pirâmide. Nível 0 é a Constituição. Nível menor prevalece sobre nível maior.">hierarquia</abbr> decide primeiro pela espécie do ato. Entre atos do mesmo nível, a <abbr title="Precedência normativa: um órgão fixa as diretrizes que outro executa. Diferente de prevalência, que é o resultado da escolha entre duas normas.">precedência entre emissores</abbr> decide antes da competência. Quando o critério não está registrado, a regra R88 avisa.</div></div>
+  <div class="meta"><b>Dados: atos e órgãos reais.</b> Quatro relações diferentes, que não se confundem: autoria e publicação (quem decidiu e quem tornou público), vinculação administrativa (a que órgão pertence), precedência normativa (quem fixa as diretrizes que outro executa) e o nível da espécie do ato. A <abbr title="Nível hierárquico: posição da espécie normativa na pirâmide. Nível 0 é a Constituição. Nível menor prevalece sobre nível maior.">hierarquia</abbr> decide primeiro pela espécie do ato. Entre atos do mesmo nível, a <abbr title="Precedência normativa: um órgão fixa as diretrizes que outro executa. Diferente de prevalência, que é o resultado da escolha entre duas normas.">precedência declarada entre emissores</abbr> fundamenta a análise. Quando o critério hierárquico não está registrado, a regra R88 requer revisão.</div></div>
  <div id="saidaHierarquia"></div>
 </section>
 '''
@@ -151,7 +155,7 @@ SCRIPT = '''<script>
       const porNivel={}; h.niveis.forEach(([n,r])=>{(porNivel[n]=porNivel[n]||[]).push(r);});
       $('#saidaHierarquia').innerHTML=`<div class="cartao"><h3>Autoria e publicação</h3><div class="meta">${selo('olb:emitidaPor','neutro')} quem decidiu o ato. ${selo('olb:tornadaPublicaPor','neutro')} quem o tornou público.</div>${tabela(['Órgão','Papel','Ato'],h.autoria)}</div>
         <div class="cartao"><h3>Vinculação administrativa</h3><div class="meta">${selo('olb:vinculadoA','ok')} o órgão pertence a outro. Não implica precedência normativa.</div>${tabela(['Órgão','Vinculado a'],h.vinculacoes)}</div>
-        <div class="cartao"><h3>Precedência normativa entre emissores</h3><div class="meta">${selo('olb:precedeNormativamente','aviso')} fixa as diretrizes que o outro executa. Quando dois atos de mesmo nível conflitam, esta relação decide antes da competência (regra R88).</div>${tabela(['Precede','Precedido'],h.precedencias)}</div>
+        <div class="cartao"><h3>Precedência normativa entre emissores</h3><div class="meta">${selo('olb:precedeNormativamente','aviso')} fixa as diretrizes que o outro executa. Quando dois atos de mesmo nível conflitam, esta relação fundamenta a análise, e a regra R88 sinaliza o conflito para revisão quando o critério hierárquico não está registrado.</div>${tabela(['Precede','Precedido'],h.precedencias)}</div>
         <div class="cartao"><h3>Níveis das espécies normativas</h3><div class="meta">${selo('olb:nivelHierarquico','neutro')} lido de olb.ttl. A Resolução, a Portaria e a Instrução Normativa compartilham o nível 4: a espécie, sozinha, nada decide entre elas.</div>
         ${Object.keys(porNivel).sort().map(n=>`<p>${selo('nível '+n,'neutro')} ${porNivel[n].map(esc).join(', ')}</p>`).join('')}</div>`;
     }catch(e){ $('#saidaHierarquia').innerHTML='<div class="cartao">Abra a demonstração por um servidor para carregar a hierarquia.</div>'; }
@@ -173,6 +177,6 @@ def main():
     json.dump(regras(), open(os.path.join(DEMO, 'regras-catalogo.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     json.dump(hierarquia(g), open(os.path.join(DEMO, 'hierarquia.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     p = os.path.join(DEMO, 'index.html'); html = open(p, encoding='utf-8').read(); open(p, 'w', encoding='utf-8').write(injetar(html))
-    print('abas Consultas, Catálogo de regras e Hierarquia montadas em', DEMO)
+    print('abas Consultas, Catálogo de regras e Órgãos emissores e suas relações montadas em', DEMO)
 
 if __name__ == '__main__': main()
