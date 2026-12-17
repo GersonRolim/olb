@@ -56,7 +56,7 @@ table{border-collapse:collapse;width:100%;font:14px system-ui,sans-serif}th,td{t
  <button role="tab" aria-selected="false" data-aba="invalidos">Dados inválidos</button>
  <button role="tab" aria-selected="false" data-aba="consultas">Consultas</button>
  <button role="tab" aria-selected="false" data-aba="catalogo">Catálogo de regras</button>
- <button role="tab" aria-selected="false" data-aba="hierarquia">Hierarquia</button>
+ <button role="tab" aria-selected="false" data-aba="hierarquia">Órgãos emissores e suas relações</button>
  <button role="tab" aria-selected="false" data-aba="lexjson">LexJson</button>
 </nav>
 <main>
@@ -121,14 +121,14 @@ table{border-collapse:collapse;width:100%;font:14px system-ui,sans-serif}th,td{t
 </section>
 <section id="catalogo" hidden>
  <div class="cartao"><h3>As 93 regras de validação, com o teste negativo de cada uma</h3>
-  <div class="meta"><abbr title="Violação: erro de preenchimento, o dado deve ser corrigido.">Violação</abbr> pede correção. <abbr title="Aviso: o dado é possível, mas pede conferência da fonte.">Aviso</abbr> pede conferência. O teste negativo é um trecho de dados feito para violar a regra de propósito. A marca verde confirma que a regra disparou quando o teste foi executado.</div>
+  <div class="meta"><abbr title="Violação: erro de preenchimento, o dado deve ser corrigido.">Violação</abbr> pede correção. <abbr title="Aviso: o dado é possível, mas pede conferência da fonte.">Aviso</abbr> pede conferência. O teste negativo é um trecho de dados feito para violar a regra de propósito. Cada teste mostra o resultado esperado (a regra deve disparar) e o efetivamente executado na montagem desta página.</div>
   <div class="linha" style="margin-top:10px"><div><label for="rgBusca">Buscar na regra</label><input type="text" id="rgBusca" placeholder="ex.: vigência, versão, R88"></div>
   <div><label for="rgSev">Tipo</label><select id="rgSev"><option value="">todos</option><option>violação</option><option>aviso</option></select></div></div></div>
  <div id="saidaCatalogo"></div>
 </section>
 <section id="hierarquia" hidden>
- <div class="cartao"><h3>Quem vale mais quando dois atos conflitam</h3>
-  <div class="meta">A <abbr title="Nível hierárquico: posição da espécie normativa na pirâmide. Nível 0 é a Constituição. Nível menor prevalece sobre nível maior.">hierarquia</abbr> decide primeiro pela espécie do ato. Entre atos do mesmo nível, a <abbr title="Precedência normativa: um órgão fixa as diretrizes que outro executa. Diferente de prevalência, que é o resultado da escolha entre duas normas.">precedência entre emissores</abbr> decide antes da competência. Quando o critério não está registrado, a regra R88 avisa.</div></div>
+ <div class="cartao"><h3>Órgãos emissores e suas relações</h3>
+  <div class="meta">Quatro relações diferentes, que não se confundem: autoria e publicação (quem decidiu e quem tornou público), vinculação administrativa (a que órgão pertence), precedência normativa (quem fixa as diretrizes que outro executa) e o nível da espécie do ato. A <abbr title="Nível hierárquico: posição da espécie normativa na pirâmide. Nível 0 é a Constituição. Nível menor prevalece sobre nível maior.">hierarquia</abbr> decide primeiro pela espécie do ato. Entre atos do mesmo nível, a <abbr title="Precedência normativa: um órgão fixa as diretrizes que outro executa. Diferente de prevalência, que é o resultado da escolha entre duas normas.">precedência entre emissores</abbr> decide antes da competência. Quando o critério não está registrado, a regra R88 avisa.</div></div>
  <div id="saidaHierarquia"></div>
 </section>
 <div class="rodape">Motor da OLB v2.1.0 · caso sintético · o vetor encontra, o grafo filtra e relaciona, o relacional prova. Nenhum modelo foi treinado: o pipeline é determinístico.</div>
@@ -319,7 +319,7 @@ buscar();
         let res;
         if(c.por_data){ res=`<label for="selData${i}">Data</label><select id="selData${i}">${c.por_data.map((x,j)=>`<option value="${j}">${esc(x.legivel)}</option>`).join('')}</select><div id="resData${i}"></div>`; }
         else res=tabela(c.colunas,c.linhas);
-        return `<div class="cartao"><h3>${esc(c.titulo)}</h3><div class="meta">${esc(c.nota)}</div><details><summary class="meta">Ver a consulta SPARQL</summary><pre class="mono" style="white-space:pre-wrap;font-size:12px">${esc(c.sparql)}</pre></details>${res}</div>`;
+        return `<div class="cartao"><h3>${esc(c.titulo)}</h3><div class="meta">${esc(c.nota)}</div><div class="meta">Fonte dos dados: docs/hierarquia-infralegal.ttl e olb.ttl, com as conferências registradas na aba Ciclo de vida do ato.</div><details><summary class="meta">Ver a consulta SPARQL</summary><pre class="mono" style="white-space:pre-wrap;font-size:12px">${esc(c.sparql)}</pre></details>${res}</div>`;
       }).join('');
       cs.forEach((c,i)=>{ if(c.por_data){ const f=()=>{ const x=c.por_data[$('#selData'+i).value]; $('#resData'+i).innerHTML=tabela(x.colunas,x.linhas); }; $('#selData'+i).onchange=f; $('#selData'+i).value=1; f(); } });
     }catch(e){ $('#saidaConsultas').innerHTML='<div class="cartao">Abra a demonstração por um servidor para carregar as consultas.</div>'; }
@@ -329,7 +329,7 @@ buscar();
     const q=$('#rgBusca').value.toLowerCase(), sv=$('#rgSev').value;
     const l=REGRAS.filter(r=>(!sv||r.severidade===sv)&&(!q||(r.regra+' '+r.mensagem).toLowerCase().includes(q)));
     $('#saidaCatalogo').innerHTML=`<p class="meta">${l.length} de ${REGRAS.length} regras.</p>`+l.map(r=>`<div class="cartao"><h3>${esc(r.regra)} ${selo(r.severidade,r.severidade==='aviso'?'aviso':'perigo')}</h3><div>${esc(r.mensagem.slice(r.regra.length+1).trim())}</div>
-      ${r.testes.map(t=>`<details><summary class="meta">Teste negativo ${esc(t.teste)}: ${esc(t.descricao)} ${t.disparou?selo('regra disparou','ok'):selo('não disparou','perigo')}</summary><pre class="mono" style="white-space:pre-wrap;font-size:12px">${esc(t.turtle)}</pre></details>`).join('')||'<p class="meta">Sem teste negativo dedicado nesta versão.</p>'}</div>`).join('');
+      ${r.testes.map(t=>`<details><summary class="meta">Teste negativo ${esc(t.teste)}: ${esc(t.descricao)} ${selo('esperado: '+r.regra+' dispara','neutro')} ${t.disparou?selo('executado: disparou','ok'):selo('executado: não disparou','perigo')}</summary><pre class="mono" style="white-space:pre-wrap;font-size:12px">${esc(t.turtle)}</pre></details>`).join('')||'<p class="meta">Sem teste negativo dedicado nesta versão.</p>'}</div>`).join('');
   }
   async function catalogo(){
     try{ REGRAS=await (await fetch('regras-catalogo.json')).json(); $('#rgBusca').oninput=pintar; $('#rgSev').onchange=pintar; pintar(); }
@@ -339,10 +339,11 @@ buscar();
     try{
       const h=await (await fetch('hierarquia.json')).json();
       const porNivel={}; h.niveis.forEach(([n,r])=>{(porNivel[n]=porNivel[n]||[]).push(r);});
-      $('#saidaHierarquia').innerHTML=`<div class="cartao"><h3>Níveis das espécies normativas</h3><div class="meta">Lidos de olb:nivelHierarquico em olb.ttl. A Resolução, a Portaria e a Instrução Normativa compartilham o nível 4: a espécie, sozinha, nada decide entre elas.</div>
-        ${Object.keys(porNivel).sort().map(n=>`<p>${selo('nível '+n,'neutro')} ${porNivel[n].map(esc).join(', ')}</p>`).join('')}</div>
-        <div class="cartao"><h3>Precedência entre emissores</h3><div class="meta">Quando dois atos de mesmo nível conflitam, o emissor que precede o outro decide antes da competência.</div>
-        ${tabela(['Precede','Precedido'],h.precedencias)}</div>`;
+      $('#saidaHierarquia').innerHTML=`<div class="cartao"><h3>Autoria e publicação</h3><div class="meta">${selo('olb:emitidaPor','neutro')} quem decidiu o ato. ${selo('olb:tornadaPublicaPor','neutro')} quem o tornou público.</div>${tabela(['Órgão','Papel','Ato'],h.autoria)}</div>
+        <div class="cartao"><h3>Vinculação administrativa</h3><div class="meta">${selo('olb:vinculadoA','ok')} o órgão pertence a outro. Não implica precedência normativa.</div>${tabela(['Órgão','Vinculado a'],h.vinculacoes)}</div>
+        <div class="cartao"><h3>Precedência normativa entre emissores</h3><div class="meta">${selo('olb:precedeNormativamente','aviso')} fixa as diretrizes que o outro executa. Quando dois atos de mesmo nível conflitam, esta relação decide antes da competência (regra R88).</div>${tabela(['Precede','Precedido'],h.precedencias)}</div>
+        <div class="cartao"><h3>Níveis das espécies normativas</h3><div class="meta">${selo('olb:nivelHierarquico','neutro')} lido de olb.ttl. A Resolução, a Portaria e a Instrução Normativa compartilham o nível 4: a espécie, sozinha, nada decide entre elas.</div>
+        ${Object.keys(porNivel).sort().map(n=>`<p>${selo('nível '+n,'neutro')} ${porNivel[n].map(esc).join(', ')}</p>`).join('')}</div>`;
     }catch(e){ $('#saidaHierarquia').innerHTML='<div class="cartao">Abra a demonstração por um servidor para carregar a hierarquia.</div>'; }
   }
   consultas(); catalogo(); hierarquia();
