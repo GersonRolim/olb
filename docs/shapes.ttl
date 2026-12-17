@@ -2,7 +2,7 @@
 # v1.1.0 · 12 de dezembro de 2026 (sobre a v1.0 publicada). Nenhuma regra alterada: só a versão e identificadores internos de revisão nos comentários.
 # v1.0 · 11 de dezembro de 2026 (sobre a v0.16 publicada). Novas regras R89 (cobertura dos tipos de dispositivo) e R90 (pai do subitem). R11 passa a alcançar o subitem. · Gerson Rolim e Sueli Rolim · documento de trabalho
 # Camada 2 do modelo em três camadas: o que é aceitável (mundo fechado).
-# 91 regras numeradas, R01 a R92, com R57 reservada, nove delas de aviso (R36, R37, R63, R68, R74, R75, R82, R87 e R88).
+# 93 regras numeradas, R01 a R94, com R57 reservada, onze delas de aviso (R36, R37, R63, R68, R74, R75, R82, R87, R88, R93 e R94).
 # Severidade Violation bloqueia; Warning alerta sem bloquear.
 
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
@@ -92,19 +92,32 @@ olbs:DataPendenteShape a sh:NodeShape ; sh:targetClass olb:NormaJuridica ;
 
 olbs:DeliberacaoShape a sh:NodeShape ; sh:targetClass olb:NormaJuridica ;
     sh:property [ sh:path olb:dataDeliberacao ; sh:maxCount 1 ; sh:datatype xsd:date ;
-        sh:lessThanOrEquals olb:dataEpigrafe ;
-        sh:message "R91. A data da deliberação, quando registrada, é uma data única e não é posterior à da epígrafe."@pt ] .
+        sh:message "R91. A data da deliberação, quando registrada, é uma data única."@pt ] .
 
 olbs:AplicacaoObrigatoriaShape a sh:NodeShape ; sh:targetClass olb:NormaJuridica ;
     sh:property [ sh:path olb:inicioAplicacaoObrigatoria ; sh:maxCount 1 ; sh:datatype xsd:date ;
         sh:message "R92. A aplicação obrigatória é uma data única."@pt ] ;
     sh:sparql [ sh:prefixes <https://w3id.org/olb/shapes> ;
-        sh:message "R92. A aplicação obrigatória vem com a condição de aplicação e não precede o início de vigência."@pt ;
+        sh:message "R92. A aplicação obrigatória vem com a condição de aplicação."@pt ;
         sh:select """SELECT $this WHERE {
             $this olb:inicioAplicacaoObrigatoria ?a .
-            OPTIONAL { $this olb:inicioVigencia ?v }
-            OPTIONAL { $this olb:condicaoDeAplicacao ?c }
-            FILTER (!BOUND(?c) || (BOUND(?v) && ?a < ?v))
+            FILTER NOT EXISTS { $this olb:condicaoDeAplicacao ?c }
+        }""" ] .
+
+olbs:OrdemDeliberacaoShape a sh:NodeShape ; sh:severity sh:Warning ; sh:targetClass olb:NormaJuridica ;
+    sh:sparql [ sh:prefixes <https://w3id.org/olb/shapes> ; sh:severity sh:Warning ;
+        sh:message "R93. A deliberação é posterior à epígrafe: confira a fonte, pois a data de deliberação costuma anteceder a do ato."@pt ;
+        sh:select """SELECT $this WHERE {
+            $this olb:dataDeliberacao ?d ; olb:dataEpigrafe ?e .
+            FILTER (datatype(?d) = xsd:date && datatype(?e) = xsd:date && ?d > ?e)
+        }""" ] .
+
+olbs:OrdemAplicacaoShape a sh:NodeShape ; sh:severity sh:Warning ; sh:targetClass olb:NormaJuridica ;
+    sh:sparql [ sh:prefixes <https://w3id.org/olb/shapes> ; sh:severity sh:Warning ;
+        sh:message "R94. A aplicação obrigatória é anterior ao início de vigência: confira a fonte, pois a norma pode ter efeito retroativo."@pt ;
+        sh:select """SELECT $this WHERE {
+            $this olb:inicioAplicacaoObrigatoria ?a ; olb:inicioVigencia ?v .
+            FILTER (datatype(?a) = xsd:date && datatype(?v) = xsd:date && ?a < ?v)
         }""" ] .
 
 olbs:DocumentoShape a sh:NodeShape ; sh:targetClass olb:Documento ;

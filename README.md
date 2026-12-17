@@ -12,14 +12,14 @@ Artefatos da Ontologia da Legislação Brasileira (OLB). Identificadores persist
 
 ## Versão 2.1.0 (17 de dezembro de 2026)
 
-A 2.1.0 separa, na ontologia e na ABox de exemplo, a decisão e a aplicação da epígrafe, da publicação e da vigência (Capítulo 15, seção 15.4 do livro). Nada do que existia na 2.0.0 deixou de funcionar. `shapes.ttl` passa de 89 para 91 regras (R91 e R92, com R57 ainda reservada) e o catálogo (`vocab.ttl`) é o mesmo.
+A 2.1.0 separa, na ontologia e na ABox de exemplo, a decisão e a aplicação da epígrafe, da publicação e da vigência (Capítulo 15, seção 15.4 do livro). Nada do que existia na 2.0.0 deixou de funcionar. `shapes.ttl` passa de 89 para 93 regras (R91 a R94, com R57 ainda reservada), e os avisos passam de nove para onze e o catálogo (`vocab.ttl`) é o mesmo.
 
 O que entrou:
 
 - Três propriedades em `olb.ttl`: `olb:dataDeliberacao` (data da deliberação do órgão emissor sobre o ato normativo, distinta de `olb:dataDecisao`, que registra a decisão de uma pessoa ou agente no Capítulo 23), `olb:inicioAplicacaoObrigatoria` (data a partir da qual a norma se aplica obrigatoriamente, quando a própria norma a separa da vigência) e `olb:condicaoDeAplicacao` (as situações a que a data se refere, ou a informação de que o texto não traz marco de aplicação separado).
 - Em `docs/hierarquia-infralegal.ttl`: a decisão, a aplicação obrigatória da Resolução CNSP nº 496/2026 (05.01.2027, para contratos formados ou renovados) e as duas revogações reais, `olbv:revoga`, da Resolução CNSP nº 407/2021 pela nº 496 e da Resolução SUSEP nº 67/2025 pela nº 81, com os dois atos revogados. A Resolução SUSEP nº 81/2026 não traz data de aplicação separada: a ABox não preenche `olb:inicioAplicacaoObrigatoria` nem `olb:condicaoDeAplicacao` e registra a ausência em nota (`rdfs:comment`).
-- Duas regras: R91 (a deliberação é uma data única e não é posterior à epígrafe) e R92 (a aplicação obrigatória é uma data única, vem com a condição de aplicação e não precede a vigência), com testes negativos T92, T93 e T94 em `docs/testes-negativos.ttl`.
-- `tools/testar_hierarquia_infralegal.py`: dez testes por consultas SPARQL que recuperam essas informações e conferem a conformidade com as 91 regras.
+- Quatro regras: R91 (a deliberação é uma data única) e R92 (a aplicação obrigatória é uma data única e vem com a condição de aplicação), que são violações, e R93 (deliberação posterior à epígrafe) e R94 (aplicação anterior à vigência), que são avisos, porque pedem conferência da fonte e a norma pode ter efeito retroativo. Testes negativos T92 a T95 em `docs/testes-negativos.ttl`.
+- `tools/testar_hierarquia_infralegal.py`: dez testes por consultas SPARQL que recuperam essas informações e conferem a conformidade com as 93 regras.
 
 Conferência dos atos revogados, com os limites de acesso de cada fonte:
 

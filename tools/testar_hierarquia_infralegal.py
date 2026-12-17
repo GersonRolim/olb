@@ -48,10 +48,10 @@ confere('9 os atos revogados têm emissor registrado', len(r) == 1)
 try:
     from pyshacl import validate
     ok, _, txt = validate(g, shacl_graph=Graph().parse(os.path.join(D, 'shapes.ttl')), inference='none', advanced=True)
-    confere('10 a ABox conforma às 91 regras de shapes.ttl', ok, txt[:300])
+    confere('10 a ABox conforma às 93 regras de shapes.ttl', ok, txt[:300])
 except ImportError:
     print('aviso: pyshacl ausente, teste 10 não executado')
-# 11: dados inválidos nas novas propriedades são rejeitados pelas regras R91 e R92
+# 11: dados inválidos nas novas propriedades: violações (R91, R92) e avisos (R93, R94)
 try:
     from rdflib import Namespace
     SH = Namespace('http://www.w3.org/ns/shacl#')
@@ -61,8 +61,10 @@ try:
     foco = {}
     for r in rg.subjects(SH.resultMessage, None):
         m = str(rg.value(r, SH.resultMessage))[:3]
-        if m in ('R91', 'R92'): foco.setdefault(m, set()).add(str(rg.value(r, SH.focusNode)).rsplit('#', 1)[1])
-    confere('11 rejeitados: deliberação posterior à epígrafe (R91), aplicação sem condição e antes da vigência (R92)', foco == {'R91': {'T92'}, 'R92': {'T93', 'T94'}}, str(foco))
+        sev = str(rg.value(r, SH.resultSeverity)).rsplit('#', 1)[1]
+        if m in ('R91', 'R92', 'R93', 'R94'): foco.setdefault((m, sev), set()).add(str(rg.value(r, SH.focusNode)).rsplit('#', 1)[1])
+    esp = {('R91', 'Violation'): {'T95'}, ('R92', 'Violation'): {'T93'}, ('R93', 'Warning'): {'T92'}, ('R94', 'Warning'): {'T94'}}
+    confere('11 dados inválidos: R91 e R92 são violações, R93 e R94 são avisos, cada um no seu caso', foco == esp, str(foco))
 except ImportError:
     pass
 print('%d falhas' % len(falhas)); sys.exit(1 if falhas else 0)
