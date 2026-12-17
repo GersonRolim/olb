@@ -17,7 +17,7 @@
     "mensagem": "R91. A data da deliberação, quando registrada, é uma data única."
    }
   ],
-  "porque": "A deliberação é um fato único. Duas datas são erro de preenchimento, e a regra o rejeita como violação."
+  "porque": "Neste campo, a OLB admite uma única data de deliberação por ato. O exemplo acrescenta uma segunda data e viola essa restrição, o que a regra rejeita como violação."
  },
  {
   "titulo": "Aplicação obrigatória sem condição de aplicação",

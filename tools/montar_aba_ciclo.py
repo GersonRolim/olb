@@ -71,7 +71,7 @@ def invalidos():
     casos.append({'titulo': 'Dado original, sem alteração', 'mudanca': 'Resolução CNSP nº 496/2026 como está na ABox: deliberação 17.08.2026, epígrafe 17.08.2026, vigência 18.08.2026, aplicação obrigatória 05.01.2027 com condição de aplicação.',
                   'resultado': [r for r in validar(base) if r['regra'] in ('R91', 'R92', 'R93', 'R94')], 'porque': 'Nenhuma regra nova dispara: o ato conforma a todas as regras de shapes.ttl.'})
     caso('Deliberação com duas datas', 'Acrescenta uma segunda data de deliberação, 16.08.2026, ao lado de 17.08.2026.',
-         lambda g: g.add((s, OLB.dataDeliberacao, d('2026-08-16'))), 'A deliberação é um fato único. Duas datas são erro de preenchimento, e a regra o rejeita como violação.', 'olb:dataDeliberacao "2026-08-17"', 'olb:dataDeliberacao "2026-08-17", "2026-08-16"')
+         lambda g: g.add((s, OLB.dataDeliberacao, d('2026-08-16'))), 'Neste campo, a OLB admite uma única data de deliberação por ato. O exemplo acrescenta uma segunda data e viola essa restrição, o que a regra rejeita como violação.', 'olb:dataDeliberacao "2026-08-17"', 'olb:dataDeliberacao "2026-08-17", "2026-08-16"')
     def sem_condicao(g): g.remove((s, OLB.condicaoDeAplicacao, None))
     caso('Aplicação obrigatória sem condição de aplicação', 'Remove a condição de aplicação e mantém a data de 05.01.2027.', sem_condicao,
          'Uma data isolada não diz a quem a aplicação se refere. Aqui, a condição é "contratos formados ou renovados a partir de…". Sem ela, a regra rejeita como violação.', 'olb:inicioAplicacaoObrigatoria "2027-01-05" ;\nolb:condicaoDeAplicacao "Contratos de seguros de danos formados ou renovados a partir desta data…"', 'olb:inicioAplicacaoObrigatoria "2027-01-05"   (sem condição)')
@@ -91,7 +91,7 @@ SECOES = '''<section id="ciclo" hidden>
 </section>
 <section id="invalidos" hidden>
  <div class="cartao"><h3>O que acontece quando o dado está errado</h3>
-  <div class="meta">Cada caso parte da Resolução CNSP nº 496/2026, altera uma informação e roda as regras de <abbr title="shapes.ttl: arquivo com as 93 regras de validação da OLB, escritas em SHACL (Shapes Constraint Language, a linguagem do W3C para validar grafos).">shapes.ttl</abbr> de verdade, no momento da montagem desta página. <abbr title="Violação: erro de preenchimento. O dado não conforma à regra e deve ser corrigido.">Violação</abbr> pede correção. <abbr title="Aviso: o dado é possível, mas pede conferência da fonte antes de ser aceito.">Aviso</abbr> pede conferência.</div></div>
+  <div class="meta">Cada caso parte da Resolução CNSP nº 496/2026, altera uma informação e mostra o resultado das regras de <abbr title="shapes.ttl: arquivo com as 93 regras de validação da OLB, escritas em SHACL (Shapes Constraint Language, a linguagem do W3C para validar grafos).">shapes.ttl</abbr> Os resultados foram calculados com as regras do pacote durante a geração da demonstração. Eles não são validação interativa no navegador. <abbr title="Violação: erro de preenchimento. O dado não conforma à regra e deve ser corrigido.">Violação</abbr> pede correção. <abbr title="Aviso: a combinação de dados requer conferência da fonte antes de ser aceita.">Aviso</abbr> pede conferência.</div></div>
  <div id="saidaInv"></div>
 </section>
 '''
@@ -100,15 +100,15 @@ SCRIPT = '''<script>
   const $=s=>document.querySelector(s), esc=s=>String(s==null?'':s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;');
   const selo=(t,c)=>`<span class="selo ${c}">${esc(t)}</span>`;
   const br=d=>d?d.split('-').reverse().join('.'):'';
-  const dias=(a,b)=>Math.round((new Date(b)-new Date(a))/86400000), pl=n=>n===0?'no mesmo dia':(n===1?'1 dia':n+' dias'), ROT={'Deliberação':'deliberação','Epígrafe':'epígrafe','Publicação no Diário Oficial da União':'publicação','Início da vigência':'início da vigência','Aplicação obrigatória':'aplicação obrigatória','Fim da vigência':'fim da vigência'};
+  const dias=(a,b)=>Math.round((new Date(b)-new Date(a))/86400000), ROT={'Deliberação':['da','a','deliberação'],'Epígrafe':['da','a','data da epígrafe'],'Publicação no Diário Oficial da União':['da','a','publicação'],'Início da vigência':['do','o','início da vigência'],'Aplicação obrigatória':['da','a','aplicação obrigatória'],'Fim da vigência':['do','o','fim da vigência']}, NUM={1:'Um dia',2:'Dois dias',3:'Três dias',4:'Quatro dias'}, apos=(n,r)=>{const x=ROT[r]; return n===0?`No mesmo dia ${x[0]} ${x[2]}.`:`${NUM[n]||n+' dias'} após ${x[1]} ${x[2]}.`;};
   async function ciclo(){
     try{
       const atos=await (await fetch('ciclo.json')).json();
       $('#saidaCiclo').innerHTML=atos.map(a=>{
         const p=a.passos;
-        const lis=p.map((x,i)=>`<li><b>${esc(br(x.data))}</b> · <span title="${esc(x.dica)}" style="border-bottom:1px dotted">${esc(x.rotulo)}</span>${i>0?` <span class="meta">(${pl(dias(p[i-1].data,x.data))} depois de ${esc(ROT[p[i-1].rotulo])})</span>`:''}<div class="mono">${esc(x.propriedade)}</div></li>`).join('');
+        const lis=p.map((x,i)=>`<li><b>${esc(br(x.data))}</b> · <span title="${esc(x.dica)}" style="border-bottom:1px dotted">${esc(x.rotulo)}</span>${i>0?`<div class="meta">${esc(apos(dias(p[i-1].data,x.data),p[i-1].rotulo))}</div>`:''}<div class="mono">${esc(x.propriedade)}</div></li>`).join('');
         const rel=a.relacoes.map(r=>`<p>${selo(r.papel,'neutro')} ${esc(r.outro)}. Efeito desde ${esc(br(r.inicio_efeito))}. <span class="meta">Fundamento: ${esc(r.fundamento)}.</span></p>`).join('');
-        const apl=a.condicao?`<div class="texto" title="olb:condicaoDeAplicacao">Condição de aplicação: ${esc(a.condicao)}</div>`:(a.nota?`<div class="texto">${esc(a.nota)}</div>`:'');
+        const apl=(a.condicao?`<div class="texto" title="olb:condicaoDeAplicacao"><b>Aplicação obrigatória.</b> ${esc(a.condicao)}</div>`:'')+(a.nota?`<div class="texto" style="border-left-color:var(--ambar);background:var(--ambar2)" title="rdfs:comment"><b>${a.condicao?'Adaptação e contratos anteriores':'Nota sobre a fonte'}.</b> ${esc(a.nota)}</div>`:'');
         return `<div class="cartao"><h3>${esc(a.rotulo)}</h3><div class="meta">${esc(a.papel)}. Decidido por ${esc(a.emissor)}${a.tornou_publico?`, tornado público por ${esc(a.tornou_publico)}`:''}.</div>
           <ol class="trilha">${lis}</ol>${apl}${rel}
           <details><summary class="meta">Fontes e limites de acesso</summary>${a.fontes.map(f=>`<p class="meta">${esc(f)}</p>`).join('')}</details></div>`;
@@ -120,7 +120,7 @@ SCRIPT = '''<script>
       const cs=await (await fetch('invalidos.json')).json();
       $('#saidaInv').innerHTML=cs.map(c=>{
         const r=c.resultado.length?c.resultado.map(x=>`${selo(x.regra+' · '+(x.severidade==='Warning'?'aviso':'violação'),x.severidade==='Warning'?'aviso':'perigo')} ${esc(x.mensagem)}`).join('<br>'):selo('nenhuma regra nova dispara','ok');
-        return `<div class="cartao"><h3>${esc(c.titulo)}</h3><div class="meta">O que mudou</div><div class="texto">${esc(c.mudanca)}</div>${c.original?`<div class="meta">Valor original</div><pre class="mono" style="white-space:pre-wrap">${esc(c.original)}</pre><div class="meta">Valor alterado</div><pre class="mono" style="white-space:pre-wrap">${esc(c.alterado)}</pre>`:''}<div class="meta">Resultado das regras</div><p>${r}</p><div class="meta">${c.resultado.some(x=>x.severidade!=='Warning')?'Violação: o dado está errado e deve ser corrigido. ':(c.resultado.length?'Aviso: o dado é possível e pede conferência da fonte. ':'')}Por quê: ${esc(c.porque)}</div></div>`;
+        return `<div class="cartao"><h3>${esc(c.titulo)}</h3><div class="meta">O que mudou</div><div class="texto">${esc(c.mudanca)}</div>${c.original?`<div class="meta">Valor original</div><pre class="mono" style="white-space:pre-wrap">${esc(c.original)}</pre><div class="meta">Valor alterado</div><pre class="mono" style="white-space:pre-wrap">${esc(c.alterado)}</pre>`:''}<div class="meta">Resultado das regras</div><p>${r}</p><div class="meta">${c.resultado.some(x=>x.severidade!=='Warning')?'Violação: o dado não conforma à restrição do modelo e deve ser corrigido. ':(c.resultado.length?'Aviso: a combinação de datas requer conferência da fonte, e o aviso não comprova que ela seja juridicamente admissível. ':'')}Por quê: ${esc(c.porque)}</div></div>`;
       }).join('');
     }catch(e){ $('#saidaInv').innerHTML='<div class="cartao">Abra a demonstração por um servidor para carregar os casos.</div>'; }
   }

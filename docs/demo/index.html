@@ -44,7 +44,7 @@ table{border-collapse:collapse;width:100%;font:14px system-ui,sans-serif}th,td{t
 <body>
 <header><h1>Motor público de busca da OLB</h1><span>Implementação de referência do livro "Do Barro ao Significado"</span></header>
 <div class="faixa" style="background:#e3f1e6;color:#2f6b3f">Demonstração no navegador: roda inteira nesta página, sem servidor, sobre o caso sintético já calculado. Nada é gravado e nenhum dado seu sai do navegador. A decisão da fila é uma simulação.</div>
-<div class="faixa">Caso sintético: normas, decisões, números e datas inventados. Informação, não parecer.</div>
+<div class="faixa">A demonstração reúne um caso sintético (abas Busca a Regras, com normas, decisões, números e datas inventados) e exemplos de atos reais (abas Ciclo de vida do ato, Dados inválidos, Consultas, Catálogo de regras e Órgãos emissores). Cada aba identifica a origem dos seus dados. Informação, não parecer.</div>
 <nav role="tablist">
  <button role="tab" aria-selected="true" data-aba="busca">Busca</button>
  <button role="tab" aria-selected="false" data-aba="citador">Citador</button>
@@ -111,17 +111,17 @@ table{border-collapse:collapse;width:100%;font:14px system-ui,sans-serif}th,td{t
 </section>
 <section id="invalidos" hidden>
  <div class="cartao"><h3>O que acontece quando o dado está errado</h3>
-  <div class="meta">Cada caso parte da Resolução CNSP nº 496/2026, altera uma informação e roda as regras de <abbr title="shapes.ttl: arquivo com as 93 regras de validação da OLB, escritas em SHACL (Shapes Constraint Language, a linguagem do W3C para validar grafos).">shapes.ttl</abbr> de verdade, no momento da montagem desta página. <abbr title="Violação: erro de preenchimento. O dado não conforma à regra e deve ser corrigido.">Violação</abbr> pede correção. <abbr title="Aviso: o dado é possível, mas pede conferência da fonte antes de ser aceito.">Aviso</abbr> pede conferência.</div></div>
+  <div class="meta">Cada caso parte da Resolução CNSP nº 496/2026, altera uma informação e mostra o resultado das regras de <abbr title="shapes.ttl: arquivo com as 93 regras de validação da OLB, escritas em SHACL (Shapes Constraint Language, a linguagem do W3C para validar grafos).">shapes.ttl</abbr> Os resultados foram calculados com as regras do pacote durante a geração da demonstração. Eles não são validação interativa no navegador. <abbr title="Violação: erro de preenchimento. O dado não conforma à regra e deve ser corrigido.">Violação</abbr> pede correção. <abbr title="Aviso: a combinação de dados requer conferência da fonte antes de ser aceita.">Aviso</abbr> pede conferência.</div></div>
  <div id="saidaInv"></div>
 </section>
 <section id="consultas" hidden>
  <div class="cartao"><h3>Perguntas que a ontologia responde</h3>
-  <div class="meta">Cada pergunta é uma consulta em <abbr title="SPARQL Protocol and RDF Query Language: a linguagem do W3C para consultar grafos de conhecimento.">SPARQL</abbr>, rodada de verdade sobre a <abbr title="ABox: a parte da ontologia que guarda os fatos (os atos e suas datas). Arquivo docs/hierarquia-infralegal.ttl.">ABox</abbr> da OLB 2.1.0 no momento da montagem. O texto da consulta e o resultado são os reais.</div></div>
+  <div class="meta">Cada pergunta é uma consulta em <abbr title="SPARQL Protocol and RDF Query Language: a linguagem do W3C para consultar grafos de conhecimento.">SPARQL</abbr>, rodada sobre a <abbr title="ABox: a parte da ontologia que guarda os fatos (os atos e suas datas). Arquivo docs/hierarquia-infralegal.ttl.">ABox</abbr> da OLB 2.1.0 durante a geração da demonstração. O texto da consulta e o resultado foram calculados com os arquivos do pacote. Não são consultas interativas no navegador.</div></div>
  <div id="saidaConsultas"></div>
 </section>
 <section id="catalogo" hidden>
  <div class="cartao"><h3>As 93 regras de validação, com o teste negativo de cada uma</h3>
-  <div class="meta"><abbr title="Violação: erro de preenchimento, o dado deve ser corrigido.">Violação</abbr> pede correção. <abbr title="Aviso: o dado é possível, mas pede conferência da fonte.">Aviso</abbr> pede conferência. O teste negativo é um trecho de dados feito para violar a regra de propósito. Cada teste mostra o resultado esperado (a regra deve disparar) e o efetivamente executado na montagem desta página.</div>
+  <div class="meta"><abbr title="Violação: erro de preenchimento, o dado deve ser corrigido.">Violação</abbr> pede correção. <abbr title="Aviso: a combinação de dados requer conferência da fonte.">Aviso</abbr> pede conferência. O teste negativo é um trecho de dados feito para violar a regra de propósito. Cada teste mostra o resultado esperado (a regra deve disparar) e o efetivamente executado durante a geração da demonstração.</div>
   <div class="linha" style="margin-top:10px"><div><label for="rgBusca">Buscar na regra</label><input type="text" id="rgBusca" placeholder="ex.: vigência, versão, R88"></div>
   <div><label for="rgSev">Tipo</label><select id="rgSev"><option value="">todos</option><option>violação</option><option>aviso</option></select></div></div></div>
  <div id="saidaCatalogo"></div>
@@ -280,15 +280,15 @@ buscar();
   const $=s=>document.querySelector(s), esc=s=>String(s==null?'':s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;');
   const selo=(t,c)=>`<span class="selo ${c}">${esc(t)}</span>`;
   const br=d=>d?d.split('-').reverse().join('.'):'';
-  const dias=(a,b)=>Math.round((new Date(b)-new Date(a))/86400000), pl=n=>n===0?'no mesmo dia':(n===1?'1 dia':n+' dias'), ROT={'Deliberação':'deliberação','Epígrafe':'epígrafe','Publicação no Diário Oficial da União':'publicação','Início da vigência':'início da vigência','Aplicação obrigatória':'aplicação obrigatória','Fim da vigência':'fim da vigência'};
+  const dias=(a,b)=>Math.round((new Date(b)-new Date(a))/86400000), ROT={'Deliberação':['da','a','deliberação'],'Epígrafe':['da','a','data da epígrafe'],'Publicação no Diário Oficial da União':['da','a','publicação'],'Início da vigência':['do','o','início da vigência'],'Aplicação obrigatória':['da','a','aplicação obrigatória'],'Fim da vigência':['do','o','fim da vigência']}, NUM={1:'Um dia',2:'Dois dias',3:'Três dias',4:'Quatro dias'}, apos=(n,r)=>{const x=ROT[r]; return n===0?`No mesmo dia ${x[0]} ${x[2]}.`:`${NUM[n]||n+' dias'} após ${x[1]} ${x[2]}.`;};
   async function ciclo(){
     try{
       const atos=await (await fetch('ciclo.json')).json();
       $('#saidaCiclo').innerHTML=atos.map(a=>{
         const p=a.passos;
-        const lis=p.map((x,i)=>`<li><b>${esc(br(x.data))}</b> · <span title="${esc(x.dica)}" style="border-bottom:1px dotted">${esc(x.rotulo)}</span>${i>0?` <span class="meta">(${pl(dias(p[i-1].data,x.data))} depois de ${esc(ROT[p[i-1].rotulo])})</span>`:''}<div class="mono">${esc(x.propriedade)}</div></li>`).join('');
+        const lis=p.map((x,i)=>`<li><b>${esc(br(x.data))}</b> · <span title="${esc(x.dica)}" style="border-bottom:1px dotted">${esc(x.rotulo)}</span>${i>0?`<div class="meta">${esc(apos(dias(p[i-1].data,x.data),p[i-1].rotulo))}</div>`:''}<div class="mono">${esc(x.propriedade)}</div></li>`).join('');
         const rel=a.relacoes.map(r=>`<p>${selo(r.papel,'neutro')} ${esc(r.outro)}. Efeito desde ${esc(br(r.inicio_efeito))}. <span class="meta">Fundamento: ${esc(r.fundamento)}.</span></p>`).join('');
-        const apl=a.condicao?`<div class="texto" title="olb:condicaoDeAplicacao">Condição de aplicação: ${esc(a.condicao)}</div>`:(a.nota?`<div class="texto">${esc(a.nota)}</div>`:'');
+        const apl=(a.condicao?`<div class="texto" title="olb:condicaoDeAplicacao"><b>Aplicação obrigatória.</b> ${esc(a.condicao)}</div>`:'')+(a.nota?`<div class="texto" style="border-left-color:var(--ambar);background:var(--ambar2)" title="rdfs:comment"><b>${a.condicao?'Adaptação e contratos anteriores':'Nota sobre a fonte'}.</b> ${esc(a.nota)}</div>`:'');
         return `<div class="cartao"><h3>${esc(a.rotulo)}</h3><div class="meta">${esc(a.papel)}. Decidido por ${esc(a.emissor)}${a.tornou_publico?`, tornado público por ${esc(a.tornou_publico)}`:''}.</div>
           <ol class="trilha">${lis}</ol>${apl}${rel}
           <details><summary class="meta">Fontes e limites de acesso</summary>${a.fontes.map(f=>`<p class="meta">${esc(f)}</p>`).join('')}</details></div>`;
@@ -300,7 +300,7 @@ buscar();
       const cs=await (await fetch('invalidos.json')).json();
       $('#saidaInv').innerHTML=cs.map(c=>{
         const r=c.resultado.length?c.resultado.map(x=>`${selo(x.regra+' · '+(x.severidade==='Warning'?'aviso':'violação'),x.severidade==='Warning'?'aviso':'perigo')} ${esc(x.mensagem)}`).join('<br>'):selo('nenhuma regra nova dispara','ok');
-        return `<div class="cartao"><h3>${esc(c.titulo)}</h3><div class="meta">O que mudou</div><div class="texto">${esc(c.mudanca)}</div>${c.original?`<div class="meta">Valor original</div><pre class="mono" style="white-space:pre-wrap">${esc(c.original)}</pre><div class="meta">Valor alterado</div><pre class="mono" style="white-space:pre-wrap">${esc(c.alterado)}</pre>`:''}<div class="meta">Resultado das regras</div><p>${r}</p><div class="meta">${c.resultado.some(x=>x.severidade!=='Warning')?'Violação: o dado está errado e deve ser corrigido. ':(c.resultado.length?'Aviso: o dado é possível e pede conferência da fonte. ':'')}Por quê: ${esc(c.porque)}</div></div>`;
+        return `<div class="cartao"><h3>${esc(c.titulo)}</h3><div class="meta">O que mudou</div><div class="texto">${esc(c.mudanca)}</div>${c.original?`<div class="meta">Valor original</div><pre class="mono" style="white-space:pre-wrap">${esc(c.original)}</pre><div class="meta">Valor alterado</div><pre class="mono" style="white-space:pre-wrap">${esc(c.alterado)}</pre>`:''}<div class="meta">Resultado das regras</div><p>${r}</p><div class="meta">${c.resultado.some(x=>x.severidade!=='Warning')?'Violação: o dado não conforma à restrição do modelo e deve ser corrigido. ':(c.resultado.length?'Aviso: a combinação de datas requer conferência da fonte, e o aviso não comprova que ela seja juridicamente admissível. ':'')}Por quê: ${esc(c.porque)}</div></div>`;
       }).join('');
     }catch(e){ $('#saidaInv').innerHTML='<div class="cartao">Abra a demonstração por um servidor para carregar os casos.</div>'; }
   }

@@ -93,12 +93,12 @@ def hierarquia(g):
 BOTOES = ' <button role="tab" aria-selected="false" data-aba="consultas">Consultas</button>\n <button role="tab" aria-selected="false" data-aba="catalogo">Catálogo de regras</button>\n <button role="tab" aria-selected="false" data-aba="hierarquia">Órgãos emissores e suas relações</button>\n'
 SECOES = '''<section id="consultas" hidden>
  <div class="cartao"><h3>Perguntas que a ontologia responde</h3>
-  <div class="meta">Cada pergunta é uma consulta em <abbr title="SPARQL Protocol and RDF Query Language: a linguagem do W3C para consultar grafos de conhecimento.">SPARQL</abbr>, rodada de verdade sobre a <abbr title="ABox: a parte da ontologia que guarda os fatos (os atos e suas datas). Arquivo docs/hierarquia-infralegal.ttl.">ABox</abbr> da OLB 2.1.0 no momento da montagem. O texto da consulta e o resultado são os reais.</div></div>
+  <div class="meta">Cada pergunta é uma consulta em <abbr title="SPARQL Protocol and RDF Query Language: a linguagem do W3C para consultar grafos de conhecimento.">SPARQL</abbr>, rodada sobre a <abbr title="ABox: a parte da ontologia que guarda os fatos (os atos e suas datas). Arquivo docs/hierarquia-infralegal.ttl.">ABox</abbr> da OLB 2.1.0 durante a geração da demonstração. O texto da consulta e o resultado foram calculados com os arquivos do pacote. Não são consultas interativas no navegador.</div></div>
  <div id="saidaConsultas"></div>
 </section>
 <section id="catalogo" hidden>
  <div class="cartao"><h3>As 93 regras de validação, com o teste negativo de cada uma</h3>
-  <div class="meta"><abbr title="Violação: erro de preenchimento, o dado deve ser corrigido.">Violação</abbr> pede correção. <abbr title="Aviso: o dado é possível, mas pede conferência da fonte.">Aviso</abbr> pede conferência. O teste negativo é um trecho de dados feito para violar a regra de propósito. Cada teste mostra o resultado esperado (a regra deve disparar) e o efetivamente executado na montagem desta página.</div>
+  <div class="meta"><abbr title="Violação: erro de preenchimento, o dado deve ser corrigido.">Violação</abbr> pede correção. <abbr title="Aviso: a combinação de dados requer conferência da fonte.">Aviso</abbr> pede conferência. O teste negativo é um trecho de dados feito para violar a regra de propósito. Cada teste mostra o resultado esperado (a regra deve disparar) e o efetivamente executado durante a geração da demonstração.</div>
   <div class="linha" style="margin-top:10px"><div><label for="rgBusca">Buscar na regra</label><input type="text" id="rgBusca" placeholder="ex.: vigência, versão, R88"></div>
   <div><label for="rgSev">Tipo</label><select id="rgSev"><option value="">todos</option><option>violação</option><option>aviso</option></select></div></div></div>
  <div id="saidaCatalogo"></div>

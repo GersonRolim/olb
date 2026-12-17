@@ -35,7 +35,8 @@ hi:ResCNSP496_2026 a olb:Resolucao ;
     olb:dataDeliberacao "2026-08-17"^^xsd:date ; olb:dataEpigrafe "2026-08-17"^^xsd:date ; olb:dataPublicacao "2026-08-18"^^xsd:date ;
     olb:inicioVigencia "2026-08-18"^^xsd:date ;
     olb:inicioAplicacaoObrigatoria "2027-01-05"^^xsd:date ;
-    olb:condicaoDeAplicacao "Contratos de seguros de danos formados ou renovados a partir desta data. Os planos já registrados devem ser adaptados até 04.01.2027." .
+    olb:condicaoDeAplicacao "Contratos de seguros de danos formados ou renovados a partir desta data." ;
+    rdfs:comment "Prazo de adaptação dos planos já registrados: até 04.01.2027, separado da aplicação obrigatória. Contratos anteriores a 05.01.2027 podem observar a Resolução quando vinculados a planos adaptados (comunicação da SUSEP)."@pt .
 # Aplicação: arts. 46 e 50 da Resolução CNSP 496/2026, conferidos no DOU em 16 dez. 2026. A SUSEP informa ainda que contratos anteriores podem observá-la quando vinculados a planos adaptados (comunicação de agosto de 2026).
 # Início de vigência: art. 54 da Resolução CNSP 496/2026, "entra em vigor na data de sua publicação". O art. 53 revoga a Resolução CNSP 407/2021.
 # Preâmbulo: o Superintendente da SUSEP, com base no art. 48, XI, do Regimento Interno da SUSEP (Resolução CNSP 490/2026) c/c o art. 34, XI, do Decreto 60.459/1967,
@@ -47,7 +48,7 @@ hi:ResSUSEP081_2026 a olb:Resolucao ;
     olb:emitidaPor hi:ConselhoDiretorSUSEP ; olb:tornadaPublicaPor hi:SUSEP ;
     olb:dataDeliberacao "2026-03-25"^^xsd:date ; olb:dataEpigrafe "2026-03-26"^^xsd:date ; olb:dataPublicacao "2026-03-30"^^xsd:date ;
     olb:inicioVigencia "2026-04-01"^^xsd:date ;
-    rdfs:comment "Nota sobre a fonte: o texto traz apenas a data de início de vigência, sem marco de aplicação separado."@pt .
+    rdfs:comment "O texto traz apenas a data de início de vigência, sem marco de aplicação separado."@pt .
 # Início de vigência: art. 18 da Resolução SUSEP 081/2026, "entra em vigor em 1º de abril de 2026". O art. 17 revoga a Resolução SUSEP 67/2025.
 # Aplicação: a Resolução SUSEP 081/2026 não traz regra de transição nem data de aplicação separada. Por isso não há olb:inicioAplicacaoObrigatoria, e a informação fica em nota (rdfs:comment), porque olb:condicaoDeAplicacao é reservada às situações a que uma data de aplicação se refere.
 # Preâmbulo: o Superintendente torna público o que o Conselho Diretor decidiu em reunião ordinária de 25.03.2026, com base no art. 8º, caput, V e XI,
