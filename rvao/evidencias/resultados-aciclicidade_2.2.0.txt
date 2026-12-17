@@ -1,0 +1,9 @@
+ok    hierarquia-infralegal.ttl: nenhum ciclo de precedência
+ok    testes-hierarquia-infralegal.ttl: nenhum ciclo de precedência
+ok    sintético, cadeia A>B>C>D (acíclica): nenhum ciclo
+ok    sintético, ramificação sem ciclo (A>B, A>C, B>D, C>D): nenhum ciclo
+ok    sintético, laço A>A: detectado
+ok    sintético, ciclo direto A>B>A: detectado
+ok    sintético, ciclo indireto A>B>C>A: detectado
+ok    sintético, ciclo indireto de quatro (A>B>C>D>B) com cauda: detectados B, C e D
+0 falhas

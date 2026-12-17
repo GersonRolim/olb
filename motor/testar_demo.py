@@ -1,4 +1,4 @@
-# Motor da OLB v2.1.1 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
+# Motor da OLB v2.2.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 """Paridade da demonstração no navegador com o motor em Python. Requer Node 18 ou superior. Rode exportar_demo.py antes, se os dados mudaram."""
 import os, subprocess, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))

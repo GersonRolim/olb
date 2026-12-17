@@ -1,0 +1,6 @@
+ok    projeção olb-dl.ttl e seu fechamento de importações: perfil OWL 2 DL sem violações
+ok    controle: a canônica olb.ttl NÃO está no perfil (exatamente 15 violações, todas de xsd:date em DataPropertyRange)
+ok    geração determinística: olb-dl.ttl regerado é idêntico ao do pacote
+ok    geração determinística: olb-dl-transformacoes.md regerado é idêntico ao do pacote
+ok    geração determinística: duas execuções seguidas produzem arquivos idênticos
+0 falhas

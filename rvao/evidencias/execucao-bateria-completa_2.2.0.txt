@@ -1,0 +1,14 @@
+manifesto SHA-256 atualizado                                   ok
+motor: testes                                                  ok
+motor: demonstração                                            ok
+LexJson                                                        ok
+conformidade da ABox às 93 regras e testes negativos           ok
+hierarquia infralegal (13 conferências, catálogo de regras)    ok
+pacote: sintaxe, catálogo, externos, art. 50, temporalidade    ok
+aciclicidade da precedência                                    ok
+perfil OWL 2 DL (ROBOT) e geração determinística               ok
+raciocinador (HermiT): tipos de dados, classes insatisfatíveis ok
+diferenças estruturais de grafo contra 2c03ad4                 ok
+testes do próprio comparador (controle positivo e casos negativos) ok
+
+12 etapas, 0 com falha

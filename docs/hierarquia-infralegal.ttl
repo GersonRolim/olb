@@ -1,6 +1,7 @@
 # OLB · ABox de exemplo · hierarquia infralegal entre emissores (CNSP e SUSEP)
-# OLB · v2.1.1 · 17 de dezembro de 2026 · Gerson Rolim e Sueli Rolim
+# OLB · v2.2.0 · 17 de dezembro de 2026 · Gerson Rolim e Sueli Rolim
 # Na v2.1.1: a data da decisão (olb:dataDeliberacao), a aplicação obrigatória da Resolução CNSP 496/2026 (olb:inicioAplicacaoObrigatoria e olb:condicaoDeAplicacao) e as duas revogações (olbv:revoga), com os dois atos revogados. Sobre a v0.14 de 11 de novembro de 2026.
+# Na v2.2.0: correção da descrição do parágrafo único do art. 50 da Resolução CNSP 496/2026. Os contratos anteriores a 05.01.2027 observam a resolução quando vinculados a planos adaptados.
 # DADOS REAIS, de exemplo. Fundamento da precedência: Decreto-Lei 73/1966, art. 32, I, II e IV, e art. 36, caput (redação da LC 213/2025).
 # Os incisos I e II e o art. 36 foram conferidos no texto compilado do Planalto em 11 nov. 2026. O inciso IV consta do preâmbulo da Resolução CNSP 496/2026 no DOU.
 # Resolução CNSP 496/2026 e Resolução SUSEP 081/2026: conferidas no DOU em 11 nov. 2026, em PDF das páginas do in.gov.br.
@@ -36,8 +37,8 @@ hi:ResCNSP496_2026 a olb:Resolucao ;
     olb:inicioVigencia "2026-08-18"^^xsd:date ;
     olb:inicioAplicacaoObrigatoria "2027-01-05"^^xsd:date ;
     olb:condicaoDeAplicacao "Contratos de seguros de danos formados ou renovados a partir desta data." ;
-    rdfs:comment "Prazo de adaptação dos planos já registrados: até 04.01.2027, separado da aplicação obrigatória. Contratos anteriores a 05.01.2027 podem observar a Resolução quando vinculados a planos adaptados (comunicação da SUSEP)."@pt .
-# Aplicação: arts. 46 e 50 da Resolução CNSP 496/2026, conferidos no DOU em 16 dez. 2026. A SUSEP informa ainda que contratos anteriores podem observá-la quando vinculados a planos adaptados (comunicação de agosto de 2026).
+    rdfs:comment "Prazo de adaptação dos planos já registrados: até 04.01.2027, separado da aplicação obrigatória. Os contratos emitidos ou renovados antes de 05.01.2027 observam a Resolução quando vinculados a planos adaptados (art. 50, parágrafo único)."@pt .
+# Aplicação: arts. 46, 47 e 50 da Resolução CNSP 496/2026, conferidos no DOU em 16 dez. 2026. O parágrafo único do art. 50 determina que os contratos emitidos ou renovados antes de 05.01.2027 observem a resolução quando vinculados a planos adaptados nos termos dos arts. 46 e 47. A comunicação da SUSEP de agosto de 2026 resume esse ponto em termos facultativos, e vale o texto da resolução.
 # Início de vigência: art. 54 da Resolução CNSP 496/2026, "entra em vigor na data de sua publicação". O art. 53 revoga a Resolução CNSP 407/2021.
 # Preâmbulo: o Superintendente da SUSEP, com base no art. 48, XI, do Regimento Interno da SUSEP (Resolução CNSP 490/2026) c/c o art. 34, XI, do Decreto 60.459/1967,
 # torna público o que o CNSP decidiu em sessão extraordinária de 17.08.2026. Conferido no DOU em 11 nov. 2026.

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Catálogo OASIS XML da OLB: resolve localmente as IRIs dos módulos, sem acesso à rede. Os caminhos são relativos a este arquivo. -->
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri name="https://w3id.org/olb" uri="olb.ttl"/>
+    <uri name="https://w3id.org/olb/vocab" uri="vocab.ttl"/>
+    <uri name="https://w3id.org/olb/externos" uri="olb-externos.ttl"/>
+    <uri name="https://w3id.org/olb/dl" uri="olb-dl.ttl"/>
+    <uri name="https://w3id.org/olb/hi" uri="hierarquia-infralegal.ttl"/>
+    <uri name="https://w3id.org/olb/ht" uri="testes-hierarquia-infralegal.ttl"/>
+</catalog>

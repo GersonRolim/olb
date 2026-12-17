@@ -1,4 +1,4 @@
-// Motor da OLB v2.1.1 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
+// Motor da OLB v2.2.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 // Adaptador local: as rotas da API do motor, portadas para JavaScript, para a demonstração que roda inteira no navegador.
 // Lê dados.json (caso sintético já calculado) e responde como o servidor. Sem servidor, sem rede, sem expressão regular.
 // O que depende só do conhecimento vem da execução antecipada das regras (D.regras). O que depende da data ou da pergunta

@@ -1,5 +1,5 @@
 # Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
-"""Testa, por consultas SPARQL, o que a ABox de hierarquia infralegal registra na v2.1.1:
+"""Testa, por consultas SPARQL, o que a ABox de hierarquia infralegal registra na v2.2.0:
 deliberação, epígrafe, publicação, vigência, aplicação obrigatória e revogação das duas Resoluções reais.
 Sem expressão regular. Uso: python3 tools/testar_hierarquia_infralegal.py"""
 import os, sys
