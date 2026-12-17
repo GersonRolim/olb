@@ -19,7 +19,7 @@ t('T4 o Acórdão 1 recebe alerta R82 e o Acórdão 2 não', [d['alerta'] is not
 t('T5 todo hash confere', all(x['hash_confere'] for x in r['resultados']))
 # ---- motor de regras: execução antecipada e consulta online
 R = M.regras
-t('RG1 a execução antecipada cobre as 89 regras, sem violação, e está atualizada', R.atualizada() and R.mat['validacao']['regras_declaradas'] == 89 and R.mat['validacao']['violacoes'] == 0)
+t('RG1 a execução antecipada cobre as 91 regras, sem violação, e está atualizada', R.atualizada() and R.mat['validacao']['regras_declaradas'] == 91 and R.mat['validacao']['violacoes'] == 0)
 datas = ['2014-01-01', '2015-05-12', '2019-01-10', '2022-09-18', '2024-01-10', '2030-01-01']
 dif = []
 for d in M.bd.db.execute('SELECT id FROM dispositivo').fetchall():

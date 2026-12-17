@@ -44,7 +44,7 @@ def _severidade(sh, no):
 
 
 def validar_por_regra(g, pasta_artefatos):
-    """Valida o grafo contra shapes.ttl e agrupa o resultado por regra (R01 a R89)."""
+    """Valida o grafo contra shapes.ttl e agrupa o resultado por regra (R01 a R92)."""
     from pyshacl import validate
     sh = Graph().parse(os.path.join(pasta_artefatos, 'shapes.ttl'))
     tb = Graph().parse(os.path.join(pasta_artefatos, 'olb.ttl'))

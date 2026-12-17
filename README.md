@@ -10,6 +10,19 @@ Artefatos da Ontologia da Legislação Brasileira (OLB). Identificadores persist
 - Em detalhe: CC BY 4.0 para o que os autores escreveram (`olb.ttl`, `vocab.ttl`, `shapes.ttl`, `caso`, `grafo-projetado`, `comunidades`, `decisoes-judiciais`, `testes-negativos`, `ht`, `correspondencia-lexml-olb`, `lexjson-exemplo` e os exemplos sintéticos de `lexjson/exemplos/`), CC0 1.0 para os fatos sobre atos oficiais (`cf`, `mh`, `pr`, `hi`) e Apache 2.0 para o código. Ver `LICENSE.md` e `NOTICE`.
 - Contato: Gerson Rolim.
 
+## Versão 2.1.0 (17 de dezembro de 2026)
+
+A 2.1.0 separa, na ontologia e na ABox de exemplo, a decisão e a aplicação da epígrafe, da publicação e da vigência (Capítulo 15, seção 15.4 do livro). Nada do que existia na 2.0.0 deixou de funcionar. `shapes.ttl` passa de 89 para 91 regras (R91 e R92, com R57 ainda reservada) e o catálogo (`vocab.ttl`) é o mesmo.
+
+O que entrou:
+
+- Três propriedades em `olb.ttl`: `olb:dataDeliberacao` (data da deliberação do órgão emissor sobre o ato normativo, distinta de `olb:dataDecisao`, que registra a decisão de uma pessoa ou agente no Capítulo 23), `olb:inicioAplicacaoObrigatoria` (data a partir da qual a norma se aplica obrigatoriamente, quando a própria norma a separa da vigência) e `olb:condicaoDeAplicacao` (as situações a que a data se refere, ou a informação de que o texto não traz marco de aplicação separado).
+- Em `docs/hierarquia-infralegal.ttl`: a decisão, a aplicação obrigatória da Resolução CNSP nº 496/2026 (05.01.2027, para contratos formados ou renovados) e as duas revogações reais, `olbv:revoga`, da Resolução CNSP nº 407/2021 pela nº 496 e da Resolução SUSEP nº 67/2025 pela nº 81, com os dois atos revogados. A Resolução SUSEP nº 81/2026 não traz data de aplicação separada, e a ABox preserva essa informação.
+- Duas regras: R91 (a deliberação é uma data única e não é posterior à epígrafe) e R92 (a aplicação obrigatória é uma data única, vem com a condição de aplicação e não precede a vigência), com testes negativos T92, T93 e T94 em `docs/testes-negativos.ttl`.
+- `tools/testar_hierarquia_infralegal.py`: dez testes por consultas SPARQL que recuperam essas informações e conferem a conformidade com as 91 regras.
+
+Os atos revogados foram conferidos em bases secundárias e na comunicação da SUSEP, e não no PDF do Diário Oficial.
+
 ## Versão 2.0.0 (15 de dezembro de 2026)
 
 A 2.0.0 marca uma nova frente do pacote, a camada semântica da OLB sobre o LexJson. Nada do que existia na 1.1.0 deixou de funcionar.
@@ -24,7 +37,7 @@ O que entrou, sem alterar a ontologia, o catálogo nem as 89 regras (`olb.ttl`, 
 
 O LexJson é o formato em JSON da Secretaria Especial para Assuntos Jurídicos (SAJ), da Casa Civil da Presidência da República. O mérito do formato é da SAJ. Os conversores são da obra, escritos a partir dos exemplos consultados, e não são oficiais. Nenhum arquivo da SAJ acompanha o pacote.
 
-Testes: `python3 lexjson/testar.py` (acrescente `--xsd caminho/lexml-br-rigido.xsd` para validar no esquema oficial do LexML, que não acompanha o pacote), `python3 motor/testar.py`, `python3 motor/testar_demo.py` e `python3 motor/validar.py`.
+Testes: `python3 lexjson/testar.py` (acrescente `--xsd caminho/lexml-br-rigido.xsd` para validar no esquema oficial do LexML, que não acompanha o pacote), `python3 motor/testar.py`, `python3 motor/testar_demo.py` e `python3 motor/validar.py` e, desde a 2.1.0, `python3 tools/testar_hierarquia_infralegal.py`.
 
 ## Como citar
 

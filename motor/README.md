@@ -9,7 +9,7 @@ O vetor encontra, o grafo filtra e liga, o relacional prova. Nenhum modelo foi t
 ```bash
 pip install -r requirements.txt
 python3 testar.py             # 24 testes, incluindo os do motor de regras
-python3 validar.py            # validação SHACL regra a regra (89 regras)
+python3 validar.py            # validação SHACL regra a regra (91 regras)
 python3 api.py                # http://127.0.0.1:5055
 ```
 

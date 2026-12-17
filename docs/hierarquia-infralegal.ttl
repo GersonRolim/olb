@@ -1,5 +1,6 @@
 # OLB · ABox de exemplo · hierarquia infralegal entre emissores (CNSP e SUSEP)
-# OLB · v0.14 · 11 de novembro de 2026 · Gerson Rolim e Sueli Rolim
+# OLB · v2.1.0 · 17 de dezembro de 2026 · Gerson Rolim e Sueli Rolim
+# Na v2.1.0: a data da decisão (olb:dataDeliberacao), a aplicação obrigatória da Resolução CNSP 496/2026 (olb:inicioAplicacaoObrigatoria e olb:condicaoDeAplicacao) e as duas revogações (olbv:revoga), com os dois atos revogados. Sobre a v0.14 de 11 de novembro de 2026.
 # DADOS REAIS, de exemplo. Fundamento da precedência: Decreto-Lei 73/1966, art. 32, I, II e IV, e art. 36, caput (redação da LC 213/2025).
 # Os incisos I e II e o art. 36 foram conferidos no texto compilado do Planalto em 11 nov. 2026. O inciso IV consta do preâmbulo da Resolução CNSP 496/2026 no DOU.
 # Resolução CNSP 496/2026 e Resolução SUSEP 081/2026: conferidas no DOU em 11 nov. 2026, em PDF das páginas do in.gov.br.
@@ -30,8 +31,11 @@ hi:ResCNSP496_2026 a olb:Resolucao ;
     olb:urn "urn:lex:br:conselho.nacional.seguros.privados:resolucao:2026-08-17;496" ;
     olb:rotulo "Resolução CNSP nº 496, de 17.08.2026" ; olb:ambitoTerritorial hi:Uniao ;
     olb:emitidaPor hi:CNSP ; olb:tornadaPublicaPor hi:SUSEP ;
-    olb:dataEpigrafe "2026-08-17"^^xsd:date ; olb:dataPublicacao "2026-08-18"^^xsd:date ;
-    olb:inicioVigencia "2026-08-18"^^xsd:date .
+    olb:dataDeliberacao "2026-08-17"^^xsd:date ; olb:dataEpigrafe "2026-08-17"^^xsd:date ; olb:dataPublicacao "2026-08-18"^^xsd:date ;
+    olb:inicioVigencia "2026-08-18"^^xsd:date ;
+    olb:inicioAplicacaoObrigatoria "2027-01-05"^^xsd:date ;
+    olb:condicaoDeAplicacao "Contratos de seguros de danos formados ou renovados a partir desta data. Os planos já registrados devem ser adaptados até 04.01.2027." .
+# Aplicação: arts. 46 e 50 da Resolução CNSP 496/2026, conferidos no DOU em 16 dez. 2026. A SUSEP informa ainda que contratos anteriores podem observá-la quando vinculados a planos adaptados (comunicação de agosto de 2026).
 # Início de vigência: art. 54 da Resolução CNSP 496/2026, "entra em vigor na data de sua publicação". O art. 53 revoga a Resolução CNSP 407/2021.
 # Preâmbulo: o Superintendente da SUSEP, com base no art. 48, XI, do Regimento Interno da SUSEP (Resolução CNSP 490/2026) c/c o art. 34, XI, do Decreto 60.459/1967,
 # torna público o que o CNSP decidiu em sessão extraordinária de 17.08.2026. Conferido no DOU em 11 nov. 2026.
@@ -40,8 +44,37 @@ hi:ResSUSEP081_2026 a olb:Resolucao ;
     olb:urn "urn:lex:br:superintendencia.seguros.privados:resolucao:2026-03-26;81" ;
     olb:rotulo "Resolução SUSEP nº 081, de 26.03.2026 (estrutura da DISUC)" ; olb:ambitoTerritorial hi:Uniao ;
     olb:emitidaPor hi:ConselhoDiretorSUSEP ; olb:tornadaPublicaPor hi:SUSEP ;
-    olb:dataEpigrafe "2026-03-26"^^xsd:date ; olb:dataPublicacao "2026-03-30"^^xsd:date ;
-    olb:inicioVigencia "2026-04-01"^^xsd:date .
+    olb:dataDeliberacao "2026-03-25"^^xsd:date ; olb:dataEpigrafe "2026-03-26"^^xsd:date ; olb:dataPublicacao "2026-03-30"^^xsd:date ;
+    olb:inicioVigencia "2026-04-01"^^xsd:date ;
+    olb:condicaoDeAplicacao "Sem marco de aplicação separado: o texto traz apenas a data de início de vigência." .
 # Início de vigência: art. 18 da Resolução SUSEP 081/2026, "entra em vigor em 1º de abril de 2026". O art. 17 revoga a Resolução SUSEP 67/2025.
+# Aplicação: a Resolução SUSEP 081/2026 não traz regra de transição nem data de aplicação separada. Por isso não há olb:inicioAplicacaoObrigatoria, e olb:condicaoDeAplicacao registra essa informação.
 # Preâmbulo: o Superintendente torna público o que o Conselho Diretor decidiu em reunião ordinária de 25.03.2026, com base no art. 8º, caput, V e XI,
 # do Anexo I da Resolução CNSP 483/2025. Conferido no DOU em 11 nov. 2026.
+
+# ============================================================ v2.1.0 · ATOS REVOGADOS E RELAÇÕES DE REVOGAÇÃO
+# Os dois atos revogados trazem só a identificação, o emissor e as datas que as fontes sustentam. Conferidos em bases secundárias (Legisweb, Legismap e Okai) e na comunicação da SUSEP, e não no PDF do DOU.
+hi:ResCNSP407_2021 a olb:Resolucao ;
+    olb:urn "urn:lex:br:conselho.nacional.seguros.privados:resolucao:2021-03-29;407" ;
+    olb:rotulo "Resolução CNSP nº 407, de 29.03.2021 (seguros de danos para grandes riscos)" ; olb:ambitoTerritorial hi:Uniao ;
+    olb:emitidaPor hi:CNSP ; olb:tornadaPublicaPor hi:SUSEP ;
+    olb:dataDeliberacao "2021-03-26"^^xsd:date ; olb:dataEpigrafe "2021-03-29"^^xsd:date ; olb:dataPublicacao "2021-03-31"^^xsd:date ;
+    olb:inicioVigencia "2021-04-01"^^xsd:date ; olb:fimVigencia "2026-08-18"^^xsd:date .
+# Fim de vigência (exclusivo): a Resolução CNSP 496/2026, art. 53, a revoga, e a nova resolução vigora desde 18.08.2026.
+
+hi:ResSUSEP067_2025 a olb:Resolucao ;
+    olb:urn "urn:lex:br:superintendencia.seguros.privados:resolucao:2025-11-06;67" ;
+    olb:rotulo "Resolução SUSEP nº 067, de 06.11.2025 (estrutura da DISUC)" ; olb:ambitoTerritorial hi:Uniao ;
+    olb:emitidaPor hi:ConselhoDiretorSUSEP ;
+    olb:dataEpigrafe "2025-11-06"^^xsd:date ; olb:dataPublicacao "2025-11-07"^^xsd:date ;
+    olb:inicioVigencia "2025-11-08"^^xsd:date ; olb:fimVigencia "2026-04-01"^^xsd:date .
+# Fim de vigência (exclusivo): a Resolução SUSEP 081/2026, art. 17, a revoga, e a nova resolução vigora desde 01.04.2026.
+
+hi:RevogacaoCNSP496sobre407 a olb:RelacaoNormativa ; olb:origem hi:ResCNSP496_2026 ; olb:destino hi:ResCNSP407_2021 ;
+    olb:tipoRelacao olbv:revoga ; olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:canonica ;
+    olb:inicioEfeito "2026-08-18"^^xsd:date ;
+    olb:fundamentoLegal "Art. 53 da Resolução CNSP 496/2026" .
+hi:RevogacaoSUSEP081sobre067 a olb:RelacaoNormativa ; olb:origem hi:ResSUSEP081_2026 ; olb:destino hi:ResSUSEP067_2025 ;
+    olb:tipoRelacao olbv:revoga ; olb:camadaOrigem olbv:camadaDeclarada ; olb:estado olbv:canonica ;
+    olb:inicioEfeito "2026-04-01"^^xsd:date ;
+    olb:fundamentoLegal "Art. 17 da Resolução SUSEP 081/2026" .
