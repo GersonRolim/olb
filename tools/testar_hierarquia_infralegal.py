@@ -20,9 +20,10 @@ def datas(ato):
     return r[0] if r else None
 # 1 a 3: a deliberação é distinta da epígrafe e da publicação, e vem antes ou no mesmo dia delas
 d = datas('ResCNSP496_2026'); confere('1 CNSP 496: deliberação 17.08, epígrafe 17.08, publicação 18.08, vigência 18.08', d == ('2026-08-17', '2026-08-17', '2026-08-18', '2026-08-18'), str(d))
+d = datas('ResSUSEP067_2025'); confere('2b SUSEP 67: deliberação 05.11.2025, epígrafe 06.11.2025, publicação 07.11.2025, vigência 08.11.2025', d == ('2025-11-05', '2025-11-06', '2025-11-07', '2025-11-08'), str(d))
 d = datas('ResSUSEP081_2026'); confere('2 SUSEP 81: deliberação 25.03, epígrafe 26.03, publicação 30.03, vigência 01.04', d == ('2026-03-25', '2026-03-26', '2026-03-30', '2026-04-01'), str(d))
-ordem = all(x[0] <= x[1] <= x[2] for x in [datas(a) for a in ('ResCNSP496_2026', 'ResSUSEP081_2026', 'ResCNSP407_2021')])
-confere('3 deliberação <= epígrafe <= publicação nos três atos com deliberação', ordem)
+ordem = all(x[0] <= x[1] <= x[2] for x in [datas(a) for a in ('ResCNSP496_2026', 'ResSUSEP081_2026', 'ResCNSP407_2021', 'ResSUSEP067_2025')])
+confere('3 deliberação <= epígrafe <= publicação nos quatro atos com deliberação', ordem)
 # 4 a 6: aplicação obrigatória
 r = um('SELECT ?a ?c WHERE { hi:ResCNSP496_2026 olb:inicioAplicacaoObrigatoria ?a ; olb:condicaoDeAplicacao ?c }')
 confere('4 CNSP 496: aplicação obrigatória em 2027-01-05 com condição de aplicação', len(r) == 1 and r[0][0] == '2027-01-05' and 'formados ou renovados' in r[0][1], str(r))

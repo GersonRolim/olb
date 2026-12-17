@@ -21,7 +21,10 @@ O que entrou:
 - Duas regras: R91 (a deliberação é uma data única e não é posterior à epígrafe) e R92 (a aplicação obrigatória é uma data única, vem com a condição de aplicação e não precede a vigência), com testes negativos T92, T93 e T94 em `docs/testes-negativos.ttl`.
 - `tools/testar_hierarquia_infralegal.py`: dez testes por consultas SPARQL que recuperam essas informações e conferem a conformidade com as 91 regras.
 
-Na Resolução CNSP nº 407/2021, a epígrafe, a deliberação e a vigência foram conferidas no documento oficial hospedado pela SUSEP. A publicação dela e os dados da Resolução SUSEP nº 67/2025 vêm de bases secundárias, e a conferência em fonte primária está pendente.
+Conferência dos atos revogados, com os limites de acesso de cada fonte:
+
+- **Resolução CNSP nº 407/2021:** epígrafe (29.03.2021), deliberação (26.03.2021) e vigência (1º.04.2021) conferidas no documento oficial hospedado pela SUSEP. A publicação (31.03.2021, Seção 1, p. 162-163) consta do informativo do Conselho da Justiça Federal, fonte institucional. O fac-símile do DOU não foi lido diretamente.
+- **Resolução SUSEP nº 67/2025:** deliberação (05.11.2025), epígrafe (06.11.2025) e vigência (08.11.2025) lidas na página 51 do DOU nº 213, de 07.11.2025, em reprodução do fac-símile hospedada por terceiro, e não no servidor da Imprensa Nacional. A publicação (07.11.2025, Seção 1, p. 51) está confirmada também no art. 17 da Resolução SUSEP nº 81/2026, em documento oficial da SUSEP.
 
 ## Versão 2.0.0 (15 de dezembro de 2026)
 
