@@ -51,9 +51,7 @@ def consultas(g):
 
 def regras():
     s = open(os.path.join(DOCS, 'shapes.ttl'), encoding='utf-8').read()
-    cab = s.split('\n')[4]
-    avisos = set(); trecho = cab[cab.index('(') + 1:cab.index(')')].replace(' e ', ', ')
-    for t in trecho.split(','): avisos.add(t.strip())
+    sev = {}
     cat = {}; i = 0
     while True:
         i = s.find('sh:message "R', i)
@@ -86,12 +84,14 @@ def regras():
         for n in [arquivo] + extras + ['olb.ttl', 'vocab.ttl']: g.parse(os.path.join(DOCS, n))
         _, rg, _ = validate(g, shacl_graph=Graph().parse(os.path.join(DOCS, 'shapes.ttl')), inference='none', advanced=True)
         for r in rg.subjects(SH.resultMessage, None):
-            m = str(rg.value(r, SH.resultMessage))[:3]; disp.setdefault(m, set()).add(str(rg.value(r, SH.focusNode)).rsplit('#', 1)[-1])
+            m = str(rg.value(r, SH.resultMessage))[:3]; disp.setdefault(m, set()).add(str(rg.value(r, SH.focusNode)).rsplit('#', 1)[-1]); sev.setdefault(m, set()).add(str(rg.value(r, SH.resultSeverity)).rsplit('#', 1)[-1])
     blocos = blocos_de('testes-negativos.ttl')
     for rid, l in blocos_de('testes-hierarquia-infralegal.ttl').items(): blocos.setdefault(rid, []).extend(l)
+    sem = sorted(r for r in cat if r not in sev)
+    if sem: raise RuntimeError('regras sem resultado nos testes, severidade indeterminada: %s' % sem)
     out = []
     for rid in sorted(cat):
-        out.append({'regra': rid, 'mensagem': cat[rid], 'severidade': 'aviso' if rid in avisos else 'violação',
+        out.append({'regra': rid, 'mensagem': cat[rid], 'severidade': 'aviso' if sev.get(rid) == {'Warning'} else 'violação',
                     'testes': [dict(b, disparou=any(b['teste'] in f for f in disp.get(rid, set()))) for b in blocos.get(rid, [])]})
     return out
 

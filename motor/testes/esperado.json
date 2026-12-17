@@ -1869,8 +1869,8 @@
     },
     "resumo": {
      "atualizada": true,
-     "custo_conferir_atualidade_ms": 0.46,
-     "custo_execucao_antecipada_ms": 3772.8,
+     "custo_conferir_atualidade_ms": 0.42,
+     "custo_execucao_antecipada_ms": 3296.2,
      "eventos": [
       {
        "execucao": "antecipada",
@@ -1878,8 +1878,8 @@
        "ms": 0
       }
      ],
-     "gerado_em": "2026-12-17T14:56:13",
-     "impressao_digital": "3c14b0cee7f4d60a",
+     "gerado_em": "2026-12-17T15:43:14",
+     "impressao_digital": "6ef1a1e741eb839c",
      "motivo": "carga",
      "regras_declaradas": 93,
      "violacoes": 0
@@ -2056,7 +2056,7 @@
     "regras": {
      "atualizada": true,
      "custo_conferir_atualidade_ms": 0.44,
-     "custo_execucao_antecipada_ms": 3772.8,
+     "custo_execucao_antecipada_ms": 3296.2,
      "eventos": [
       {
        "execucao": "antecipada",
@@ -2064,8 +2064,8 @@
        "ms": 0
       }
      ],
-     "gerado_em": "2026-12-17T14:56:13",
-     "impressao_digital": "3c14b0cee7f4d60a",
+     "gerado_em": "2026-12-17T15:43:14",
+     "impressao_digital": "6ef1a1e741eb839c",
      "motivo": "carga",
      "origem_da_validacao": "antecipada",
      "regras_declaradas": 93,

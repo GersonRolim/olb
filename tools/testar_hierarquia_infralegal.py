@@ -71,4 +71,25 @@ if True:
         if m in ('R91', 'R92', 'R93', 'R94'): foco.setdefault((m, sev), set()).add(str(rg.value(r, SH.focusNode)).rsplit('#', 1)[1])
     esp = {('R91', 'Violation'): {'T95'}, ('R92', 'Violation'): {'T93', 'T96', 'T97', 'T98', 'T99'}, ('R93', 'Warning'): {'T92'}, ('R94', 'Warning'): {'T94'}}
     confere('11 dados inválidos: R91 e R92 são violações, R93 e R94 são avisos, cada um no seu caso', foco == esp, str(foco))
+# 12: severidades do catálogo da demonstração = severidades efetivas do grafo SHACL (sem depender de comentários)
+import json
+from rdflib import Namespace
+SHN = Namespace('http://www.w3.org/ns/shacl#')
+sg = Graph().parse(os.path.join(D, 'shapes.ttl'))
+efetiva = {}
+for no, msg in sg.subject_objects(SHN.message):
+    rid = str(msg)[:3]
+    sv = sg.value(no, SHN.severity)
+    if sv is None:
+        for pai in sg.subjects(None, no):
+            sv = sg.value(pai, SHN.severity) or sv
+    efetiva.setdefault(rid, set()).add(str(sv).rsplit('#', 1)[1] if sv is not None else 'Violation')
+avisos_shacl = sorted(r for r, v in efetiva.items() if v == {'Warning'})
+cat = json.load(open(os.path.join(D, 'demo', 'regras-catalogo.json'), encoding='utf-8'))
+avisos_cat = sorted(r['regra'] for r in cat if r['severidade'] == 'aviso')
+nv = sum(1 for r in cat if r['severidade'] == 'violação')
+sev_cat = {r['regra']: r['severidade'] for r in cat}
+ok12 = (nv == 82 and len(avisos_cat) == 11 and avisos_cat == avisos_shacl
+        and sev_cat['R91'] == sev_cat['R92'] == 'violação' and sev_cat['R93'] == sev_cat['R94'] == 'aviso')
+confere('12 catálogo da demonstração: 82 violações e 11 avisos, iguais às severidades do SHACL', ok12, '%d violações, avisos %s, SHACL %s' % (nv, avisos_cat, avisos_shacl))
 print('%d falhas' % len(falhas)); sys.exit(1 if falhas else 0)
