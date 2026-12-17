@@ -1,4 +1,4 @@
-# Motor da OLB v1.1.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0). Caso sintético. Testes do motor (sem rede, sem modelo treinado).
+# Motor da OLB v2.1.1 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0). Caso sintético. Testes do motor (sem rede, sem modelo treinado).
 import os, sys, importlib.util
 import tempfile, time
 os.environ['OLB_RELOGIO_FIXO'] = '1'
@@ -19,7 +19,7 @@ t('T4 o Acórdão 1 recebe alerta R82 e o Acórdão 2 não', [d['alerta'] is not
 t('T5 todo hash confere', all(x['hash_confere'] for x in r['resultados']))
 # ---- motor de regras: execução antecipada e consulta online
 R = M.regras
-t('RG1 a execução antecipada cobre as 89 regras, sem violação, e está atualizada', R.atualizada() and R.mat['validacao']['regras_declaradas'] == 89 and R.mat['validacao']['violacoes'] == 0)
+t('RG1 a execução antecipada cobre as 93 regras, sem violação, e está atualizada', R.atualizada() and R.mat['validacao']['regras_declaradas'] == 93 and R.mat['validacao']['violacoes'] == 0)
 datas = ['2014-01-01', '2015-05-12', '2019-01-10', '2022-09-18', '2024-01-10', '2030-01-01']
 dif = []
 for d in M.bd.db.execute('SELECT id FROM dispositivo').fetchall():

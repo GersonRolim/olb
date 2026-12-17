@@ -1,0 +1,106 @@
+{
+ "niveis": [
+  [
+   "0",
+   "Constituição"
+  ],
+  [
+   "0",
+   "Emenda Constitucional"
+  ],
+  [
+   "2",
+   "Decreto-Lei"
+  ],
+  [
+   "2",
+   "Lei Complementar"
+  ],
+  [
+   "2",
+   "Lei Delegada"
+  ],
+  [
+   "2",
+   "Lei Ordinária"
+  ],
+  [
+   "2",
+   "Medida Provisória"
+  ],
+  [
+   "3",
+   "Decreto"
+  ],
+  [
+   "4",
+   "Instrução Normativa"
+  ],
+  [
+   "4",
+   "Portaria"
+  ],
+  [
+   "4",
+   "Resolução"
+  ]
+ ],
+ "precedencias": [
+  [
+   "Conselho Nacional de Seguros Privados (CNSP)",
+   "Superintendência de Seguros Privados (SUSEP)"
+  ],
+  [
+   "Conselho Nacional de Seguros Privados (CNSP)",
+   "Conselho Diretor da Superintendência de Seguros Privados (SUSEP)"
+  ]
+ ],
+ "vinculacoes": [
+  [
+   "Conselho Diretor da Superintendência de Seguros Privados (SUSEP)",
+   "Superintendência de Seguros Privados (SUSEP)"
+  ]
+ ],
+ "autoria": [
+  [
+   "Conselho Diretor da Superintendência de Seguros Privados (SUSEP)",
+   "decidiu",
+   "Resolução SUSEP nº 067, de 06.11.2025 (estrutura da DISUC)"
+  ],
+  [
+   "Conselho Diretor da Superintendência de Seguros Privados (SUSEP)",
+   "decidiu",
+   "Resolução SUSEP nº 081, de 26.03.2026 (estrutura da DISUC)"
+  ],
+  [
+   "Conselho Nacional de Seguros Privados (CNSP)",
+   "decidiu",
+   "Resolução CNSP nº 407, de 29.03.2021 (seguros de danos para grandes riscos)"
+  ],
+  [
+   "Conselho Nacional de Seguros Privados (CNSP)",
+   "decidiu",
+   "Resolução CNSP nº 496, de 17.08.2026"
+  ],
+  [
+   "Superintendência de Seguros Privados (SUSEP)",
+   "tornou público",
+   "Resolução CNSP nº 407, de 29.03.2021 (seguros de danos para grandes riscos)"
+  ],
+  [
+   "Superintendência de Seguros Privados (SUSEP)",
+   "tornou público",
+   "Resolução CNSP nº 496, de 17.08.2026"
+  ],
+  [
+   "Superintendência de Seguros Privados (SUSEP)",
+   "tornou público",
+   "Resolução SUSEP nº 067, de 06.11.2025 (estrutura da DISUC)"
+  ],
+  [
+   "Superintendência de Seguros Privados (SUSEP)",
+   "tornou público",
+   "Resolução SUSEP nº 081, de 26.03.2026 (estrutura da DISUC)"
+  ]
+ ]
+}

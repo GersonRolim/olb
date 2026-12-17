@@ -1,4 +1,5 @@
 # OLB · TBox em OWL 2 · Ontologia da Legislação Brasileira (OLB)
+# v2.1.1 · 17 de dezembro de 2026 (sobre a v2.0.0 publicada). Três propriedades novas, olb:dataDeliberacao, olb:inicioAplicacaoObrigatoria e olb:condicaoDeAplicacao, que separam a decisão e a aplicação da epígrafe, da publicação e da vigência (Capítulo 15, seção 15.4). Nenhuma classe nem propriedade existente foi alterada, e as regras de validação passam de 89 para 93 (R91 a R94, em shapes.ttl).
 # v1.1.0 · 12 de dezembro de 2026 (sobre a v1.0 publicada). Nenhuma classe nem propriedade alterada: só a versão e identificadores internos de revisão nos comentários. Os artefatos de código passam a acompanhar o pacote (motor/).
 # v0.16 · 10 de dezembro de 2026 (dados sintéticos e cabeçalhos corrigidos, sobre a v0.15.2 publicada). Nenhuma classe nem propriedade alterada. · Gerson Rolim e Sueli Rolim · documento de trabalho
 # Camada 1 do modelo em três camadas: o que pode existir.
@@ -16,17 +17,17 @@
 
 <https://w3id.org/olb> a owl:Ontology ;
     rdfs:label "Ontologia da Legislação Brasileira (OLB), TBox"@pt ;
-    owl:versionInfo "1.1.0" ;
+    owl:versionInfo "2.1.1" ;
     owl:imports <https://w3id.org/olb/vocab> ;
     dcterms:created "2026-10-02"^^xsd:date ;
-    dcterms:modified "2026-12-11"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     dcterms:creator "Gerson Rolim", "Sueli Rolim" ;
     rdfs:comment "Classes e propriedades das cinco distinções da obra: norma, documento e versão; dispositivo; relação; tempo; genealogia e hierarquia. Licença: CC BY 4.0. Os conjuntos de dados reais, que são fatos sobre atos oficiais, estão sob CC0 1.0. O motor e a gramática são código e estão sob a Apache 2.0."@pt ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
 
 olb:nivelHierarquico a owl:AnnotationProperty ;
     rdfs:label "nível hierárquico"@pt ;
-    rdfs:comment "Parâmetro do alerta de conflito hierárquico (SHACL, severidade aviso). Nunca bloqueia: a hierarquia entre lei complementar e lei ordinária é controvertida na doutrina e na jurisprudência (a conferir). Valores atuais seguem a documentação do projeto de referência."@pt .
+    rdfs:comment "Parâmetro do alerta de conflito hierárquico (SHACL, severidade aviso). O tratamento do aviso depende dos controles da aplicação e da governança. Entre lei complementar e lei ordinária, a espécie, por si só, não determina qual disposição prevalece: é necessário examinar se a Constituição reserva a matéria à lei complementar. O alerta sinaliza a situação para revisão, sem decidir o conflito. Referência: STF, RE 377.457/PR."@pt .
 
 # ============================================================ NORMA E ESPÉCIES
 olb:NormaJuridica a owl:Class ; rdfs:label "Norma jurídica"@pt ;
@@ -180,12 +181,18 @@ olb:idFragmento a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:label "id
 olb:rotulo a owl:DatatypeProperty ; rdfs:label "rótulo"@pt ; rdfs:range xsd:string .
 olb:ementa a owl:DatatypeProperty ; rdfs:label "ementa"@pt ; rdfs:domain olb:NormaJuridica ; rdfs:range xsd:string .
 olb:dataEpigrafe a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:label "data da epígrafe"@pt ; rdfs:domain olb:NormaJuridica ; rdfs:range xsd:date .
+olb:dataDeliberacao a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:label "data da deliberação"@pt ; rdfs:domain olb:NormaJuridica ; rdfs:range xsd:date ;
+    rdfs:comment "Data em que o órgão emissor deliberou o ato normativo (não confundir com olb:dataDecisao, que registra a decisão de uma pessoa ou agente no Capítulo 23), como a da sessão ou da reunião do colegiado. Distinta de olb:dataEpigrafe (a que consta no título) e de olb:dataPublicacao. Exemplo: o CNSP decidiu a Resolução 496/2026 em 17.08.2026, e o Conselho Diretor da SUSEP decidiu a Resolução 081/2026 em 25.03.2026."@pt .
 olb:dataPublicacao a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:label "data de publicação oficial"@pt ; rdfs:domain olb:NormaJuridica ; rdfs:range xsd:date .
 olb:prazoVacatioDias a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:label "prazo de vacância em dias"@pt ; rdfs:domain olb:NormaJuridica ; rdfs:range xsd:integer .
 olb:inicioVigenciaCalculado a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:label "início de vigência calculado"@pt ; rdfs:domain olb:NormaJuridica ; rdfs:range xsd:boolean ;
     rdfs:comment "Verdadeiro quando a data foi calculada pela regra de contagem e não declarada pela fonte."@pt .
 olb:inicioVigencia a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:label "início de vigência (inclusivo)"@pt ; rdfs:range xsd:date .
 olb:fimVigencia a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:label "fim de vigência (exclusivo)"@pt ; rdfs:range xsd:date .
+olb:inicioAplicacaoObrigatoria a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:label "início da aplicação obrigatória (inclusivo)"@pt ; rdfs:domain olb:NormaJuridica ; rdfs:range xsd:date ;
+    rdfs:comment "Data a partir da qual a norma deve ser aplicada obrigatoriamente a uma classe de situações, quando a própria norma a separa da vigência. Distinta de olb:inicioVigencia: vigorar não é o mesmo que se aplicar. Exemplo: a Resolução CNSP 496/2026 vigora desde 18.08.2026 e se aplica obrigatoriamente aos contratos formados ou renovados a partir de 05.01.2027. Quando a norma não separa as duas datas, a propriedade fica ausente. A ausência de marco é uma observação sobre a fonte e fica em nota."@pt .
+olb:condicaoDeAplicacao a owl:DatatypeProperty ; rdfs:label "condição de aplicação"@pt ; rdfs:domain olb:NormaJuridica ; rdfs:range xsd:string ;
+    rdfs:comment "Situações a que se refere olb:inicioAplicacaoObrigatoria, em texto livre, como as de contratos formados ou renovados a partir da data."@pt .
 olb:dataCompilacao a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:label "data de compilação"@pt ; rdfs:domain olb:Documento ; rdfs:range xsd:date .
 olb:fonte a owl:DatatypeProperty ; rdfs:label "fonte"@pt ; rdfs:range xsd:string .
 olb:textoLiteral a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:label "texto literal"@pt ; rdfs:domain olb:Versao ; rdfs:range xsd:string ;
@@ -239,7 +246,7 @@ olb:Resolucao a owl:Class ; rdfs:subClassOf olb:AtoInfralegal ; rdfs:label "Reso
     rdfs:comment "Ato de órgão colegiado (Decreto 12.002/2024, a conferir artigo), inclusive diretorias colegiadas de agências reguladoras."@pt .
 olb:InstrucaoNormativa a owl:Class ; rdfs:subClassOf olb:AtoInfralegal ; rdfs:label "Instrução Normativa"@pt ; olb:nivelHierarquico 4 ;
     rdfs:comment "Ato de autoridade singular que orienta a execução de norma superior."@pt .
-olb:AtoInfralegal olb:notaNivel "Portaria, resolução e instrução normativa compartilham o nível 4. Mesmo nível significa que a espécie nada decide entre elas. Quando um emissor precede normativamente o outro (olb:precedeNormativamente, como o CNSP em relação à SUSEP), a precedência entre emissores decide antes da competência. Só entre órgãos pares, sem precedência, o conflito se resolve por competência (olb:Competencia), não por espécie."@pt .
+olb:AtoInfralegal olb:notaNivel "Portaria, resolução e instrução normativa compartilham o nível 4. Mesmo nível significa que a espécie nada decide entre elas. Quando um emissor precede normativamente o outro (olb:precedeNormativamente, como o CNSP em relação à SUSEP), a precedência declarada entre emissores fundamenta a análise do conflito, e a regra R88 o sinaliza para revisão quando o critério hierárquico não está registrado. Só entre órgãos pares, sem precedência, o conflito se resolve por competência (olb:Competencia), não por espécie."@pt .
 olb:notaNivel a owl:AnnotationProperty ; rdfs:label "nota sobre o nível"@pt .
 
 [] a owl:AllDisjointClasses ; owl:members ( olb:Constituicao olb:EmendaConstitucional olb:LeiComplementar
@@ -313,6 +320,8 @@ olb:ComandoAlteracao olb:dominio olbv:domRelacao .
 olb:Decisao olb:dominio olbv:domDecisao .
 olb:inicioVigencia olb:dimensao olbv:dimTempo ; olb:dominio olbv:domTempo .
 olb:fimVigencia olb:dimensao olbv:dimTempo ; olb:dominio olbv:domTempo .
+olb:inicioAplicacaoObrigatoria olb:dimensao olbv:dimTempo ; olb:dominio olbv:domTempo .
+olb:dataDeliberacao olb:dimensao olbv:dimTempo ; olb:dominio olbv:domTempo .
 olb:regimeOrtografico olb:dominio olbv:domLingua .
 olb:textoModernizado olb:dominio olbv:domLingua .
 

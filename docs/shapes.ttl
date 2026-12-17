@@ -1,9 +1,10 @@
 # OLB · Regras em SHACL · Ontologia da Legislação Brasileira (OLB)
+# v2.1.1 · 17 de dezembro de 2026 (sobre a v2.0.0 publicada). Quatro regras novas, R91 a R94, sobre a deliberação e a aplicação obrigatória (R92 também exige condição de aplicação em texto com ao menos uma letra). Mensagem da R88 reescrita: requer revisão.
 # v1.1.0 · 12 de dezembro de 2026 (sobre a v1.0 publicada). Nenhuma regra alterada: só a versão e identificadores internos de revisão nos comentários.
 # v1.0 · 11 de dezembro de 2026 (sobre a v0.16 publicada). Novas regras R89 (cobertura dos tipos de dispositivo) e R90 (pai do subitem). R11 passa a alcançar o subitem. · Gerson Rolim e Sueli Rolim · documento de trabalho
 # Camada 2 do modelo em três camadas: o que é aceitável (mundo fechado).
-# 89 regras numeradas, R01 a R90, com R57 reservada, nove delas de aviso (R36, R37, R63, R68, R74, R75, R82, R87 e R88).
-# Severidade Violation bloqueia; Warning alerta sem bloquear.
+# 93 regras numeradas, R01 a R94, com R57 reservada, onze delas de aviso (R36, R37, R63, R68, R74, R75, R82, R87, R88, R93 e R94).
+# Severidade Violation indica não conformidade; Warning indica ponto que requer revisão. O tratamento dos resultados, bloquear ou não, depende dos controles da aplicação e da governança.
 
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 @prefix olb:  <https://w3id.org/olb#> .
@@ -17,7 +18,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 <https://w3id.org/olb/shapes> a owl:Ontology ;
-    rdfs:label "OLB, regras SHACL"@pt ; owl:versionInfo "1.1.0" ;
+    rdfs:label "OLB, regras SHACL"@pt ; owl:versionInfo "2.1.1" ;
     dcterms:created "2026-10-02"^^xsd:date ;
     dcterms:modified "2026-12-11"^^xsd:date ;
     dcterms:creator "Gerson Rolim", "Sueli Rolim" ;
@@ -88,6 +89,42 @@ olbs:DataPendenteShape a sh:NodeShape ; sh:targetClass olb:NormaJuridica ;
         sh:select """SELECT $this WHERE {
             FILTER (NOT EXISTS { $this olb:dataPublicacao ?p } || NOT EXISTS { $this olb:inicioVigencia ?v })
             FILTER NOT EXISTS { $this olb:pendenciaData ?x }
+        }""" ] .
+
+olbs:DeliberacaoShape a sh:NodeShape ; sh:targetClass olb:NormaJuridica ;
+    sh:property [ sh:path olb:dataDeliberacao ; sh:maxCount 1 ; sh:datatype xsd:date ;
+        sh:message "R91. A data da deliberação, quando registrada, é uma data única."@pt ] .
+
+olbs:AplicacaoObrigatoriaShape a sh:NodeShape ; sh:targetClass olb:NormaJuridica ;
+    sh:property [ sh:path olb:inicioAplicacaoObrigatoria ; sh:maxCount 1 ; sh:datatype xsd:date ;
+        sh:message "R92. A aplicação obrigatória é uma data única."@pt ] ;
+    sh:sparql [ sh:prefixes <https://w3id.org/olb/shapes> ;
+        sh:message "R92. A aplicação obrigatória vem com a condição de aplicação."@pt ;
+        sh:select """SELECT $this WHERE {
+            $this olb:inicioAplicacaoObrigatoria ?a .
+            FILTER NOT EXISTS { $this olb:condicaoDeAplicacao ?c }
+        }""" ] ;
+    sh:sparql [ sh:prefixes <https://w3id.org/olb/shapes> ;
+        sh:message "R92. A condição de aplicação é um texto (xsd:string) com ao menos uma letra: não pode ser vazia, só de espaços, número ou endereço."@pt ;
+        sh:select """SELECT $this WHERE {
+            $this olb:condicaoDeAplicacao ?c .
+            FILTER (!isLiteral(?c) || datatype(?c) != xsd:string || UCASE(STR(?c)) = LCASE(STR(?c)))
+        }""" ] .
+
+olbs:OrdemDeliberacaoShape a sh:NodeShape ; sh:severity sh:Warning ; sh:targetClass olb:NormaJuridica ;
+    sh:sparql [ sh:prefixes <https://w3id.org/olb/shapes> ; sh:severity sh:Warning ;
+        sh:message "R93. A deliberação é posterior à epígrafe: confira a fonte, pois a data de deliberação costuma anteceder a do ato."@pt ;
+        sh:select """SELECT $this WHERE {
+            $this olb:dataDeliberacao ?d ; olb:dataEpigrafe ?e .
+            FILTER (datatype(?d) = xsd:date && datatype(?e) = xsd:date && ?d > ?e)
+        }""" ] .
+
+olbs:OrdemAplicacaoShape a sh:NodeShape ; sh:severity sh:Warning ; sh:targetClass olb:NormaJuridica ;
+    sh:sparql [ sh:prefixes <https://w3id.org/olb/shapes> ; sh:severity sh:Warning ;
+        sh:message "R94. A aplicação obrigatória é anterior ao início de vigência: confira a fonte, pois a norma pode ter efeito retroativo."@pt ;
+        sh:select """SELECT $this WHERE {
+            $this olb:inicioAplicacaoObrigatoria ?a ; olb:inicioVigencia ?v .
+            FILTER (datatype(?a) = xsd:date && datatype(?v) = xsd:date && ?a < ?v)
         }""" ] .
 
 olbs:DocumentoShape a sh:NodeShape ; sh:targetClass olb:Documento ;
@@ -203,9 +240,9 @@ olbs:AntinomiaShape a sh:NodeShape ; sh:targetClass olb:RelacaoNormativa ;
             FILTER NOT EXISTS { $this olb:criterio ?k }
         }""" ] .
 
-olbs:AlertaHierarquicoShape a sh:NodeShape ; sh:targetClass olb:RelacaoNormativa ;
+olbs:AlertaHierarquicoShape a sh:NodeShape ; sh:severity sh:Warning ; sh:targetClass olb:RelacaoNormativa ;
     sh:sparql [ sh:prefixes <https://w3id.org/olb/shapes> ; sh:severity sh:Warning ;
-        sh:message "R36. Alerta de conflito hierárquico: a norma de origem tem nível inferior ao da norma de destino. Não bloqueia; pede revisão."@pt ;
+        sh:message "R36. Alerta de conflito hierárquico: a norma de origem tem nível inferior ao da norma de destino. Requer revisão. O tratamento do aviso depende dos controles da aplicação e da governança."@pt ;
         sh:select """SELECT $this ?value WHERE {
             $this olb:tipoRelacao ?t . ?t olb:sujeitoAAlertaHierarquico true .
             $this olb:origem ?o ; olb:destino ?x .
@@ -214,7 +251,7 @@ olbs:AlertaHierarquicoShape a sh:NodeShape ; sh:targetClass olb:RelacaoNormativa
             FILTER (?n1 > ?n2) BIND (?nx AS ?value)
         }""" ] .
 
-olbs:EfeitoAntesDaVigenciaShape a sh:NodeShape ; sh:targetClass olb:RelacaoNormativa ;
+olbs:EfeitoAntesDaVigenciaShape a sh:NodeShape ; sh:severity sh:Warning ; sh:targetClass olb:RelacaoNormativa ;
     sh:sparql [ sh:prefixes <https://w3id.org/olb/shapes> ; sh:severity sh:Warning ;
         sh:message "R37. O efeito começa antes da vigência da norma que comanda. Em regra, o início de efeito de uma revogação ou de uma alteração coincide com o início de vigência do dispositivo que a comanda, e não com a publicação. Base legal: LINDB (Decreto-Lei nº 4.657/1942), arts. 1º e 2º, e Lei Complementar nº 95/1998, art. 8º, sobre a indicação expressa da vigência. A própria lei pode fixar vigências diferentes para partes do seu texto, como faz a Lei nº 13.709/2018, art. 65. Não dispara se a relação declara efeito retroativo, como a inconstitucionalidade."@pt ;
         sh:select """SELECT $this ?value WHERE {
@@ -381,7 +418,7 @@ olbs:CompetenciaCompartilhadaShape a sh:NodeShape ; sh:targetClass olb:RelacaoNo
             FILTER NOT EXISTS { $this olb:decididaPor ?d . ?d olb:resultado olbv:aprovada }
         }""" ] .
 
-olbs:ResolucaoColegiadoShape a sh:NodeShape ; sh:targetClass olb:Resolucao ;
+olbs:ResolucaoColegiadoShape a sh:NodeShape ; sh:severity sh:Warning ; sh:targetClass olb:Resolucao ;
     sh:sparql [ sh:prefixes <https://w3id.org/olb/shapes> ; sh:severity sh:Warning ;
         sh:message "R63. Resolução é ato de órgão colegiado (perfil do Decreto 12.002/2024): emissor singular pede revisão da espécie ou do órgão."@pt ;
         sh:select """SELECT $this ?value WHERE {
@@ -429,7 +466,7 @@ olbs:ImpactoImplicitoShape a sh:NodeShape ; sh:targetClass olb:RelacaoNormativa 
             UNION { $this olb:camadaOrigem olbv:camadaDeclarada }
         }""" ] .
 
-olbs:ComunidadeDesatualizadaShape a sh:NodeShape ; sh:targetClass olb:Comunidade ;
+olbs:ComunidadeDesatualizadaShape a sh:NodeShape ; sh:severity sh:Warning ; sh:targetClass olb:Comunidade ;
     sh:sparql [ sh:prefixes <https://w3id.org/olb/shapes> ; sh:severity sh:Warning ;
         sh:message "R68. Um membro ganhou versão depois da geração: a comunidade e o resumo devem ser regenerados."@pt ;
         sh:select """SELECT $this ?value WHERE {
@@ -499,7 +536,7 @@ olbs:RetificacaoShape a sh:NodeShape ; sh:targetClass olb:Documento ;
             FILTER NOT EXISTS { ?d olb:temPaiImediato* ?n . ?v olb:versaoDe ?d ; olb:inicioVigencia ?value }
         }""" ] .
 
-olbs:RepristinacaoShape a sh:NodeShape ; sh:targetClass olb:Versao ;
+olbs:RepristinacaoShape a sh:NodeShape ; sh:severity sh:Warning ; sh:targetClass olb:Versao ;
     sh:sparql [ sh:prefixes <https://w3id.org/olb/shapes> ; sh:severity sh:Warning ;
         sh:message "R74. Versão que repete o texto de versão anterior já encerrada do mesmo dispositivo parece restauração. Sem cláusula expressa ou declaração de inconstitucionalidade da norma revogadora, a lei revogada não se restaura (LINDB, art. 2º, § 3º)."@pt ;
         sh:select """SELECT $this ?value WHERE {
@@ -516,7 +553,7 @@ olbs:RepristinacaoShape a sh:NodeShape ; sh:targetClass olb:Versao ;
             }
         }""" ] .
 
-olbs:MPCaducadaShape a sh:NodeShape ; sh:targetClass olb:RelacaoNormativa ;
+olbs:MPCaducadaShape a sh:NodeShape ; sh:severity sh:Warning ; sh:targetClass olb:RelacaoNormativa ;
     sh:sparql [ sh:prefixes <https://w3id.org/olb/shapes> ; sh:severity sh:Warning ;
         sh:message "R75. Relação de medida provisória com fim de efeito: o dispositivo alvo precisa de versão que retome a eficácia na data do fim, porque a MP não convertida nunca revogou (CF, art. 62; STF, ADI 221)."@pt ;
         sh:select """SELECT $this ?value WHERE {
@@ -635,7 +672,7 @@ olbs:AlteracaoVetadaShape a sh:NodeShape ; sh:targetClass olb:RelacaoNormativa ;
 
 olbs:CaraterProvisorioShape a sh:NodeShape ; sh:severity sh:Warning ; sh:targetClass olb:RelacaoNormativa ;
     sh:sparql [ sh:prefixes <https://w3id.org/olb/shapes> ;
-        sh:message "R87. Relação que altera ou revoga, com origem em medida provisória, sem caráter provisório declarado: o efeito depende da conversão. Não bloqueia; pede revisão."@pt ;
+        sh:message "R87. Relação que altera ou revoga, com origem em medida provisória, sem caráter provisório declarado: o efeito depende da conversão. Requer revisão. O tratamento do aviso depende dos controles da aplicação e da governança."@pt ;
         sh:select """SELECT $this ?value WHERE {
             $this olb:tipoRelacao ?t . FILTER (?t IN (olbv:altera, olbv:revoga, olbv:revoga_dispositivo))
             $this olb:origem ?o . ?o olb:temPaiImediato* ?value . ?value a olb:MedidaProvisoria .
@@ -645,7 +682,7 @@ olbs:CaraterProvisorioShape a sh:NodeShape ; sh:severity sh:Warning ; sh:targetC
 # ============================================================ v0.14 · HIERARQUIA INFRALEGAL ENTRE EMISSORES
 olbs:PrecedenciaEmissorShape a sh:NodeShape ; sh:severity sh:Warning ; sh:targetClass olb:RelacaoNormativa ;
     sh:sparql [ sh:prefixes <https://w3id.org/olb/shapes> ; sh:severity sh:Warning ;
-        sh:message "R88. Conflito entre atos do mesmo nível em que um emissor precede normativamente o outro: a precedência entre emissores decide antes da competência. Registre o critério hierárquico ou justifique. Não bloqueia, pede revisão."@pt ;
+        sh:message "R88. Requer revisão: conflito entre atos do mesmo nível, com precedência declarada entre emissores e sem critério hierárquico registrado. O tratamento do aviso depende dos controles da aplicação e da governança."@pt ;
         sh:select """SELECT $this ?value WHERE {
             $this olb:tipoRelacao olbv:conflita_com ; olb:origem ?o ; olb:destino ?x .
             ?o olb:temPaiImediato* ?no . ?no a ?co . ?co olb:nivelHierarquico ?n .

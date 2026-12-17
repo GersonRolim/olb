@@ -43,8 +43,8 @@ table{border-collapse:collapse;width:100%;font:14px system-ui,sans-serif}th,td{t
 </head>
 <body>
 <header><h1>Motor público de busca da OLB</h1><span>Implementação de referência do livro "Do Barro ao Significado"</span></header>
-<div class="faixa" style="background:#e3f1e6;color:#2f6b3f">Demonstração no navegador: roda inteira nesta página, sem servidor, sobre o caso sintético já calculado. Nada é gravado e nenhum dado seu sai do navegador. A decisão da fila é uma simulação.</div>
-<div class="faixa">Caso sintético: normas, decisões, números e datas inventados. Informação, não parecer.</div>
+<div class="faixa" style="background:#e3f1e6;color:#2f6b3f">Demonstração no navegador, com dados e resultados preparados a partir do pacote OLB. Reúne um caso sintético e exemplos de atos reais. As validações e consultas apresentadas foram executadas durante a geração da demonstração, e a página só serve arquivos estáticos, sem executar o motor em servidor. Nada é gravado e nenhum dado seu sai do navegador. A decisão na fila de revisão é simulada.</div>
+<div class="faixa">Cada aba identifica se apresenta dados de atos reais, dados sintéticos ou alterações criadas para testar as regras. Informação, não parecer.</div>
 <nav role="tablist">
  <button role="tab" aria-selected="true" data-aba="busca">Busca</button>
  <button role="tab" aria-selected="false" data-aba="citador">Citador</button>
@@ -52,6 +52,11 @@ table{border-collapse:collapse;width:100%;font:14px system-ui,sans-serif}th,td{t
  <button role="tab" aria-selected="false" data-aba="fila">Fila de revisão</button>
  <button role="tab" aria-selected="false" data-aba="painel">Painel dos três bancos</button>
  <button role="tab" aria-selected="false" data-aba="regras">Regras</button>
+ <button role="tab" aria-selected="false" data-aba="ciclo">Ciclo de vida do ato</button>
+ <button role="tab" aria-selected="false" data-aba="invalidos">Dados inválidos</button>
+ <button role="tab" aria-selected="false" data-aba="consultas">Consultas</button>
+ <button role="tab" aria-selected="false" data-aba="catalogo">Catálogo de regras</button>
+ <button role="tab" aria-selected="false" data-aba="hierarquia">Órgãos emissores e suas relações</button>
  <button role="tab" aria-selected="false" data-aba="lexjson">LexJson</button>
 </nav>
 <main>
@@ -99,7 +104,34 @@ table{border-collapse:collapse;width:100%;font:14px system-ui,sans-serif}th,td{t
  </div>
  <div id="saidaLj"></div>
 </section>
-<div class="rodape">Motor da OLB v1.1.0 · caso sintético · o vetor encontra, o grafo filtra e liga, o relacional prova. Nenhum modelo foi treinado: o pipeline é determinístico.</div>
+<section id="ciclo" hidden>
+ <div class="cartao"><h3>Da deliberação à aplicação: o ciclo de vida de quatro Resoluções reais</h3>
+  <div class="meta"><b>Dados: atos reais.</b> Cada data abaixo é lida da <abbr title="ABox: a parte da ontologia que guarda os fatos (os atos e suas datas), e não as definições. Arquivo docs/hierarquia-infralegal.ttl.">ABox</abbr> de exemplo da OLB, versão 2.1.1. <abbr title="Vigorar é o ato entrar em vigor. Aplicar é a regra passar a valer para os casos a que se refere. As duas datas podem coincidir, e podem se separar.">Vigência e aplicação</abbr> são fatos distintos, e a OLB os registra em propriedades diferentes. Passe o mouse ou toque nos termos sublinhados para ler a explicação.</div></div>
+ <div id="saidaCiclo"></div>
+</section>
+<section id="invalidos" hidden>
+ <div class="cartao"><h3>O que acontece quando o dado está errado</h3>
+  <div class="meta"><b>Dados: um ato real, com alterações criadas para testar as regras.</b> Cada caso parte da Resolução CNSP nº 496/2026, altera uma informação e mostra o resultado das regras de <abbr title="shapes.ttl: arquivo com as 93 regras de validação da OLB, escritas em SHACL (Shapes Constraint Language, a linguagem do W3C para validar grafos).">shapes.ttl</abbr> Os resultados foram calculados com as regras do pacote durante a geração da demonstração. Eles não são validação interativa no navegador. <abbr title="Violação: erro de preenchimento. O dado não conforma à regra e deve ser corrigido.">Violação</abbr> pede correção. <abbr title="Aviso: a combinação de dados requer conferência da fonte antes de ser aceita.">Aviso</abbr> pede conferência.</div></div>
+ <div id="saidaInv"></div>
+</section>
+<section id="consultas" hidden>
+ <div class="cartao"><h3>Perguntas que a ontologia responde</h3>
+  <div class="meta">Cada pergunta é uma consulta em <abbr title="SPARQL Protocol and RDF Query Language: a linguagem do W3C para consultar grafos de conhecimento.">SPARQL</abbr>, rodada sobre a <abbr title="ABox: a parte da ontologia que guarda os fatos (os atos e suas datas). Arquivo docs/hierarquia-infralegal.ttl.">ABox</abbr> da OLB 2.1.1 durante a geração da demonstração. <b>Dados: atos reais.</b> O texto da consulta e o resultado foram calculados com os arquivos do pacote. Não são consultas interativas no navegador.</div></div>
+ <div id="saidaConsultas"></div>
+</section>
+<section id="catalogo" hidden>
+ <div class="cartao"><h3>As 93 regras de validação e seus testes</h3>
+  <div class="meta"><abbr title="Violação: erro de preenchimento, o dado deve ser corrigido.">Violação</abbr> pede correção. <abbr title="Aviso: a combinação de dados requer conferência da fonte.">Aviso</abbr> pede conferência. O teste negativo é um trecho de dados sintético, feito para violar a regra de propósito. Cada teste mostra o resultado esperado (a regra deve disparar) e o efetivamente executado durante a geração da demonstração.</div>
+  <div class="linha" style="margin-top:10px"><div><label for="rgBusca">Buscar na regra</label><input type="text" id="rgBusca" placeholder="ex.: vigência, versão, R88"></div>
+  <div><label for="rgSev">Tipo</label><select id="rgSev"><option value="">todos</option><option>violação</option><option>aviso</option></select></div></div></div>
+ <div id="saidaCatalogo"></div>
+</section>
+<section id="hierarquia" hidden>
+ <div class="cartao"><h3>Órgãos emissores e suas relações</h3>
+  <div class="meta"><b>Dados: atos e órgãos reais.</b> Quatro relações diferentes, que não se confundem: autoria e publicação (quem decidiu e quem tornou público), vinculação administrativa (a que órgão pertence), precedência normativa (quem fixa as diretrizes que outro executa) e o nível da espécie do ato. A <abbr title="Nível hierárquico: posição da espécie normativa na pirâmide. Nível 0 é a Constituição. Nível menor prevalece sobre nível maior.">hierarquia</abbr> decide primeiro pela espécie do ato. Entre atos do mesmo nível, a <abbr title="Precedência normativa: um órgão fixa as diretrizes que outro executa. Diferente de prevalência, que é o resultado da escolha entre duas normas.">precedência declarada entre emissores</abbr> fundamenta a análise. Quando o critério hierárquico não está registrado, a regra R88 requer revisão.</div></div>
+ <div id="saidaHierarquia"></div>
+</section>
+<div class="rodape">Motor da OLB v2.1.1 · o vetor encontra, o grafo filtra e relaciona, o relacional prova. Nenhum modelo foi treinado: o pipeline é determinístico.</div>
 </main>
 <script src="adaptador.js"></script>
 <script>
@@ -241,6 +273,80 @@ buscar();
   $('#bLjIda').onclick=ida; $('#bLjVolta').onclick=volta; $('#bLjCamada').onclick=camada;
   $('#bLjRestaurar').onclick=()=>{ $('#ljEntrada').value=EXEMPLO; $('#saidaLj').innerHTML=''; ULTIMO_XML=''; };
   carregar();
+})();
+</script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s), esc=s=>String(s==null?'':s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;');
+  const selo=(t,c)=>`<span class="selo ${c}">${esc(t)}</span>`;
+  const br=d=>d?d.split('-').reverse().join('.'):'';
+  const dias=(a,b)=>Math.round((new Date(b)-new Date(a))/86400000), ROT={'Deliberação':['da','a','deliberação'],'Epígrafe':['da','a','data da epígrafe'],'Publicação no Diário Oficial da União':['da','a','publicação'],'Início da vigência':['do','o','início da vigência'],'Aplicação obrigatória':['da','a','aplicação obrigatória'],'Fim da vigência':['do','o','fim da vigência']}, NUM={1:'Um dia',2:'Dois dias',3:'Três dias',4:'Quatro dias'}, apos=(n,r)=>{const x=ROT[r]; return n===0?`No mesmo dia ${x[0]} ${x[2]}.`:`${NUM[n]||n+' dias'} após ${x[1]} ${x[2]}.`;};
+  async function ciclo(){
+    try{
+      const atos=await (await fetch('ciclo.json')).json();
+      $('#saidaCiclo').innerHTML=atos.map(a=>{
+        const p=a.passos;
+        const lis=p.map((x,i)=>`<li><b>${esc(br(x.data))}</b> · <span title="${esc(x.dica)}" style="border-bottom:1px dotted">${esc(x.rotulo)}</span>${i>0?`<div class="meta">${esc(apos(dias(p[i-1].data,x.data),p[i-1].rotulo))}</div>`:''}<div class="mono">${esc(x.propriedade)}</div></li>`).join('');
+        const rel=a.relacoes.map(r=>`<p>${selo(r.papel,'neutro')} ${esc(r.outro)}. Efeito desde ${esc(br(r.inicio_efeito))}. <span class="meta">Fundamento: ${esc(r.fundamento)}.</span></p>`).join('');
+        const apl=(a.condicao?`<div class="texto" title="olb:condicaoDeAplicacao"><b>Aplicação obrigatória.</b> ${esc(a.condicao)}</div>`:'')+(a.nota?`<div class="texto" style="border-left-color:var(--ambar);background:var(--ambar2)" title="rdfs:comment"><b>${a.condicao?'Adaptação e contratos anteriores':'Nota sobre a fonte'}.</b> ${esc(a.nota)}</div>`:'');
+        return `<div class="cartao"><h3>${esc(a.rotulo)}</h3><div class="meta">${esc(a.papel)}. Decidido por ${esc(a.emissor)}${a.tornou_publico?`, tornado público por ${esc(a.tornou_publico)}`:''}.</div>
+          <ol class="trilha">${lis}</ol>${apl}${rel}
+          <details><summary class="meta">Fontes e limites de acesso</summary>${a.fontes.map(f=>`<p class="meta">${esc(f)}</p>`).join('')}</details></div>`;
+      }).join('');
+    }catch(e){ $('#saidaCiclo').innerHTML='<div class="cartao">Abra a demonstração por um servidor (por exemplo, o GitHub Pages) para carregar os dados.</div>'; }
+  }
+  async function invalidos(){
+    try{
+      const cs=await (await fetch('invalidos.json')).json();
+      $('#saidaInv').innerHTML=cs.map(c=>{
+        const r=c.resultado.length?c.resultado.map(x=>`${selo(x.regra+' · '+(x.severidade==='Warning'?'aviso':'violação'),x.severidade==='Warning'?'aviso':'perigo')} ${esc(x.mensagem)}`).join('<br>'):selo('nenhuma regra nova dispara','ok');
+        return `<div class="cartao"><h3>${esc(c.titulo)}</h3><div class="meta">O que mudou</div><div class="texto">${esc(c.mudanca)}</div>${c.original?`<div class="meta">Valor original</div><pre class="mono" style="white-space:pre-wrap">${esc(c.original)}</pre><div class="meta">Valor alterado</div><pre class="mono" style="white-space:pre-wrap">${esc(c.alterado)}</pre>`:''}<div class="meta">Resultado das regras</div><p>${r}</p><div class="meta">${c.resultado.some(x=>x.severidade!=='Warning')?'Violação: o dado não conforma à restrição do modelo e deve ser corrigido. ':(c.resultado.length?'Aviso: a combinação de datas requer conferência da fonte, e o aviso não comprova que ela seja juridicamente admissível. ':'')}Por quê: ${esc(c.porque)}</div></div>`;
+      }).join('');
+    }catch(e){ $('#saidaInv').innerHTML='<div class="cartao">Abra a demonstração por um servidor para carregar os casos.</div>'; }
+  }
+  ciclo(); invalidos();
+})();
+</script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s), esc=s=>String(s==null?'':s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;');
+  const selo=(t,c)=>`<span class="selo ${c}">${esc(t)}</span>`;
+  const tabela=(cols,ls)=>ls.length?`<div style="overflow:auto"><table><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${ls.map(l=>`<tr>${l.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>`:'<p class="meta">Nenhum resultado: nenhum ato registrado atende à pergunta nessa condição.</p>';
+  async function consultas(){
+    try{
+      const cs=await (await fetch('consultas.json')).json();
+      $('#saidaConsultas').innerHTML=cs.map((c,i)=>{
+        let res;
+        if(c.por_data){ res=`<label for="selData${i}">Data</label><select id="selData${i}">${c.por_data.map((x,j)=>`<option value="${j}">${esc(x.legivel)}</option>`).join('')}</select><div id="resData${i}"></div>`; }
+        else res=tabela(c.colunas,c.linhas);
+        return `<div class="cartao"><h3>${esc(c.titulo)}</h3><div class="meta">${esc(c.nota)}</div><div class="meta">Fonte dos dados: docs/hierarquia-infralegal.ttl e olb.ttl, com as conferências registradas na aba Ciclo de vida do ato.</div><details><summary class="meta">Ver a consulta SPARQL</summary><pre class="mono" style="white-space:pre-wrap;font-size:12px">${esc(c.sparql)}</pre></details>${res}</div>`;
+      }).join('');
+      cs.forEach((c,i)=>{ if(c.por_data){ const f=()=>{ const x=c.por_data[$('#selData'+i).value]; $('#resData'+i).innerHTML=tabela(x.colunas,x.linhas); }; $('#selData'+i).onchange=f; $('#selData'+i).value=1; f(); } });
+    }catch(e){ $('#saidaConsultas').innerHTML='<div class="cartao">Abra a demonstração por um servidor para carregar as consultas.</div>'; }
+  }
+  let REGRAS=[];
+  function pintar(){
+    const q=$('#rgBusca').value.toLowerCase(), sv=$('#rgSev').value;
+    const l=REGRAS.filter(r=>(!sv||r.severidade===sv)&&(!q||(r.regra+' '+r.mensagem).toLowerCase().includes(q)));
+    $('#saidaCatalogo').innerHTML=`<p class="meta">${l.length} de ${REGRAS.length} regras. ${REGRAS.filter(r=>r.testes.length).length} têm ao menos um teste negativo dedicado, num total de ${REGRAS.reduce((a,r)=>a+r.testes.length,0)} testes.</p>`+l.map(r=>`<div class="cartao"><h3>${esc(r.regra)} ${selo(r.severidade,r.severidade==='aviso'?'aviso':'perigo')}</h3><div>${esc(r.mensagem.slice(r.regra.length+1).trim())}</div>
+      ${r.testes.map(t=>`<details><summary class="meta">Teste negativo ${esc(t.teste)}: ${esc(t.descricao)} ${selo('esperado: '+r.regra+' dispara','neutro')} ${t.disparou?selo('executado: disparou','ok'):selo('executado: não disparou','perigo')}</summary><pre class="mono" style="white-space:pre-wrap;font-size:12px">${esc(t.turtle)}</pre></details>`).join('')||'<p class="meta">Sem teste negativo dedicado nesta versão. Dados: testes sintéticos.</p>'}</div>`).join('');
+  }
+  async function catalogo(){
+    try{ REGRAS=await (await fetch('regras-catalogo.json')).json(); $('#rgBusca').oninput=pintar; $('#rgSev').onchange=pintar; pintar(); }
+    catch(e){ $('#saidaCatalogo').innerHTML='<div class="cartao">Abra a demonstração por um servidor para carregar o catálogo.</div>'; }
+  }
+  async function hierarquia(){
+    try{
+      const h=await (await fetch('hierarquia.json')).json();
+      const porNivel={}; h.niveis.forEach(([n,r])=>{(porNivel[n]=porNivel[n]||[]).push(r);});
+      $('#saidaHierarquia').innerHTML=`<div class="cartao"><h3>Autoria e publicação</h3><div class="meta">${selo('olb:emitidaPor','neutro')} quem decidiu o ato. ${selo('olb:tornadaPublicaPor','neutro')} quem o tornou público.</div>${tabela(['Órgão','Papel','Ato'],h.autoria)}</div>
+        <div class="cartao"><h3>Vinculação administrativa</h3><div class="meta">${selo('olb:vinculadoA','ok')} o órgão pertence a outro. Não implica precedência normativa.</div>${tabela(['Órgão','Vinculado a'],h.vinculacoes)}</div>
+        <div class="cartao"><h3>Precedência normativa entre emissores</h3><div class="meta">${selo('olb:precedeNormativamente','aviso')} fixa as diretrizes que o outro executa. Quando dois atos de mesmo nível conflitam, esta relação fundamenta a análise, e a regra R88 sinaliza o conflito para revisão quando o critério hierárquico não está registrado.</div>${tabela(['Precede','Precedido'],h.precedencias)}</div>
+        <div class="cartao"><h3>Níveis das espécies normativas</h3><div class="meta">${selo('olb:nivelHierarquico','neutro')} lido de olb.ttl. A Resolução, a Portaria e a Instrução Normativa compartilham o nível 4: a espécie, sozinha, nada decide entre elas.</div>
+        ${Object.keys(porNivel).sort().map(n=>`<p>${selo('nível '+n,'neutro')} ${porNivel[n].map(esc).join(', ')}</p>`).join('')}</div>`;
+    }catch(e){ $('#saidaHierarquia').innerHTML='<div class="cartao">Abra a demonstração por um servidor para carregar a hierarquia.</div>'; }
+  }
+  consultas(); catalogo(); hierarquia();
 })();
 </script>
 </body>

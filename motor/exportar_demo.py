@@ -1,4 +1,4 @@
-# Motor da OLB v1.1.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
+# Motor da OLB v2.1.1 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 """Exporta o caso sintético já calculado para a demonstração que roda inteira no navegador, sem servidor.
 
 Gera:
@@ -6,6 +6,7 @@ Gera:
   docs/demo/index.html      a mesma interface do motor, ligada ao adaptador local
   docs/demo/adaptador.js    as rotas da API, portadas para JavaScript (busca, citador, precedentes, fila, regras)
   docs/demo/lexjson.js      aba LexJson (v2.0.0), montada por tools/montar_aba_lexjson.py
+  docs/demo/ciclo.json e invalidos.json  abas do ciclo de vida do ato e dos dados inválidos (v2.1.1), montadas por tools/montar_aba_ciclo.py
   motor/testes/esperado.json  respostas do motor em Python, usadas pelo teste de paridade com o JavaScript
 Sem expressão regular."""
 import os, sys, json, shutil, tempfile, importlib.util
@@ -22,7 +23,7 @@ def tabela(M, nome):
     return [dict(r) for r in M.bd.db.execute('SELECT * FROM %s ORDER BY rowid' % nome)]
 
 def dados(M):
-    d = {'versao_pacote': '1.1.0', 'aviso': mot.AVISO, 'data_padrao': '2024-01-10',
+    d = {'versao_pacote': '2.1.1', 'aviso': mot.AVISO, 'data_padrao': '2024-01-10',
          'tabelas': {n: tabela(M, n) for n in ('norma', 'dispositivo', 'versao', 'relacao', 'decisao_judicial', 'decisao_humana', 'ingest_log')}}
     vet = {}
     for vid, linha in zip(M.ids, M.M):
@@ -88,7 +89,7 @@ def main():
     os.makedirs(DEMO, exist_ok=True)
     json.dump(dados(M), open(os.path.join(DEMO, 'dados.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     html = open(os.path.join(AQUI, 'static', 'index.html'), encoding='utf-8').read()
-    faixa = '<div class="faixa" style="background:#e3f1e6;color:#2f6b3f">Demonstração no navegador: roda inteira nesta página, sem servidor, sobre o caso sintético já calculado. Nada é gravado e nenhum dado seu sai do navegador. A decisão da fila é uma simulação.</div>\n'
+    faixa = '<div class="faixa" style="background:#e3f1e6;color:#2f6b3f">Demonstração no navegador, com dados e resultados preparados a partir do pacote OLB. Reúne um caso sintético e exemplos de atos reais. As validações e consultas apresentadas foram executadas durante a geração da demonstração, e a página só serve arquivos estáticos, sem executar o motor em servidor. Nada é gravado e nenhum dado seu sai do navegador. A decisão na fila de revisão é simulada.</div>\n'
     html = html.replace('<div class="faixa">', faixa + '<div class="faixa">', 1)
     html = html.replace('<script>\nconst $=', '<script src="adaptador.js"></script>\n<script>\nconst $=', 1)
     assert 'adaptador.js' in html
@@ -96,13 +97,17 @@ def main():
     shutil.copy(os.path.join(AQUI, 'adaptador.js'), os.path.join(DEMO, 'adaptador.js'))
     os.makedirs(os.path.join(AQUI, 'testes'), exist_ok=True)
     json.dump({'chamadas': esperado(), 'vetores': vetores_esperados()}, open(os.path.join(AQUI, 'testes', 'esperado.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    cab = ('# OLB · grafo projetado do caso sintético pelo motor (v1.1.0), 12 de dezembro de 2026.\n'
+    cab = ('# OLB · grafo projetado do caso sintético pelo motor (v2.1.1), 17 de dezembro de 2026.\n'
            '# Gerado por motor/exportar_demo.py a partir do banco relacional do caso. É a ABox que o motor valida com shapes.ttl:\n'
            '# 0 violações e 1 aviso (R82, o alerta que o livro mostra de propósito).\n'
            '# CASO SINTÉTICO: normas, números, textos, datas e pessoas inventados. Licença: CC BY 4.0. https://creativecommons.org/licenses/by/4.0/\n\n')
     open(os.path.join(RAIZ, 'docs', 'grafo-projetado.ttl'), 'w', encoding='utf-8').write(cab + M.g.serialize(format='turtle'))
     sm = importlib.util.spec_from_file_location('aba_lexjson', os.path.join(RAIZ, 'tools', 'montar_aba_lexjson.py'))
     aba = importlib.util.module_from_spec(sm); sm.loader.exec_module(aba); aba.main()   # v2.0.0: aba LexJson
+    sc = importlib.util.spec_from_file_location('aba_ciclo', os.path.join(RAIZ, 'tools', 'montar_aba_ciclo.py'))
+    abc = importlib.util.module_from_spec(sc); sc.loader.exec_module(abc); abc.main()   # v2.1.1: abas do ciclo de vida do ato e dos dados inválidos
+    sd = importlib.util.spec_from_file_location('abas_extras', os.path.join(RAIZ, 'tools', 'montar_abas_extras.py'))
+    abx = importlib.util.module_from_spec(sd); sd.loader.exec_module(abx); abx.main()   # v2.1.1: consultas, catálogo de regras e hierarquia
     print('demo exportada em', DEMO)
 
 if __name__ == '__main__':

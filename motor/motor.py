@@ -1,4 +1,4 @@
-# Motor da OLB v1.1.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
+# Motor da OLB v2.1.1 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 # Caso sintético. Motor: busca híbrida de vários saltos, citador/verificador, fila de revisão com cadeia de hashes, painel dos três bancos.
 """O vetor encontra; o grafo filtra e liga; o relacional prova. O motor informa; não aconselha nem decide."""
 import datetime, json

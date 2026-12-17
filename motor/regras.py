@@ -1,4 +1,4 @@
-# Motor da OLB v1.1.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
+# Motor da OLB v2.1.1 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 """Motor de regras da OLB: execução antecipada (offline) e consulta online.
 
 Duas formas de executar as regras, com o mesmo resultado:
@@ -17,7 +17,7 @@ from rdflib import Graph, Namespace, RDF
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 SH = Namespace('http://www.w3.org/ns/shacl#')
-VERSAO_REGRAS = '1.1.0'
+VERSAO_REGRAS = '2.1.1'
 ARQUIVO = os.environ.get('OLB_MATERIALIZADO', os.path.join(AQUI, 'materializado', 'regras.json'))
 
 
@@ -44,7 +44,7 @@ def _severidade(sh, no):
 
 
 def validar_por_regra(g, pasta_artefatos):
-    """Valida o grafo contra shapes.ttl e agrupa o resultado por regra (R01 a R89)."""
+    """Valida o grafo contra shapes.ttl e agrupa o resultado por regra (R01 a R94)."""
     from pyshacl import validate
     sh = Graph().parse(os.path.join(pasta_artefatos, 'shapes.ttl'))
     tb = Graph().parse(os.path.join(pasta_artefatos, 'olb.ttl'))

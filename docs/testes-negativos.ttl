@@ -452,3 +452,27 @@ t:T91_inc a olb:Inciso ; olb:idFragmento "art91_cpt_inc1" ; olb:temPaiImediato t
 t:vT91_inc a olb:Versao ; olb:versaoDe t:T91_inc ; olb:inicioVigencia "2022-03-02"^^xsd:date ; olb:textoLiteral "Texto sintético." .
 t:T91 a olb:Subitem ; olb:idFragmento "art91_cpt_inc1_sub1" ; olb:temPaiImediato t:T91_inc .
 t:vT91 a olb:Versao ; olb:versaoDe t:T91 ; olb:inicioVigencia "2022-03-02"^^xsd:date ; olb:textoLiteral "Texto sintético." .
+
+# T92 · R93 (aviso) · deliberação posterior à epígrafe
+t:T92 a olb:Resolucao ; olb:urn "urn:lex:br:federal:resolucao:2022-03-02;92" ; olb:dataDeliberacao "2022-03-05"^^xsd:date ; olb:dataEpigrafe "2022-03-02"^^xsd:date ; olb:dataPublicacao "2022-03-03"^^xsd:date ; olb:inicioVigencia "2022-03-03"^^xsd:date .
+
+# T93 · R92 · aplicação obrigatória sem condição de aplicação
+t:T93 a olb:Resolucao ; olb:urn "urn:lex:br:federal:resolucao:2022-03-02;93" ; olb:dataEpigrafe "2022-03-02"^^xsd:date ; olb:dataPublicacao "2022-03-03"^^xsd:date ; olb:inicioVigencia "2022-03-03"^^xsd:date ; olb:inicioAplicacaoObrigatoria "2023-01-01"^^xsd:date .
+
+# T94 · R94 (aviso) · aplicação obrigatória anterior ao início de vigência
+t:T94 a olb:Resolucao ; olb:urn "urn:lex:br:federal:resolucao:2022-03-02;94" ; olb:dataEpigrafe "2022-03-02"^^xsd:date ; olb:dataPublicacao "2022-03-03"^^xsd:date ; olb:inicioVigencia "2022-03-03"^^xsd:date ; olb:inicioAplicacaoObrigatoria "2022-01-01"^^xsd:date ; olb:condicaoDeAplicacao "Contratos sintéticos." .
+
+# T95 · R91 · deliberação com duas datas
+t:T95 a olb:Resolucao ; olb:urn "urn:lex:br:federal:resolucao:2022-03-02;95" ; olb:dataDeliberacao "2022-03-01"^^xsd:date , "2022-03-02"^^xsd:date ; olb:dataEpigrafe "2022-03-02"^^xsd:date ; olb:dataPublicacao "2022-03-03"^^xsd:date ; olb:inicioVigencia "2022-03-03"^^xsd:date .
+
+# T96 · R92 · condição de aplicação vazia
+t:T96 a olb:Resolucao ; olb:urn "urn:lex:br:federal:resolucao:2022-03-02;96" ; olb:dataEpigrafe "2022-03-02"^^xsd:date ; olb:dataPublicacao "2022-03-03"^^xsd:date ; olb:inicioVigencia "2022-03-03"^^xsd:date ; olb:inicioAplicacaoObrigatoria "2023-01-01"^^xsd:date ; olb:condicaoDeAplicacao "" .
+
+# T97 · R92 · condição de aplicação só com espaços
+t:T97 a olb:Resolucao ; olb:urn "urn:lex:br:federal:resolucao:2022-03-02;97" ; olb:dataEpigrafe "2022-03-02"^^xsd:date ; olb:dataPublicacao "2022-03-03"^^xsd:date ; olb:inicioVigencia "2022-03-03"^^xsd:date ; olb:inicioAplicacaoObrigatoria "2023-01-01"^^xsd:date ; olb:condicaoDeAplicacao "   " .
+
+# T98 · R92 · condição de aplicação numérica
+t:T98 a olb:Resolucao ; olb:urn "urn:lex:br:federal:resolucao:2022-03-02;98" ; olb:dataEpigrafe "2022-03-02"^^xsd:date ; olb:dataPublicacao "2022-03-03"^^xsd:date ; olb:inicioVigencia "2022-03-03"^^xsd:date ; olb:inicioAplicacaoObrigatoria "2023-01-01"^^xsd:date ; olb:condicaoDeAplicacao 123 .
+
+# T99 · R92 · condição de aplicação em forma de endereço (IRI)
+t:T99 a olb:Resolucao ; olb:urn "urn:lex:br:federal:resolucao:2022-03-02;99" ; olb:dataEpigrafe "2022-03-02"^^xsd:date ; olb:dataPublicacao "2022-03-03"^^xsd:date ; olb:inicioVigencia "2022-03-03"^^xsd:date ; olb:inicioAplicacaoObrigatoria "2023-01-01"^^xsd:date ; olb:condicaoDeAplicacao <https://example.org/condicao> .

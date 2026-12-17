@@ -1,4 +1,4 @@
-# Motor da OLB v1.1.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
+# Motor da OLB v2.1.1 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 # Caso sintético. Banco de grafo (RDF, vocabulário OLB) e banco de vetores (embeddings por versão de dispositivo).
 """Os dois bancos derivados do relacional. O relacional é a fonte da verdade; o grafo e o vetor são projeções reconstruíveis."""
 import os, math, struct, unicodedata
