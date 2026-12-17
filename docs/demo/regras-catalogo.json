@@ -498,7 +498,7 @@
  },
  {
   "regra": "R36",
-  "mensagem": "R36. Alerta de conflito hierárquico: a norma de origem tem nível inferior ao da norma de destino. Não bloqueia; pede revisão.",
+  "mensagem": "R36. Alerta de conflito hierárquico: a norma de origem tem nível inferior ao da norma de destino. Requer revisão. O tratamento do aviso depende dos controles da aplicação e da governança.",
   "severidade": "aviso",
   "testes": [
    {
@@ -1212,7 +1212,7 @@
  },
  {
   "regra": "R87",
-  "mensagem": "R87. Relação que altera ou revoga, com origem em medida provisória, sem caráter provisório declarado: o efeito depende da conversão. Não bloqueia; pede revisão.",
+  "mensagem": "R87. Relação que altera ou revoga, com origem em medida provisória, sem caráter provisório declarado: o efeito depende da conversão. Requer revisão. O tratamento do aviso depende dos controles da aplicação e da governança.",
   "severidade": "aviso",
   "testes": [
    {

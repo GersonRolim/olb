@@ -27,7 +27,7 @@
 
 olb:nivelHierarquico a owl:AnnotationProperty ;
     rdfs:label "nível hierárquico"@pt ;
-    rdfs:comment "Parâmetro do alerta de conflito hierárquico (SHACL, severidade aviso). Nunca bloqueia: a hierarquia entre lei complementar e lei ordinária é controvertida na doutrina e na jurisprudência (a conferir). Valores atuais seguem a documentação do projeto de referência."@pt .
+    rdfs:comment "Parâmetro do alerta de conflito hierárquico (SHACL, severidade aviso). O tratamento do aviso depende dos controles da aplicação e da governança. A hierarquia entre lei complementar e lei ordinária é controvertida na doutrina e na jurisprudência (a conferir). Valores atuais seguem a documentação do projeto de referência."@pt .
 
 # ============================================================ NORMA E ESPÉCIES
 olb:NormaJuridica a owl:Class ; rdfs:label "Norma jurídica"@pt ;

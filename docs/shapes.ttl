@@ -242,7 +242,7 @@ olbs:AntinomiaShape a sh:NodeShape ; sh:targetClass olb:RelacaoNormativa ;
 
 olbs:AlertaHierarquicoShape a sh:NodeShape ; sh:severity sh:Warning ; sh:targetClass olb:RelacaoNormativa ;
     sh:sparql [ sh:prefixes <https://w3id.org/olb/shapes> ; sh:severity sh:Warning ;
-        sh:message "R36. Alerta de conflito hierárquico: a norma de origem tem nível inferior ao da norma de destino. Não bloqueia; pede revisão."@pt ;
+        sh:message "R36. Alerta de conflito hierárquico: a norma de origem tem nível inferior ao da norma de destino. Requer revisão. O tratamento do aviso depende dos controles da aplicação e da governança."@pt ;
         sh:select """SELECT $this ?value WHERE {
             $this olb:tipoRelacao ?t . ?t olb:sujeitoAAlertaHierarquico true .
             $this olb:origem ?o ; olb:destino ?x .
@@ -672,7 +672,7 @@ olbs:AlteracaoVetadaShape a sh:NodeShape ; sh:targetClass olb:RelacaoNormativa ;
 
 olbs:CaraterProvisorioShape a sh:NodeShape ; sh:severity sh:Warning ; sh:targetClass olb:RelacaoNormativa ;
     sh:sparql [ sh:prefixes <https://w3id.org/olb/shapes> ;
-        sh:message "R87. Relação que altera ou revoga, com origem em medida provisória, sem caráter provisório declarado: o efeito depende da conversão. Não bloqueia; pede revisão."@pt ;
+        sh:message "R87. Relação que altera ou revoga, com origem em medida provisória, sem caráter provisório declarado: o efeito depende da conversão. Requer revisão. O tratamento do aviso depende dos controles da aplicação e da governança."@pt ;
         sh:select """SELECT $this ?value WHERE {
             $this olb:tipoRelacao ?t . FILTER (?t IN (olbv:altera, olbv:revoga, olbv:revoga_dispositivo))
             $this olb:origem ?o . ?o olb:temPaiImediato* ?value . ?value a olb:MedidaProvisoria .
