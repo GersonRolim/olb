@@ -1,0 +1,17 @@
+configuração: ROBOT version 1.9.11 | raciocinador HermiT (embutido no ROBOT) | Java: java
+  resultado c1-funcional-inteiros-distintos    INCONSISTENTE The ontology is inconsistent. TIP: use a tool like Protege to find explanations
+  resultado c2-funcional-datas-distintas       consistente 
+  resultado c3-funcional-datas-iguais          consistente 
+  resultado c4-naofuncional-datas-distintas    consistente 
+  resultado c5-funcional-datetime-distintos    INCONSISTENTE The ontology is inconsistent. TIP: use a tool like Protege to find explanations
+ok    cenário 1 (controle positivo, inteiros): HermiT detecta a inconsistência
+ok    cenário 5 (controle, dateTime): HermiT detecta a inconsistência
+ok    cenário 3 (datas iguais): consistente
+ok    cenário 4 (não funcional, datas distintas): consistente
+ok    controle negativo: o ROBOT/HermiT rejeita uma ontologia com classe insatisfatível (prova que a verificação de classes insatisfatíveis discrimina)
+  cenário 2 (funcional, datas distintas) é registrado, não julgado: consistente, ou seja, o HermiT não distingue datas distintas; a unicidade da data fica a cargo do SHACL
+ok    projecao-dl + vocabulário + externos + ABox infralegal: fusão e raciocínio HermiT sem erro e sem inconsistência
+ok    projecao-dl integrada: nenhuma classe nomeada insatisfatível (owl:Nothing)
+ok    canonica + vocabulário + externos + ABox infralegal: fusão e raciocínio HermiT sem erro e sem inconsistência
+ok    canonica integrada: nenhuma classe nomeada insatisfatível (owl:Nothing)
+0 falhas

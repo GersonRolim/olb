@@ -1,4 +1,4 @@
-# Motor da OLB v2.1.1 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
+# Motor da OLB v2.2.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 # Implementação de referência do livro "Do Barro ao Significado". Caso sintético: nenhuma norma, decisão ou número é real.
 """Motor da OLB · ingestão: do texto da norma aos fatos do banco relacional.
 

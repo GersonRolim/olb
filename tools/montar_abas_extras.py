@@ -1,4 +1,4 @@
-# OLB v2.1.1 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
+# OLB v2.2.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 """Acrescenta à demonstração no navegador as abas Consultas, Catálogo de regras e Órgãos emissores.
 
 Tudo é calculado na montagem, a partir dos arquivos do pacote: consultas SPARQL rodadas sobre a ABox, as 93 regras de
@@ -105,7 +105,7 @@ def hierarquia(g):
 BOTOES = ' <button role="tab" aria-selected="false" data-aba="consultas">Consultas</button>\n <button role="tab" aria-selected="false" data-aba="catalogo">Catálogo de regras</button>\n <button role="tab" aria-selected="false" data-aba="hierarquia">Órgãos emissores e suas relações</button>\n'
 SECOES = '''<section id="consultas" hidden>
  <div class="cartao"><h3>Perguntas que a ontologia responde</h3>
-  <div class="meta">Cada pergunta é uma consulta em <abbr title="SPARQL Protocol and RDF Query Language: a linguagem do W3C para consultar grafos de conhecimento.">SPARQL</abbr>, rodada sobre a <abbr title="ABox: a parte da ontologia que guarda os fatos (os atos e suas datas). Arquivo docs/hierarquia-infralegal.ttl.">ABox</abbr> da OLB 2.1.1 durante a geração da demonstração. <b>Dados: atos reais.</b> O texto da consulta e o resultado foram calculados com os arquivos do pacote. Não são consultas interativas no navegador.</div></div>
+  <div class="meta">Cada pergunta é uma consulta em <abbr title="SPARQL Protocol and RDF Query Language: a linguagem do W3C para consultar grafos de conhecimento.">SPARQL</abbr>, rodada sobre a <abbr title="ABox: a parte da ontologia que guarda os fatos (os atos e suas datas). Arquivo docs/hierarquia-infralegal.ttl.">ABox</abbr> da OLB 2.2.0 durante a geração da demonstração. <b>Dados: atos reais.</b> O texto da consulta e o resultado foram calculados com os arquivos do pacote. Não são consultas interativas no navegador.</div></div>
  <div id="saidaConsultas"></div>
 </section>
 <section id="catalogo" hidden>

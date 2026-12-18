@@ -1,4 +1,4 @@
-# OLB v2.1.1 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
+# OLB v2.2.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 """Acrescenta à demonstração no navegador (docs/demo) as abas "Ciclo de vida do ato" e "Dados inválidos".
 
 As duas leem a ABox docs/hierarquia-infralegal.ttl e as regras de docs/shapes.ttl no momento da montagem:
@@ -16,7 +16,7 @@ ATOS = ['ResCNSP496_2026', 'ResSUSEP081_2026', 'ResCNSP407_2021', 'ResSUSEP067_2
 PAPEL = {'ResCNSP496_2026': 'Ato vigente, com aplicação obrigatória separada', 'ResSUSEP081_2026': 'Ato vigente, sem marco de aplicação separado',
          'ResCNSP407_2021': 'Ato revogado pela Resolução CNSP nº 496/2026', 'ResSUSEP067_2025': 'Ato revogado pela Resolução SUSEP nº 81/2026'}
 FONTES = {
- 'ResCNSP496_2026': ['Deliberação, epígrafe, publicação no DOU, vigência (art. 54) e aplicação (arts. 46 e 50): conferidas no DOU de 16.12.2026. Comunicação da SUSEP sobre os planos adaptados até 04.01.2027 e os contratos anteriores.'],
+ 'ResCNSP496_2026': ['Deliberação, epígrafe, publicação no DOU, vigência (art. 54) e aplicação (arts. 46 e 50): conferidas no DOU de 16.12.2026. Art. 50, parágrafo único: os contratos anteriores observam a resolução quando vinculados a planos adaptados até 04.01.2027.'],
  'ResSUSEP081_2026': ['Preâmbulo (reunião ordinária de 25.03.2026), epígrafe e arts. 17 e 18: documento oficial hospedado pela SUSEP.', 'O texto não traz regra de transição nem data de aplicação separada: a ausência de marco é uma observação sobre a fonte e fica em nota.'],
  'ResCNSP407_2021': ['Epígrafe (29.03.2021), deliberação em sessão ordinária de 26.03.2021 (preâmbulo) e vigência em 1º.04.2021 (art. 32): documento oficial hospedado pela SUSEP.', 'Publicação em 31.03.2021, Seção 1, p. 162-163: informativo do Conselho da Justiça Federal, fonte institucional. O fac-símile do DOU não foi lido.'],
  'ResSUSEP067_2025': ['Deliberação (05.11.2025), epígrafe (06.11.2025) e vigência (art. 14, 08.11.2025): página 51 do DOU nº 213, de 07.11.2025, em reprodução do fac-símile hospedada por terceiro, e não no servidor da Imprensa Nacional.', 'A publicação em 07.11.2025, Seção 1, p. 51, consta também do art. 17 da Resolução SUSEP nº 81/2026, em documento oficial da SUSEP.']}
@@ -86,7 +86,7 @@ def invalidos():
 BOTOES = ' <button role="tab" aria-selected="false" data-aba="ciclo">Ciclo de vida do ato</button>\n <button role="tab" aria-selected="false" data-aba="invalidos">Dados inválidos</button>\n'
 SECOES = '''<section id="ciclo" hidden>
  <div class="cartao"><h3>Da deliberação à aplicação: o ciclo de vida de quatro Resoluções reais</h3>
-  <div class="meta"><b>Dados: atos reais.</b> Cada data abaixo é lida da <abbr title="ABox: a parte da ontologia que guarda os fatos (os atos e suas datas), e não as definições. Arquivo docs/hierarquia-infralegal.ttl.">ABox</abbr> de exemplo da OLB, versão 2.1.1. <abbr title="Vigorar é o ato entrar em vigor. Aplicar é a regra passar a valer para os casos a que se refere. As duas datas podem coincidir, e podem se separar.">Vigência e aplicação</abbr> são fatos distintos, e a OLB os registra em propriedades diferentes. Passe o mouse ou toque nos termos sublinhados para ler a explicação.</div></div>
+  <div class="meta"><b>Dados: atos reais.</b> Cada data abaixo é lida da <abbr title="ABox: a parte da ontologia que guarda os fatos (os atos e suas datas), e não as definições. Arquivo docs/hierarquia-infralegal.ttl.">ABox</abbr> de exemplo da OLB, versão 2.2.0. <abbr title="Vigorar é o ato entrar em vigor. Aplicar é a regra passar a valer para os casos a que se refere. As duas datas podem coincidir, e podem se separar.">Vigência e aplicação</abbr> são fatos distintos, e a OLB os registra em propriedades diferentes. Passe o mouse ou toque nos termos sublinhados para ler a explicação.</div></div>
  <div id="saidaCiclo"></div>
 </section>
 <section id="invalidos" hidden>

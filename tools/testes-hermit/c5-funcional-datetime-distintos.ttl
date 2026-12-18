@@ -1,0 +1,7 @@
+# Cenário de teste do comportamento do raciocinador perante tipos de dados. Ontologia mínima, sem relação com o conteúdo da OLB.
+@prefix : <https://w3id.org/olb/teste-hermit/c5-funcional-datetime-distintos#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<https://w3id.org/olb/teste-hermit/c5-funcional-datetime-distintos> a owl:Ontology .
+:p a owl:DatatypeProperty, owl:FunctionalProperty .
+:a a owl:NamedIndividual ; :p "2027-01-05T00:00:00"^^xsd:dateTime , "2027-01-06T00:00:00"^^xsd:dateTime .

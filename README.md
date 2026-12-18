@@ -10,6 +10,30 @@ Artefatos da Ontologia da Legislação Brasileira (OLB). Identificadores persist
 - Em detalhe: CC BY 4.0 para o que os autores escreveram (`olb.ttl`, `vocab.ttl`, `shapes.ttl`, `caso`, `grafo-projetado`, `comunidades`, `decisoes-judiciais`, `testes-negativos`, `ht`, `correspondencia-lexml-olb`, `lexjson-exemplo` e os exemplos sintéticos de `lexjson/exemplos/`), CC0 1.0 para os fatos sobre atos oficiais (`cf`, `mh`, `pr`, `hi`) e Apache 2.0 para o código. Ver `LICENSE.md` e `NOTICE`.
 - Contato: Gerson Rolim.
 
+## Versão 2.2.0 (17 de dezembro de 2026)
+
+Versão corretiva, resultado da auditoria independente da 2.1.1. A 2.1.1 e seu DOI (10.5281/zenodo.25343556) permanecem intactos. Todos os achados estão no Relatório de Validação e Auditoria Ontológica (RVAO), pasta `rvao/`.
+
+O que mudou:
+
+- Correção jurídica (AUD-07). Na ABox de hierarquia infralegal, o parágrafo único do art. 50 da Resolução CNSP nº 496/2026 estava descrito como faculdade, seguindo o resumo da comunicação da SUSEP. O Diário Oficial da União determina que os contratos emitidos ou renovados antes de 05.01.2027 observem a resolução quando vinculados a planos adaptados. A única tripla alterada é o `rdfs:comment` da Resolução.
+- Entidades externas (AUD-01 e AUD-02). Novo módulo `docs/olb-externos.ttl`, importado por `docs/vocab.ttl`. Declara, com o tipo previsto pelo SKOS e pelo Dublin Core Terms, as entidades que a OLB usa. Declarar não equivale a importar a semântica desses vocabulários, e nenhum axioma do SKOS é reproduzido. Os mapeamentos LexML mantêm os mesmos termos e valores.
+- Projeção OWL 2 DL (AUD-03). Novo módulo `docs/olb-dl.ttl`, com IRI própria (`https://w3id.org/olb/dl`), gerado por `tools/gerar_projecao_dl.py` e não mantido à mão. A única transformação é a remoção dos 15 axiomas de imagem para `xsd:date`, que a OWL 2 não admite. O significado das datas civis permanece na ontologia canônica. O manifesto das transformações e suas consequências inferenciais está em `docs/olb-dl-transformacoes.md`.
+- Catálogo XML (AUD-09). `docs/catalog-v001.xml` resolve localmente as IRIs dos módulos, sem acesso à rede.
+- Aciclicidade da precedência (AUD-05). Teste com caminho SPARQL, aplicado às ABoxes e a casos sintéticos. Não é uma regra nova: as 93 regras SHACL não mudaram.
+- Porta de qualidade. O RVAO passa a ser entregável obrigatório de cada release, e `tools/rodar_todos_os_testes.py` executa toda a bateria.
+
+Escopo da conformidade OWL 2 DL: vale para a projeção `olb-dl.ttl` e seu fechamento de importações. Não vale para todos os módulos da OLB, porque as ABoxes usam `xsd:date`. Nelas, a validade vem de RDF, SHACL e SPARQL. Nos testes documentados, o HermiT não produziu inconsistência para uma propriedade funcional com duas datas `xsd:date` diferentes, e por isso a unicidade das datas é garantida pelo SHACL (regra R91). Detalhes em `rvao/ESCOPOS-E-LIMITACOES.md`.
+
+Como validar (requer o ROBOT 1.9.11, `robot.jar`, e Java 11 ou superior):
+
+```
+export OLB_ROBOT=/caminho/para/robot.jar
+python3 tools/rodar_todos_os_testes.py
+```
+
+Para o Protégé, abra `docs/olb-dl.ttl` com o catálogo `docs/catalog-v001.xml` para resolver as importações localmente.
+
 ## Versão 2.1.1 (17 de dezembro de 2026)
 
 A 2.1.1 separa, na ontologia e na ABox de exemplo, a decisão e a aplicação da epígrafe, da publicação e da vigência (Capítulo 15, seção 15.4 do livro). Nada do que existia na 2.0.0 deixou de funcionar. `shapes.ttl` passa de 89 para 93 regras (R91 a R94, com R57 ainda reservada), e os avisos passam de nove para onze e o catálogo (`vocab.ttl`) é o mesmo.
@@ -22,7 +46,7 @@ O que entrou:
 - Em `docs/hierarquia-infralegal.ttl`: a decisão, a aplicação obrigatória da Resolução CNSP nº 496/2026 (05.01.2027, para contratos formados ou renovados) e as duas revogações reais, `olbv:revoga`, da Resolução CNSP nº 407/2021 pela nº 496 e da Resolução SUSEP nº 67/2025 pela nº 81, com os dois atos revogados. A Resolução SUSEP nº 81/2026 não traz data de aplicação separada: a ABox não preenche `olb:inicioAplicacaoObrigatoria` nem `olb:condicaoDeAplicacao` e registra a ausência em nota (`rdfs:comment`).
 - Quatro regras: R91 (a deliberação é uma data única) e R92 (a aplicação obrigatória é uma data única e vem com a condição de aplicação, um texto com ao menos uma letra), que são violações, e R93 (deliberação posterior à epígrafe) e R94 (aplicação anterior à vigência), que são avisos, porque pedem conferência da fonte e a norma pode ter efeito retroativo. Testes negativos T92 a T99 em `docs/testes-negativos.ttl`.
 - Demonstração no navegador (`docs/demo`) com cinco abas novas (doze no total, com as sete anteriores), montadas na exportação a partir dos arquivos do pacote: Ciclo de vida do ato (datas, condição de aplicação, revogações e fontes), Dados inválidos (valor original, valor alterado, regra e motivo), Consultas (seis perguntas em SPARQL com os resultados reais), Catálogo de regras (as 93 regras com os testes negativos executados) e Órgãos emissores e suas relações (autoria e publicação, vinculação administrativa, precedência normativa e nível da espécie).
-- `tools/testar_hierarquia_infralegal.py`: doze conferências por consultas SPARQL (exige a biblioteca pyshacl e encerra com erro se ela faltar) que recuperam essas informações e conferem a conformidade com as 93 regras.
+- `tools/testar_hierarquia_infralegal.py`: treze conferências por consultas SPARQL (exige a biblioteca pyshacl e encerra com erro se ela faltar) que recuperam essas informações e conferem a conformidade com as 93 regras.
 
 Conferência dos atos revogados, com os limites de acesso de cada fonte:
 

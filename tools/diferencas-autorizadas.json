@@ -1,0 +1,78 @@
+{
+ "aceite": "100% das triplas não afetadas pelas correções autorizadas preservadas e 100% das diferenças justificadas e rastreáveis (decisão de Gerson Rolim, 17 dez. 2026, 18:49).",
+ "entradas": [
+  {
+   "arquivo": "hierarquia-infralegal.ttl",
+   "natureza": "valor alterado",
+   "sujeito": "https://w3id.org/olb/hi#ResCNSP496_2026",
+   "predicado": "http://www.w3.org/2000/01/rdf-schema#comment",
+   "justificativa": "AUD-07: o art. 50, parágrafo único, da Resolução CNSP 496/2026 determina que os contratos anteriores OBSERVARÃO a resolução quando vinculados a planos adaptados (observância obrigatória condicionada). A v2.1.1 descrevia a situação como faculdade (\"podem observar\"), com base em comunicação da SUSEP. Texto corrigido conforme o Diário Oficial da União de 18.08.2026, Edição 155-B, Seção 1 Extra B, p. 9 (arquivo de 20 páginas do jornal).",
+   "impacto": "Nenhum para o raciocinador nem para o SHACL (anotação em texto). Muda o significado jurídico lido por pessoas e por aplicações que exibem o comentário: de P(A|C) para O(A|C).",
+   "valor_anterior": "\"Prazo de adaptação dos planos já registrados: até 04.01.2027, separado da aplicação obrigatória. Contratos anteriores a 05.01.2027 podem observar a Resolução quando vinculados a planos adaptados (comunicação da SUSEP).\"@pt",
+   "valor_posterior": "\"Prazo de adaptação dos planos já registrados: até 04.01.2027, separado da aplicação obrigatória. Os contratos emitidos ou renovados antes de 05.01.2027 observam a Resolução quando vinculados a planos adaptados (art. 50, parágrafo único).\"@pt"
+  },
+  {
+   "arquivo": "olb.ttl",
+   "natureza": "valor alterado",
+   "sujeito": "https://w3id.org/olb",
+   "predicado": "http://www.w3.org/2002/07/owl#versionInfo",
+   "justificativa": "Versão da OLB: 2.1.1 para 2.2.0 (numeração decidida pelos autores, 17 dez. 2026: funcionalidade nova retrocompatível e mudança no fechamento de importações).",
+   "impacto": "Nenhum.",
+   "valor_anterior": "\"2.1.1\"",
+   "valor_posterior": "\"2.2.0\""
+  },
+  {
+   "arquivo": "shapes.ttl",
+   "natureza": "valor alterado",
+   "sujeito": "https://w3id.org/olb/shapes",
+   "predicado": "http://www.w3.org/2002/07/owl#versionInfo",
+   "justificativa": "Versão da OLB: 2.1.1 para 2.2.0. Nenhuma regra SHACL alterada.",
+   "impacto": "Nenhum.",
+   "valor_anterior": "\"2.1.1\"",
+   "valor_posterior": "\"2.2.0\""
+  },
+  {
+   "arquivo": "vocab.ttl",
+   "natureza": "valor alterado",
+   "sujeito": "https://w3id.org/olb/vocab",
+   "predicado": "http://www.w3.org/2002/07/owl#versionInfo",
+   "justificativa": "O catálogo passa de 1.1.0 para 1.1.1 por importar o módulo de declarações externas (AUD-01). Nenhum termo do catálogo foi alterado.",
+   "impacto": "Nenhum.",
+   "valor_anterior": "\"1.1.0\"",
+   "valor_posterior": "\"1.1.1\""
+  },
+  {
+   "arquivo": "vocab.ttl",
+   "natureza": "valor alterado",
+   "sujeito": "https://w3id.org/olb/vocab",
+   "predicado": "http://purl.org/dc/terms/modified",
+   "justificativa": "Data de modificação do catálogo: 2026-12-11 para 2026-12-17, pela importação acrescentada.",
+   "impacto": "Nenhum.",
+   "valor_anterior": "\"2026-12-11\"^^<http://www.w3.org/2001/XMLSchema#date>",
+   "valor_posterior": "\"2026-12-17\"^^<http://www.w3.org/2001/XMLSchema#date>"
+  },
+  {
+   "arquivo": "vocab.ttl",
+   "natureza": "adicionada",
+   "sujeito": "https://w3id.org/olb/vocab",
+   "predicado": "http://www.w3.org/2002/07/owl#imports",
+   "justificativa": "AUD-01 e AUD-02: o catálogo importa o módulo olb-externos.ttl, que declara com o tipo oficial as entidades do SKOS e do Dublin Core Terms que ele usa. O perfil OWL 2 DL exige a declaração no fechamento de importações de cada módulo.",
+   "impacto": "As triplas skos:inScheme, skos:closeMatch e skos:relatedMatch deixam de ser lidas pela OWL API como anotações e passam a asserções de propriedade de objeto, e skos:notation a asserção de propriedade de dados. Como não há domínio, imagem nem outro axioma sobre elas, não se espera inferência nova. Nos cenários examinados, o HermiT não apresentou inconsistência nem classe nomeada insatisfatível. Não foi demonstrada equivalência inferencial geral entre os fechamentos das duas versões. Os mapeamentos LexML (skos:closeMatch e skos:relatedMatch, 27 triplas) mantêm os mesmos termos e valores.",
+   "objeto_igual": "<https://w3id.org/olb/externos>"
+  },
+  {
+   "arquivo": "olb-externos.ttl",
+   "natureza": "arquivo novo",
+   "justificativa": "AUD-01 e AUD-02: declara 2 classes, 3 propriedades de objeto, 1 de dados e 9 de anotação, sem axiomas adicionais.",
+   "impacto": "Ver a entrada de vocab.ttl/owl:imports. Nenhum axioma do SKOS é reproduzido.",
+   "sha256": "f2dd37223648eae6fd3e0edf330a9d8f05a8beeb510637b0c004a2ced42fc834"
+  },
+  {
+   "arquivo": "olb-dl.ttl",
+   "natureza": "arquivo novo",
+   "justificativa": "AUD-03 (alternativa D): projeção OWL 2 DL gerada por tools/gerar_projecao_dl.py a partir de olb.ttl. Única transformação: remoção de 15 axiomas rdfs:range para xsd:date. IRI própria https://w3id.org/olb/dl.",
+   "impacto": "Dependência inferencial não demonstrada de forma geral: a projeção tem escopo próprio. Nos testes documentados, dois valores xsd:date distintos em propriedade funcional não produziram inconsistência no HermiT (cenário 2 do RVAO). A verificação de que os valores são datas continua no SHACL da canônica.",
+   "sha256": "6d54ef1d073677caf6131af5f9d36faf3d809effde561094ddab1d48feecebec"
+  }
+ ]
+}
