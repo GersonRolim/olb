@@ -2,7 +2,7 @@
 
 O formato segue a ordem cronológica inversa. Cada versão tem DOI próprio no Zenodo (DOI de conceito: 10.5281/zenodo.24085121).
 
-## 2.2.0 (17 de dezembro de 2026, candidata, ainda não publicada)
+## 2.2.0 (18 de dezembro de 2026)
 
 Corretiva, decorrente da auditoria independente da 2.1.1 (RVAO, pasta `rvao/`). Numeração 2.2.0 decidida pelos autores: funcionalidade nova retrocompatível (três módulos, catálogo, porta de qualidade) e mudança no fechamento de importações.
 
