@@ -1,0 +1,27 @@
+{
+  "versao_politica": "2.3.0-dev.1",
+  "observacao": "Valores de qualidade e de preço ficam vazios até a bateria real medir e Gerson datar a tabela de preços. Nenhum número aqui é medição.",
+  "padrao_sem_declaracao": "restrito",
+  "regras_de_custodia": {
+    "publico": ["local", "nuvem_do_orgao", "nuvem_contratada"],
+    "restrito": ["local", "nuvem_do_orgao"],
+    "pessoal": ["local", "nuvem_do_orgao"]
+  },
+  "qualidade_minima": {"geral": 0.0, "extracao": 0.0, "resumo": 0.0, "medico_sintetico": 0.0},
+  "modelos": [
+    {"id": "slm-local", "rotulo": "Gemma 4 E4B (Ollama)", "onde": "local", "provedor": "ollama",
+     "modelo": "gemma4:e4b-it-q4_K_M", "base_url": "http://127.0.0.1:11434/v1", "chave_env": null,
+     "tarefas": ["geral", "extracao", "resumo"], "qualidade": {}, "preco_mil_tokens": null},
+    {"id": "dominio-medico-local", "rotulo": "MedGemma 2 E4B (Ollama)", "onde": "local", "provedor": "ollama",
+     "modelo": "medgemma2:e4b-q4_K_M", "base_url": "http://127.0.0.1:11434/v1", "chave_env": null,
+     "tarefas": ["medico_sintetico"], "qualidade": {}, "preco_mil_tokens": null},
+    {"id": "nuvem-gemini", "rotulo": "Gemini 3.5 Flash Lite (AI Studio, faixa gratuita)", "onde": "nuvem_contratada", "provedor": "gemini",
+     "modelo": "gemini-3.5-flash-lite", "base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "chave_env": "GEMINI_API_KEY",
+     "tarefas": ["geral", "extracao", "resumo"], "qualidade": {}, "preco_mil_tokens": null,
+     "teto_local": {"requisicoes_por_minuto": 12, "requisicoes_por_dia": 400, "tokens_por_minuto": 200000},
+     "cota_vista": {"data": "2026-12-18", "rpm": 15, "tpm": 250000, "rpd": 500}}
+  ],
+  "embeddings": {"modelo": "qwen3-embedding:0.6b", "base_url": "http://127.0.0.1:11434/v1", "alternativa_comparacao": "bge-m3"},
+  "fallback_pago": "proibido",
+  "continuar_local_apos_parada": false
+}
