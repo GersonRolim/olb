@@ -52,6 +52,7 @@ def principal(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument('--saida', default='bateria_saida'); ap.add_argument('--nuvem', action='store_true')
     ap.add_argument('--repeticoes', type=int, default=3); ap.add_argument('--url-local'); ap.add_argument('--url-nuvem'); ap.add_argument('--roteador', action='store_true', help='etapa 6: o roteador de ponta a ponta com os modelos reais'); ap.add_argument('--minimo-geral', type=float, default=0.8, help='parâmetro de TESTE da etapa 6, não é decisão de política'); a = ap.parse_args(argv)
     pol = carregar_politica(); m = {x['id']: x for x in pol['modelos']}; os.makedirs(a.saida, exist_ok=True)
+    teto_nuvem = None
     rel = {'inicio_unix': time.time(), 'politica': pol['versao_politica'], 'etapas': {}}
     base_local = a.url_local or m['slm-local']['base_url']
     print('Etapa 1: modelos locais disponíveis no Ollama')
@@ -84,7 +85,7 @@ def principal(argv=None):
         if not chave: print('Etapa 5: pulada, a variável %s não está definida neste Terminal.' % m['nuvem-gemini']['chave_env'])
         else:
             print('Etapa 5: Gemini na faixa gratuita, texto público, com teto local (parada em 429, sem repetir)')
-            teto = Teto(m['nuvem-gemini']['teto_local']); l, parou = medir(criar(m['nuvem-gemini'], a.url_nuvem, chave), ITENS, max(1, a.repeticoes - 1), teto)
+            teto = Teto(m['nuvem-gemini']['teto_local']); teto_nuvem = teto; l, parou = medir(criar(m['nuvem-gemini'], a.url_nuvem, chave), ITENS, max(1, a.repeticoes - 1), teto)
             rel['etapas']['nuvem'] = {'resumo': resumo(l), 'linhas': l, 'parou_por_cota': parou, 'pedidos': len(l)}
             for t_, r_ in rel['etapas']['nuvem']['resumo'].items(): print('  %-9s qualidade %s, mediana %s ms' % (t_, r_['qualidade'], r_['latencia_mediana_ms']))
             for e_ in sorted({l.get('erro') for l in l if l.get('erro')}): print('  ERRO da nuvem: %s' % e_)
@@ -100,6 +101,7 @@ def principal(argv=None):
         if a.url_nuvem: urls['nuvem-gemini'] = a.url_nuvem
         reg = RegistroEncadeado(os.path.join(a.saida, 'registro_roteador.jsonl')); casos = {}
         E = Executor(Roteador(pol6), urls=urls, cache=CacheExato(), registro=reg, mascarar_envio=True)
+        if teto_nuvem is not None: E.tetos['nuvem-gemini'] = teto_nuvem  # mesmo contador da etapa 5: o teto local vale para a bateria inteira
         def caso(nome, texto, tarefa, classe):
             try: r = E.executar(texto, tarefa, classe); casos[nome] = {'classe': r['decisao']['classe'], 'escolhido': r['decisao']['escolhido'], 'reserva': r['decisao']['reserva'], 'modelo_usado': r.get('modelo_usado'), 'do_cache': r.get('do_cache', False), 'respondeu': r['resposta'] is not None}
             except ParadaPorCota as e: casos[nome] = {'parada': e.motivo}
@@ -118,7 +120,7 @@ def principal(argv=None):
             print('  %-34s %s' % (nome_, casos[nome_]))
         if 'nuvem' in rel['etapas']:
             pol6['qualidade_minima']['geral'] = a.minimo_geral; E.r = Roteador(pol6); E.cache = None
-            time.sleep(61)  # respeita o limite por minuto da faixa gratuita
+            time.sleep(61)  # afasta a chamada dos pedidos da etapa 5, para reduzir o risco de 429 no limite por minuto do provedor
             caso('publico_geral (minimo %.1f)' % a.minimo_geral, 'Responda só com o nome do órgão: qual órgão edita as diretrizes da política de seguros privados no Brasil? Escolha entre CNSP e SUSEP.', 'geral', 'publico')
         rel['etapas']['roteador'] = {'minimo_geral_de_teste': a.minimo_geral, 'casos': casos, 'cadeia_integra': reg.verificar()[0], 'eventos': len(reg.itens)}
         print('  registro encadeado: %d eventos, cadeia %s' % (len(reg.itens), 'íntegra' if reg.verificar()[0] else 'QUEBRADA'))
