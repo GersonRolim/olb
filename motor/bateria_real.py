@@ -59,6 +59,9 @@ def principal(argv=None):
     if rel['etapas']['modelos']['slm-local']:
         print('Etapa 2: modelo local, tarefas gerais, extração e resumo (%d repetições)' % a.repeticoes)
         l, _ = medir(criar(m['slm-local'], base_local), ITENS, a.repeticoes); rel['etapas']['local'] = {'resumo': resumo(l), 'linhas': l}
+        for l_ in l:
+            if 'ms' in l_ and not l_['passou']: print('  não passou (%s): %s' % (l_['tarefa'], l_['resposta_inicio'][:100].replace('\n', ' ')))
+        for e_ in sorted({x.get('erro') for x in l if x.get('erro')}): print('  ERRO local: %s' % e_)
         for t_, r_ in rel['etapas']['local']['resumo'].items(): print('  %-9s qualidade %s, mediana %s ms' % (t_, r_['qualidade'], r_['latencia_mediana_ms']))
     if rel['etapas']['modelos']['dominio-medico-local']:
         print('Etapa 3: MedGemma local, SOMENTE texto sintético')
@@ -80,6 +83,7 @@ def principal(argv=None):
             teto = Teto(m['nuvem-gemini']['teto_local']); l, parou = medir(criar(m['nuvem-gemini'], a.url_nuvem, chave), ITENS, max(1, a.repeticoes - 1), teto)
             rel['etapas']['nuvem'] = {'resumo': resumo(l), 'linhas': l, 'parou_por_cota': parou, 'pedidos': len(l)}
             for t_, r_ in rel['etapas']['nuvem']['resumo'].items(): print('  %-9s qualidade %s, mediana %s ms' % (t_, r_['qualidade'], r_['latencia_mediana_ms']))
+            for e_ in sorted({l.get('erro') for l in l if l.get('erro')}): print('  ERRO da nuvem: %s' % e_)
             if parou: print('  PAROU por cota. Nada foi repetido nem trocado de provedor.')
     rel['fim_unix'] = time.time(); caminho = os.path.join(a.saida, 'bateria_real_%d.json' % int(rel['fim_unix']))
     texto = json.dumps(rel, ensure_ascii=False, indent=1)
