@@ -19,8 +19,9 @@ class ServidorFalso:
                 if dono.modo == 'fora': return self._enviar(503, {'error': {'status': 'UNAVAILABLE', 'message': 'fora do ar (teste)'}})
                 if dono.modo == 'cota': return self._enviar(429, {'error': {'status': 'RESOURCE_EXHAUSTED', 'message': 'cota esgotada (teste)'}})
                 if self.path.endswith('/embeddings'):
-                    h = hashlib.sha256(json.dumps(corpo.get('input'), sort_keys=True).encode('utf-8')).digest()
-                    return self._enviar(200, {'data': [{'embedding': [b / 255.0 for b in h[:16]]}], 'usage': {'prompt_tokens': 1, 'total_tokens': 1}})
+                    ent = corpo.get('input'); ent = [ent] if isinstance(ent, str) else list(ent or [])
+                    vetores = [{'embedding': [b / 255.0 for b in hashlib.sha256(x.encode('utf-8')).digest()[:16]]} for x in ent]
+                    return self._enviar(200, {'data': vetores, 'usage': {'prompt_tokens': len(ent), 'total_tokens': len(ent)}})
                 texto = ' '.join(m.get('content', '') for m in corpo.get('messages', []))
                 ent = len(texto.split()); resp = '[%s] resposta de teste a: %s' % (dono.nome, texto[:40]); sai = len(resp.split())
                 self._enviar(200, {'choices': [{'message': {'role': 'assistant', 'content': resp}}], 'usage': {'prompt_tokens': ent, 'completion_tokens': sai, 'total_tokens': ent + sai}})

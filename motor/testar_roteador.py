@@ -6,6 +6,11 @@ from roteador.roteador import Roteador, carregar_politica
 from roteador.classificador import classificar, contem_chave, contem_cpf
 from roteador.executor import Executor, ParadaPorCota
 from roteador.servidor_falso import ServidorFalso
+from roteador.adaptadores import criar, AdaptadorOllama, AdaptadorGemini
+from roteador.mascarador import mascarar, restaurar
+from roteador.cache import CacheExato, CacheSimilaridade
+from roteador.registro import RegistroEncadeado, verificar_cadeia, ler_arquivo
+import tempfile
 falhas = []
 def t(nome, cond):
     print(('ok    ' if cond else 'FALHA ') + nome); (None if cond else falhas.append(nome))
@@ -78,6 +83,52 @@ with ServidorFalso('local') as loc, ServidorFalso('nuvem') as nuv:
     try: E2.executar('consulta pública', 'geral', 'publico'); parou = False
     except ParadaPorCota as e: parou = 'teto local' in e.motivo
     t('E10 o teto local de 12 requisições por minuto para antes da 13ª, sem novo pedido à nuvem', parou and len(nuv.recebidos) == 12)
+
+# Adaptadores
+pm = {m['id']: m for m in R.p['modelos']}
+co = criar(pm['slm-local'], 'http://x/v1').corpo_chat('oi'); cg = criar(pm['nuvem-gemini'], 'http://x/v1', 'k').corpo_chat('oi')
+t('A1 o adaptador Ollama pede resposta sem fluxo e com raciocínio desligado', isinstance(criar(pm['slm-local']), AdaptadorOllama) and co['stream'] is False and co['reasoning_effort'] == 'none')
+t('A2 o adaptador Gemini manda só o pedido de chat padrão', isinstance(criar(pm['nuvem-gemini']), AdaptadorGemini) and 'stream' not in cg and 'reasoning_effort' not in cg)
+with ServidorFalso('emb') as emb:
+    vs = criar(pm['slm-local'], emb.url).embeddings(['um texto', 'outro texto', 'um texto'])
+    t('A3 embeddings locais devolvem um vetor por texto, na ordem', len(vs) == 3 and vs[0] == vs[2] and vs[0] != vs[1])
+    try: criar(pm['nuvem-gemini'], emb.url, 'k').embeddings(['x']); recusou = False
+    except NotImplementedError: recusou = True
+    t('A4 embeddings na nuvem são recusados pela política', recusou and not [x for x in emb.recebidos if x['caminho'].endswith('/embeddings') and x['autorizacao']])
+# Mascaramento
+mt, mapa = mascarar('contribuinte %s, e-mail maria@exemplo.org, chave %s' % (CPF_OK, CHAVE_TESTE))
+t('M1 CPF e e-mail viram marcadores e a chave é removida', CPF_OK not in mt and 'maria@exemplo.org' not in mt and CHAVE_TESTE not in mt and '[CPF_1]' in mt and '[EMAIL_1]' in mt and '[CHAVE_REMOVIDA]' in mt)
+t('M2 restaurar devolve CPF e e-mail ao texto original', restaurar('o [CPF_1] e o [EMAIL_1]', mapa) == 'o %s e o maria@exemplo.org' % CPF_OK)
+t('M3 a chave nunca entra no mapa de restauração', all(CHAVE_TESTE not in v for v in mapa.values()) and '[CHAVE_REMOVIDA]' not in mapa)
+t('M4 texto sem dado pessoal passa idêntico e com mapa vazio', mascarar('texto comum') == ('texto comum', {}))
+with ServidorFalso('mask') as ms:
+    Em = Executor(urls={'slm-local': ms.url}, mascarar_envio=True)
+    r = Em.executar('contribuinte %s consultou' % CPF_OK, 'geral', 'pessoal')
+    t('M5 com mascaramento, o modelo local recebe o marcador e não o CPF, e a classe segue pessoal', r['decisao']['classe'] == 'pessoal' and CPF_OK not in json.dumps(ms.recebidos[0]['corpo']) and '[CPF_1]' in json.dumps(ms.recebidos[0]['corpo']))
+# Caches
+with ServidorFalso('cx') as cx:
+    Ec = Executor(urls={'slm-local': cx.url}, cache=CacheExato())
+    Ec.executar('o que  é um   dispositivo legal', 'geral', 'publico'); r2 = Ec.executar('o que é um dispositivo legal', 'geral', 'publico')
+    t('K1 cache exato: o mesmo texto, com espaços normalizados, não chama o modelo de novo', r2.get('do_cache') is True and len(cx.recebidos) == 1)
+    Ec.executar('contribuinte %s' % CPF_OK, 'geral', 'pessoal'); Ec.executar('contribuinte %s' % CPF_OK, 'geral', 'pessoal')
+    t('K2 dado pessoal nunca é guardado em cache', len(cx.recebidos) == 3 and len(Ec.cache.itens) == 1)
+    Es = Executor(urls={'slm-local': cx.url}, cache=CacheSimilaridade(limiar=0.9)); cx.recebidos.clear()
+    Es.executar('qual é a definição de dispositivo legal no livro', 'geral', 'publico'); rs = Es.executar('qual é a definição de dispositivo legal no livro?', 'geral', 'publico')
+    t('K3 cache por similaridade (experimental): pergunta quase igual e pública acerta o cache', rs.get('do_cache') is True and len(cx.recebidos) == 1)
+    Es.executar('qual é a definição de dispositivo legal no livro', 'geral', 'restrito'); Es.executar('qual é a definição de dispositivo legal no livro?', 'geral', 'restrito')
+    t('K4 cache por similaridade não vale para dado restrito', len(cx.recebidos) == 3)
+# Registro encadeado
+with ServidorFalso('lg') as lg:
+    arq = os.path.join(tempfile.mkdtemp(), 'registro.jsonl'); reg = RegistroEncadeado(arq)
+    El = Executor(urls={'slm-local': lg.url}, registro=reg)
+    El.executar('consulta pública sobre dispositivo', 'geral', 'publico'); El.executar('contribuinte %s' % CPF_OK, 'geral', 'pessoal'); El.executar('consulta restrita interna', 'geral', 'restrito')
+    t('L1 a cadeia de hash do registro é íntegra', reg.verificar() == (True, None) and len(reg.itens) == 3)
+    adulterado = json.loads(json.dumps(reg.itens)); adulterado[1]['evento']['classe'] = 'publico'
+    t('L2 alterar um evento quebra a cadeia no evento alterado', verificar_cadeia(adulterado) == (False, 2))
+    t('L3 apagar um evento do meio quebra a cadeia', verificar_cadeia([reg.itens[0], reg.itens[2]])[0] is False)
+    bruto = open(arq, encoding='utf-8').read()
+    t('L4 o registro em arquivo não contém CPF nem o texto restrito, só hash e tamanho', CPF_OK not in bruto and 'consulta restrita interna' not in bruto and 'texto_sha256' in bruto)
+    t('L5 o trecho do texto aparece só na classe pública e o arquivo relido fecha a cadeia', 'consulta pública sobre dispositivo' in bruto and verificar_cadeia(ler_arquivo(arq)) == (True, None))
 # Política e fontes
 pol = open(os.path.join(AQUI, 'roteador', 'politica.json'), encoding='utf-8').read()
 t('S1 a política versionada não contém chave de API', not contem_chave(pol) and 'AIza' not in pol.replace('AIza"', ''))
