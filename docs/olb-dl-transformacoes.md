@@ -2,7 +2,7 @@
 
 Documento GERADO por `tools/gerar_projecao_dl.py`. Não edite à mão.
 
-- Ontologia de origem: `https://w3id.org/olb` (arquivo `docs/olb.ttl`), versão 2.3.0, SHA-256 `d309670f0ae5ba9f67da8d3244383206b831913b862ca9986facf7d4281955f3`.
+- Ontologia de origem: `https://w3id.org/olb` (arquivo `docs/olb.ttl`), versão 2.3.0, SHA-256 `8420c8849acc1850795579f7593484535189f747a0fa6b7996448d7f7f16fed7`.
 - Projeção: `https://w3id.org/olb/dl` (arquivo `docs/olb-dl.ttl`), versão 2.3.0.
 - Importações da projeção: `https://w3id.org/olb/vocab` e `https://w3id.org/olb/externos`.
 
