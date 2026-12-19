@@ -26,12 +26,22 @@ t('C6 chave de API é reconhecida pelos prefixos AIza e AQ., e prefixo curto nã
 # Cinco passos
 R = Roteador(); d = R.decidir('o que é um dispositivo legal', 'geral', 'publico')
 t('P1 os cinco passos aparecem em ordem no registro da decisão', [p['passo'] for p in d['passos']] == [1, 2, 3, 4, 5])
-t('P2 dado público, tudo no ar: escolhe o modelo local e deixa a nuvem como reserva', d['escolhido'] == 'slm-local' and d['reserva'] == ['nuvem-gemini'])
-t('P3 dado público, modelo local fora do ar: escolhe a nuvem', R.decidir('x', 'geral', 'publico', {'slm-local': False})['escolhido'] == 'nuvem-gemini')
-t('P4 dado restrito, modelo local fora do ar: sem rota, nunca a nuvem', R.decidir('x', 'geral', 'restrito', {'slm-local': False})['sem_rota'])
+dx = R.decidir('x', 'extracao', 'publico')
+t('P2 dado público em extração, tudo no ar: escolhe o modelo local e deixa a nuvem como reserva', dx['escolhido'] == 'slm-local' and dx['reserva'] == ['nuvem-gemini'])
+t('P3 dado público em extração, modelo local fora do ar: escolhe a nuvem', R.decidir('x', 'extracao', 'publico', {'slm-local': False})['escolhido'] == 'nuvem-gemini')
+t('P4 dado restrito, modelo local fora do ar: sem rota, nunca a nuvem', R.decidir('x', 'extracao', 'restrito', {'slm-local': False})['sem_rota'] and R.decidir('x', 'extracao', 'restrito', {'slm-local': False})['motivo_sem_rota'] == 'disponibilidade')
 t('P5 tarefa médica vai só ao modelo de domínio local, mesmo com dado público', R.decidir('x', 'medico_sintetico', 'publico')['escolhido'] == 'dominio-medico-local' and R.decidir('x', 'medico_sintetico', 'publico')['reserva'] == [])
-t('P6 a qualidade não medida aparece no registro, sem inventar número', R.decidir('x', 'geral', 'publico')['passos'][2]['qualidade']['slm-local'] == 'nao_medida')
+t('P6 a qualidade não medida aparece no registro, sem inventar número', R.decidir('x', 'medico_sintetico', 'publico')['passos'][2]['qualidade']['dominio-medico-local'] == 'nao_medida')
 t('P7 a política proíbe fallback pago e não continua local após parada', R.p['fallback_pago'] == 'proibido' and R.p['continuar_local_apos_parada'] is False)
+# Qualidade medida (bateria real de 19 dez 2026) e mínimo da tarefa geral
+dg = R.decidir('x', 'geral', 'publico')
+t('Q1 dado público em tarefa geral: o local (0,50) fica abaixo do mínimo de 0,8 e a nuvem (1,00) é escolhida', dg['escolhido'] == 'nuvem-gemini' and dg['reserva'] == [] and dg['passos'][2]['qualidade']['slm-local'] == 0.5)
+dr = R.decidir('x', 'geral', 'restrito')
+t('Q2 dado restrito em tarefa geral: SEM ROTA por qualidade, e a nuvem não é usada (soberania acima da qualidade)', dr['sem_rota'] and dr['motivo_sem_rota'] == 'qualidade' and dr['escolhido'] is None)
+t('Q3 dado pessoal em extração: o local atende (qualidade 1,00)', R.decidir('contribuinte %s' % CPF_OK, 'extracao')['escolhido'] == 'slm-local')
+t('Q4 todo número de qualidade da política traz data e tamanho da amostra', all(m['medicao']['data'] and all(k in m['medicao']['amostra'] for k in m['qualidade']) for m in R.p['modelos'] if m['qualidade']))
+t('Q5 o mínimo da tarefa geral é 0,8 e a decisão registra data, justificativa e consequência', R.p['qualidade_minima']['geral'] == 0.8 and all(k in R.p['qualidade_minima_decisao'] for k in ('data', 'justificativa', 'consequencia')))
+t('Q6 sem rota por custódia: dado pessoal em tarefa que só a nuvem faz não existe, e o motivo aparece quando a lista esvazia no passo 2', Roteador({**R.p, 'modelos': [m for m in R.p['modelos'] if m['onde'] == 'nuvem_contratada']}).decidir('x', 'geral', 'pessoal')['motivo_sem_rota'] == 'custodia')
 # Propriedade: dado restrito ou pessoal nunca chega à nuvem contratada, em todas as combinações
 def violacoes(roteador):
     ids = [m['id'] for m in roteador.p['modelos']]; v = 0; total = 0
@@ -55,12 +65,12 @@ os.environ['GEMINI_API_KEY'] = 'chave-de-teste-nao-real'
 with ServidorFalso('local') as loc, ServidorFalso('nuvem') as nuv:
     urls = {'slm-local': loc.url, 'dominio-medico-local': loc.url, 'nuvem-gemini': nuv.url}
     E = Executor(urls=urls)
-    r = E.executar('o que é um dispositivo legal', 'geral', 'publico')
+    r = E.executar('o que é um dispositivo legal', 'extracao', 'publico')
     t('E1 dado público é atendido pelo modelo local e a nuvem não recebe nada', r['modelo_usado'] == 'slm-local' and len(loc.recebidos) == 1 and len(nuv.recebidos) == 0)
     t('E2 o uso de tokens e a latência são registrados', r['uso']['total_tokens'] > 0 and r['latencia_ms'] >= 0)
-    loc.modo = 'fora'; r = E.executar('consulta pública', 'geral', 'publico')
+    loc.modo = 'fora'; r = E.executar('consulta pública', 'extracao', 'publico')
     t('E3 modelo local fora do ar, dado público: a reserva na nuvem atende', r['modelo_usado'] == 'nuvem-gemini' and len(nuv.recebidos) == 1 and r['tentativas'][0]['resultado'] == 'falha')
-    antes = len(nuv.recebidos); r = E.executar('contribuinte %s' % CPF_OK, 'geral', 'publico')
+    antes = len(nuv.recebidos); r = E.executar('contribuinte %s' % CPF_OK, 'extracao', 'publico')
     t('E4 modelo local fora do ar, dado pessoal: nenhuma resposta e a nuvem não recebe nada', r['resposta'] is None and len(nuv.recebidos) == antes)
     vazou = [x for x in nuv.recebidos if CPF_OK in json.dumps(x['corpo'])]
     t('E5 nenhum pedido recebido pela nuvem contém o CPF', not vazou)
@@ -103,25 +113,25 @@ t('M3 a chave nunca entra no mapa de restauração', all(CHAVE_TESTE not in v fo
 t('M4 texto sem dado pessoal passa idêntico e com mapa vazio', mascarar('texto comum') == ('texto comum', {}))
 with ServidorFalso('mask') as ms:
     Em = Executor(urls={'slm-local': ms.url}, mascarar_envio=True)
-    r = Em.executar('contribuinte %s consultou' % CPF_OK, 'geral', 'pessoal')
+    r = Em.executar('contribuinte %s consultou' % CPF_OK, 'extracao', 'pessoal')
     t('M5 com mascaramento, o modelo local recebe o marcador e não o CPF, e a classe segue pessoal', r['decisao']['classe'] == 'pessoal' and CPF_OK not in json.dumps(ms.recebidos[0]['corpo']) and '[CPF_1]' in json.dumps(ms.recebidos[0]['corpo']))
 # Caches
 with ServidorFalso('cx') as cx:
     Ec = Executor(urls={'slm-local': cx.url}, cache=CacheExato())
-    Ec.executar('o que  é um   dispositivo legal', 'geral', 'publico'); r2 = Ec.executar('o que é um dispositivo legal', 'geral', 'publico')
+    Ec.executar('o que  é um   dispositivo legal', 'extracao', 'publico'); r2 = Ec.executar('o que é um dispositivo legal', 'extracao', 'publico')
     t('K1 cache exato: o mesmo texto, com espaços normalizados, não chama o modelo de novo', r2.get('do_cache') is True and len(cx.recebidos) == 1)
-    Ec.executar('contribuinte %s' % CPF_OK, 'geral', 'pessoal'); Ec.executar('contribuinte %s' % CPF_OK, 'geral', 'pessoal')
+    Ec.executar('contribuinte %s' % CPF_OK, 'extracao', 'pessoal'); Ec.executar('contribuinte %s' % CPF_OK, 'extracao', 'pessoal')
     t('K2 dado pessoal nunca é guardado em cache', len(cx.recebidos) == 3 and len(Ec.cache.itens) == 1)
     Es = Executor(urls={'slm-local': cx.url}, cache=CacheSimilaridade(limiar=0.9)); cx.recebidos.clear()
-    Es.executar('qual é a definição de dispositivo legal no livro', 'geral', 'publico'); rs = Es.executar('qual é a definição de dispositivo legal no livro?', 'geral', 'publico')
+    Es.executar('qual é a definição de dispositivo legal no livro', 'extracao', 'publico'); rs = Es.executar('qual é a definição de dispositivo legal no livro?', 'extracao', 'publico')
     t('K3 cache por similaridade (experimental): pergunta quase igual e pública acerta o cache', rs.get('do_cache') is True and len(cx.recebidos) == 1)
-    Es.executar('qual é a definição de dispositivo legal no livro', 'geral', 'restrito'); Es.executar('qual é a definição de dispositivo legal no livro?', 'geral', 'restrito')
+    Es.executar('qual é a definição de dispositivo legal no livro', 'extracao', 'restrito'); Es.executar('qual é a definição de dispositivo legal no livro?', 'extracao', 'restrito')
     t('K4 cache por similaridade não vale para dado restrito', len(cx.recebidos) == 3)
 # Registro encadeado
 with ServidorFalso('lg') as lg:
     arq = os.path.join(tempfile.mkdtemp(), 'registro.jsonl'); reg = RegistroEncadeado(arq)
     El = Executor(urls={'slm-local': lg.url}, registro=reg)
-    El.executar('consulta pública sobre dispositivo', 'geral', 'publico'); El.executar('contribuinte %s' % CPF_OK, 'geral', 'pessoal'); El.executar('consulta restrita interna', 'geral', 'restrito')
+    El.executar('consulta pública sobre dispositivo', 'extracao', 'publico'); El.executar('contribuinte %s' % CPF_OK, 'extracao', 'pessoal'); El.executar('consulta restrita interna', 'extracao', 'restrito')
     t('L1 a cadeia de hash do registro é íntegra', reg.verificar() == (True, None) and len(reg.itens) == 3)
     adulterado = json.loads(json.dumps(reg.itens)); adulterado[1]['evento']['classe'] = 'publico'
     t('L2 alterar um evento quebra a cadeia no evento alterado', verificar_cadeia(adulterado) == (False, 2))

@@ -26,8 +26,9 @@ O motor usa `olb.ttl`, `vocab.ttl` e `shapes.ttl` exatamente como publicados. Ao
 | `regras.py` | Motor de regras: execução antecipada (offline) e consulta online. |
 | `motor.py` | Busca de seis saltos, citador, precedentes, fila de revisão com cadeia de hashes e painel. |
 | `api.py` | API HTTP (Flask) e servidor da interface. |
-| `static/index.html` | Interface em JavaScript puro, seis abas. |
+| `static/index.html` | Interface em JavaScript puro, sete abas (a sétima, Roteador, é da v2.3.0). |
 | `adaptador.js` | As rotas da API em JavaScript, para a demonstração sem servidor. |
+| `roteador/`, `testar_roteador.py`, `bateria_real.py` | Roteador de modelos (v2.3.0, em desenvolvimento), seus testes e a bateria real. Só biblioteca padrão. |
 | `exportar_demo.py` | Gera `../docs/demo/` e `../docs/grafo-projetado.ttl`. |
 | `testar.py`, `validar.py`, `testar_demo.py`, `testes/` | Testes, validação SHACL e paridade entre o JavaScript e o Python. |
 | `gramatica/` | A gramática de referência usada na ingestão. |

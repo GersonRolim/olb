@@ -38,5 +38,7 @@ class Roteador:
         passos.append({'passo': 4, 'nome': 'custo e latência', 'ordem': [m['id'] for m in c4]})
         c5 = [m for m in c4 if saude.get(m['id'], True)]
         passos.append({'passo': 5, 'nome': 'disponibilidade e reserva', 'fora_do_ar': [m['id'] for m in c4 if not saude.get(m['id'], True)], 'ordem_final': [m['id'] for m in c5]})
+        # Quando não há rota, o motivo diz em que passo a lista esvaziou: custódia (nenhum modelo permitido faz a tarefa), qualidade ou disponibilidade.
+        motivo = None if c5 else ('custodia' if not c2t else ('qualidade' if not c3 else 'disponibilidade'))
         return {'classe': classe, 'tarefa': tarefa, 'escolhido': c5[0]['id'] if c5 else None, 'reserva': [m['id'] for m in c5[1:]],
-                'sem_rota': not c5, 'passos': passos}
+                'sem_rota': not c5, 'motivo_sem_rota': motivo, 'passos': passos}

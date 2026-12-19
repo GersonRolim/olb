@@ -91,7 +91,7 @@ def principal(argv=None):
             if parou: print('  PAROU por cota. Nada foi repetido nem trocado de provedor.')
     if a.roteador and 'local' in rel['etapas']:
         print('Etapa 6: roteador de ponta a ponta, com modelos reais (política de teste com as qualidades medidas nesta rodada)')
-        pol6 = copy.deepcopy(pol); medidas = {'slm-local': rel['etapas']['local']['resumo']}
+        pol6 = copy.deepcopy(pol); pol6['qualidade_minima']['geral'] = 0.0; medidas = {'slm-local': rel['etapas']['local']['resumo']}
         if 'nuvem' in rel['etapas']: medidas['nuvem-gemini'] = rel['etapas']['nuvem']['resumo']
         for mod in pol6['modelos']:
             for tarefa, r_ in medidas.get(mod['id'], {}).items():
