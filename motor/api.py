@@ -41,7 +41,7 @@ def criar_app(motor=None):
         try: r = M.decidir(j.get('relacao_id', ''), j.get('autor', ''), j.get('cargo', ''), j.get('justificativa', ''), j.get('resultado', ''))
         except ValueError as e: return jsonify(erro=str(e)), 422
         return jsonify(r)
-    # ---- Roteador de modelos (v2.3.0, em desenvolvimento). A decisão é sempre disponível. A execução real só com OLB_ROTEADOR_REAL=1.
+    # ---- Roteador de modelos (v2.3.0). A decisão é sempre disponível. A execução real só com OLB_ROTEADOR_REAL=1.
     ROT = Roteador(); REG = RegistroEncadeado(); CACHE = CacheExato()
     def real_habilitado(): return os.environ.get('OLB_ROTEADOR_REAL') == '1'
     @app.get('/api/roteador/politica')

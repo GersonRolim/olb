@@ -1,4 +1,4 @@
-# Roteador de modelos da OLB v2.3.0 (em desenvolvimento) · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
+# Roteador de modelos da OLB v2.3.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 # Caso sintético. Testes do roteador: sem rede externa e sem modelo. Servidores de teste locais fazem o papel do modelo local e da nuvem.
 import os, sys, itertools, json
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)

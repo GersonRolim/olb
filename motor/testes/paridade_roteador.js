@@ -1,4 +1,4 @@
-// Roteador da OLB v2.3.0 (em desenvolvimento) · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
+// Roteador da OLB v2.3.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 // Paridade: a decisão do roteador em JavaScript (aba Roteador no navegador) deve ser igual à do Python, em todas as combinações geradas.
 const fs = require('fs'), path = require('path');
 const R = require(path.join(__dirname, '..', 'roteador', 'roteador.js'));

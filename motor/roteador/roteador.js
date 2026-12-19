@@ -1,4 +1,4 @@
-// Roteador de modelos da OLB v2.3.0 (em desenvolvimento) · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
+// Roteador de modelos da OLB v2.3.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 // Porta em JavaScript da decisão do roteador (classe do dado e os cinco passos), para a aba Roteador da demonstração no navegador.
 // Só DECIDE. O navegador não chama modelo nenhum. Caso sintético. Sem expressão regular. Deve responder como o Python (teste de paridade).
 (function (raiz) {
