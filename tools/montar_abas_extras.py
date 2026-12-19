@@ -1,4 +1,4 @@
-# OLB v2.2.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
+# OLB v2.3.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 """Acrescenta à demonstração no navegador as abas Consultas, Catálogo de regras e Órgãos emissores.
 
 Tudo é calculado na montagem, a partir dos arquivos do pacote: consultas SPARQL rodadas sobre a ABox, as 93 regras de

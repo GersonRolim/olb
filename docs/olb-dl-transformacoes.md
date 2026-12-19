@@ -2,8 +2,8 @@
 
 Documento GERADO por `tools/gerar_projecao_dl.py`. Não edite à mão.
 
-- Ontologia de origem: `https://w3id.org/olb` (arquivo `docs/olb.ttl`), versão 2.2.0, SHA-256 `6b7d032f17418e3d9a1e9a5202da8c7329bf1780987ac2ae3db84a8ad89669a3`.
-- Projeção: `https://w3id.org/olb/dl` (arquivo `docs/olb-dl.ttl`), versão 2.2.0.
+- Ontologia de origem: `https://w3id.org/olb` (arquivo `docs/olb.ttl`), versão 2.3.0, SHA-256 `d309670f0ae5ba9f67da8d3244383206b831913b862ca9986facf7d4281955f3`.
+- Projeção: `https://w3id.org/olb/dl` (arquivo `docs/olb-dl.ttl`), versão 2.3.0.
 - Importações da projeção: `https://w3id.org/olb/vocab` e `https://w3id.org/olb/externos`.
 
 ## Transformação T1: remoção de axiomas de imagem para tipos fora do mapa de tipos de dados da OWL 2

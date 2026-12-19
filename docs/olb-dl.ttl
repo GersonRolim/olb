@@ -1,5 +1,5 @@
-# OLB · Projeção OWL 2 DL · v2.2.0 · GERADO AUTOMATICAMENTE por tools/gerar_projecao_dl.py. Não edite à mão.
-# Origem: docs/olb.ttl (SHA-256 6b7d032f17418e3d9a1e9a5202da8c7329bf1780987ac2ae3db84a8ad89669a3). Transformação única: remoção dos axiomas rdfs:range para xsd:date (15). Veja docs/olb-dl-transformacoes.md.
+# OLB · Projeção OWL 2 DL · v2.3.0 · GERADO AUTOMATICAMENTE por tools/gerar_projecao_dl.py. Não edite à mão.
+# Origem: docs/olb.ttl (SHA-256 d309670f0ae5ba9f67da8d3244383206b831913b862ca9986facf7d4281955f3). Transformação única: remoção dos axiomas rdfs:range para xsd:date (15). Veja docs/olb-dl-transformacoes.md.
 # Escopo: o perfil OWL 2 DL vale para esta projeção e para o fechamento de suas importações (vocab.ttl e olb-externos.ttl). As ABoxes não estão no escopo (usam xsd:date).
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -799,12 +799,12 @@ olb:vinculadoA a owl:ObjectProperty ;
     dcterms:creator "Gerson Rolim",
         "Sueli Rolim" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-12-17"^^xsd:date ;
+    dcterms:modified "2026-12-19"^^xsd:date ;
     dcterms:source <https://w3id.org/olb> ;
-    rdfs:comment "Projeção gerada automaticamente da ontologia canônica (https://w3id.org/olb, versão 2.2.0, SHA-256 6b7d032f17418e3d9a1e9a5202da8c7329bf1780987ac2ae3db84a8ad89669a3). Remove 15 axiomas de imagem de propriedades de dados cujo tipo de dado (xsd:date) não consta do mapa de tipos de dados da OWL 2. Todo o resto é idêntico à canônica. A conformidade OWL 2 DL vale para esta projeção e seu fechamento de importações, e não para todos os módulos da OLB (as ABoxes usam xsd:date). Detalhes e consequências inferenciais: docs/olb-dl-transformacoes.md."@pt ;
+    rdfs:comment "Projeção gerada automaticamente da ontologia canônica (https://w3id.org/olb, versão 2.3.0, SHA-256 d309670f0ae5ba9f67da8d3244383206b831913b862ca9986facf7d4281955f3). Remove 15 axiomas de imagem de propriedades de dados cujo tipo de dado (xsd:date) não consta do mapa de tipos de dados da OWL 2. Todo o resto é idêntico à canônica. A conformidade OWL 2 DL vale para esta projeção e seu fechamento de importações, e não para todos os módulos da OLB (as ABoxes usam xsd:date). Detalhes e consequências inferenciais: docs/olb-dl-transformacoes.md."@pt ;
     owl:imports <https://w3id.org/olb/externos>,
         <https://w3id.org/olb/vocab> ;
-    owl:versionInfo "2.2.0" .
+    owl:versionInfo "2.3.0" .
 
 olb:AtoEfeitoConcreto a owl:Class ;
     rdfs:label "Ato de efeito concreto"@pt ;

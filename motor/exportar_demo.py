@@ -24,7 +24,7 @@ def tabela(M, nome):
     return [dict(r) for r in M.bd.db.execute('SELECT * FROM %s ORDER BY rowid' % nome)]
 
 def dados(M):
-    d = {'versao_pacote': '2.2.0', 'aviso': mot.AVISO, 'data_padrao': '2024-01-10',
+    d = {'versao_pacote': '2.3.0', 'aviso': mot.AVISO, 'data_padrao': '2024-01-10',
          'tabelas': {n: tabela(M, n) for n in ('norma', 'dispositivo', 'versao', 'relacao', 'decisao_judicial', 'decisao_humana', 'ingest_log')}}
     vet = {}
     for vid, linha in zip(M.ids, M.M):

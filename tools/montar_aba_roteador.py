@@ -1,4 +1,4 @@
-# OLB v2.3.0 (em desenvolvimento) · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
+# OLB v2.3.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 """Acrescenta a aba "Roteador" à interface do motor (motor/static/index.html) e à demonstração no navegador (docs/demo).
 
 No servidor (python3 motor/api.py) a aba chama as rotas /api/roteador/*, que usam o roteador em Python.
@@ -42,7 +42,7 @@ def esperado(P):
 
 BOTAO = ' <button role="tab" aria-selected="false" data-aba="roteador">Roteador</button>\n'
 SECAO = '''<section id="roteador" hidden>
- <div class="cartao" style="margin-bottom:12px"><b>Roteador de modelos (OLB 2.3.0, em desenvolvimento).</b> Decide para qual modelo um pedido pode ir, em cinco passos ordenados:
+ <div class="cartao" style="margin-bottom:12px"><b>Roteador de modelos (OLB 2.3.0).</b> Decide para qual modelo um pedido pode ir, em cinco passos ordenados:
   classe do dado, custódia e exigências legais, qualidade medida, custo e latência, disponibilidade. Os passos 1 e 2 são restrição e nunca cedem a custo, qualidade ou disponibilidade.
   <div class="meta" id="rtModo"></div></div>
  <div class="linha">

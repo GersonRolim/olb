@@ -10,9 +10,9 @@ Artefatos da Ontologia da Legislação Brasileira (OLB). Identificadores persist
 - Em detalhe: CC BY 4.0 para o que os autores escreveram (`olb.ttl`, `vocab.ttl`, `shapes.ttl`, `caso`, `grafo-projetado`, `comunidades`, `decisoes-judiciais`, `testes-negativos`, `ht`, `correspondencia-lexml-olb`, `lexjson-exemplo` e os exemplos sintéticos de `lexjson/exemplos/`), CC0 1.0 para os fatos sobre atos oficiais (`cf`, `mh`, `pr`, `hi`) e Apache 2.0 para o código. Ver `LICENSE.md` e `NOTICE`.
 - Contato: Gerson Rolim.
 
-## Versão 2.3.0 (em preparação, 19 de dezembro de 2026)
+## Versão 2.3.0 (19 de dezembro de 2026)
 
-Acrescenta o roteador de modelos de referência, que decide para qual modelo de inteligência artificial um pedido pode ir. A ontologia, o catálogo e as 93 regras SHACL não mudam. Este texto descreve o que já existe na branch de desenvolvimento. A versão só é publicada, com tag, Release e DOI, por decisão dos autores.
+Acrescenta o roteador de modelos de referência, que decide para qual modelo de inteligência artificial um pedido pode ir. A ontologia, o catálogo e as 93 regras SHACL não mudam.
 
 - `motor/roteador/`: classe do dado (público, restrito ou pessoal), custódia e exigências legais, qualidade medida, custo e latência, disponibilidade e reserva, nessa ordem. Os dois primeiros passos são restrição. Sem expressão regular, só biblioteca padrão do Python.
 - Política em `motor/roteador/politica.json`: falha fechada (sem declaração, o dado é restrito), sem fallback pago, parada em erro 429 sem repetir e sem trocar de provedor. Traz as qualidades medidas na bateria real de 19 dez 2026, com data e tamanho da amostra, e o mínimo da tarefa geral (0,8), com sua justificativa e consequência.

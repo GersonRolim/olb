@@ -1,5 +1,5 @@
 # Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
-"""Testes de pacote da OLB 2.2.0: sintaxe de todos os arquivos Turtle, resolução local das importações pelo catálogo XML, completude das declarações
+"""Testes de pacote da OLB 2.3.0: sintaxe de todos os arquivos Turtle, resolução local das importações pelo catálogo XML, completude das declarações
 externas, regressão da correção do art. 50 (AUD-07) e preservação da temporalidade jurídica. Sem expressão regular. Uso: python3 tools/testar_pacote.py"""
 import os, sys, xml.etree.ElementTree as ET
 from rdflib import Graph, URIRef, Literal, Namespace, RDF, OWL, XSD
