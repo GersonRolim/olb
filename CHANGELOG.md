@@ -4,7 +4,7 @@ O formato segue a ordem cronológica inversa. Cada versão tem DOI próprio no Z
 
 ## 2.3.0 (em preparação, 19 de dezembro de 2026)
 
-Acrescenta o roteador de modelos de referência. Funcionalidade nova retrocompatível, numeração a confirmar pelos autores na publicação. DOI: a atribuir pelo Zenodo.
+Acrescenta o roteador de modelos de referência. Funcionalidade nova retrocompatível. DOI: a atribuir pelo Zenodo.
 
 - Acrescentado: `motor/roteador/` (classe do dado, cinco passos ordenados, adaptadores Ollama e Gemini, máscara, caches exato e por similaridade, registro encadeado por hash, política versionada, porta em JavaScript `roteador.js`).
 - Acrescentado: qualidades medidas na política, com data e amostra, e mínimo de 0,8 para a tarefa geral. Efeito: dado restrito ou pessoal em tarefa geral fica sem rota por qualidade, e a nuvem não é usada.
