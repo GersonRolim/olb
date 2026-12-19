@@ -1,11 +1,18 @@
 # Registro encadeado por hash: cada evento guarda o hash do anterior. Alterar ou apagar um evento quebra a cadeia.
-# O registro guarda o hash do texto, nunca o texto. Sem expressão regular.
+# O registro guarda o hash e o tamanho do texto. Para dado público, o executor acrescenta um trecho de até 80 caracteres. Sem expressão regular.
+# Se o arquivo já existe, a cadeia continua a partir do último evento gravado, depois de verificada. Cadeia quebrada no arquivo: erro, nada é anexado.
 import hashlib, json
 ZERO = '0' * 64
 def _hash(anterior, evento): return hashlib.sha256((anterior + json.dumps(evento, sort_keys=True, ensure_ascii=False)).encode('utf-8')).hexdigest()
 class RegistroEncadeado:
     def __init__(self, caminho=None):
         self.itens = []; self.caminho = caminho
+        if caminho:
+            try: existentes = ler_arquivo(caminho)
+            except FileNotFoundError: existentes = []
+            ok, onde = verificar_cadeia(existentes)
+            if not ok: raise ValueError('registro %s com cadeia quebrada no evento %s: nada será anexado' % (caminho, onde))
+            self.itens = existentes
     def anexar(self, evento):
         anterior = self.itens[-1]['hash'] if self.itens else ZERO
         item = {'seq': len(self.itens) + 1, 'anterior': anterior, 'evento': evento, 'hash': _hash(anterior, evento)}

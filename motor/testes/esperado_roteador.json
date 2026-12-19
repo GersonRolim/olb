@@ -1,11 +1,11 @@
 {
- "versao_politica": "2.3.0-dev.2",
+ "versao_politica": "2.3.0",
  "variantes": [
   {
    "nome": "real",
    "politica": {
-    "versao_politica": "2.3.0-dev.2",
-    "observacao": "Qualidades medidas na bateria real de 19 dez 2026 (docs/bateria-real-2026-12-19/), com amostra pequena e critério simples de palavras esperadas. Preço continua vazio até Gerson datar a tabela. A tarefa medico_sintetico segue sem medida de qualidade.",
+    "versao_politica": "2.3.0",
+    "observacao": "Qualidades medidas na bateria real de 19 dez 2026, commit debe5b8 (docs/bateria-real-2026-12-19-debe5b8/), com amostra pequena e critério simples de palavras esperadas. A rodada anterior, no commit 6d2c313, está em docs/bateria-real-2026-12-19/. Preço continua vazio até Gerson datar a tabela. A tarefa medico_sintetico segue sem medida de qualidade.",
     "padrao_sem_declaracao": "restrito",
     "regras_de_custodia": {
      "publico": [
@@ -43,22 +43,23 @@
        "resumo"
       ],
       "qualidade": {
-       "geral": 0.5,
+       "geral": 0.167,
        "extracao": 1.0,
        "resumo": 1.0
       },
       "preco_mil_tokens": null,
       "medicao": {
        "data": "2026-12-19",
-       "fonte": "docs/bateria-real-2026-12-19/bateria_real_completa.json",
+       "fonte": "docs/bateria-real-2026-12-19-debe5b8/bateria_real_completa.json",
        "criterio": "fração das respostas que contêm as palavras esperadas",
-       "ambiente": "Mac de Gerson Rolim, Ollama local; Gemini na faixa gratuita do AI Studio",
+       "ambiente": "MacBook Pro 14, Apple M5 Pro, 24 GB, macOS 27.2.1, zsh, Python 3.14.5, Ollama 0.40.24; Gemini 3.5 Flash Lite na faixa gratuita do AI Studio",
        "amostra": {
         "geral": 6,
         "extracao": 6,
         "resumo": 3
        },
-       "observacao": "Geral oscilou entre 0,33 e 0,50 nas rodadas por causa do critério fraco da primeira pergunta. A pergunta sobre o CNSP foi errada (resposta SUSEP) em todas as tentativas."
+       "observacao": "Na tarefa geral, a taxa variou de 0,167 a 0,50 nas rodadas de 19 dez 2026, por causa do critério fraco da primeira pergunta (exige a palavra artigo). A pergunta sobre o CNSP foi respondida SUSEP em todas as tentativas de todas as rodadas.",
+       "commit": "debe5b86489496a4592c710aa947bfb0c96b651b"
       }
      },
      {
@@ -107,15 +108,16 @@
       },
       "medicao": {
        "data": "2026-12-19",
-       "fonte": "docs/bateria-real-2026-12-19/bateria_real_completa.json",
+       "fonte": "docs/bateria-real-2026-12-19-debe5b8/bateria_real_completa.json",
        "criterio": "fração das respostas que contêm as palavras esperadas",
-       "ambiente": "Mac de Gerson Rolim, Ollama local; Gemini na faixa gratuita do AI Studio",
+       "ambiente": "MacBook Pro 14, Apple M5 Pro, 24 GB, macOS 27.2.1, zsh, Python 3.14.5, Ollama 0.40.24; Gemini 3.5 Flash Lite na faixa gratuita do AI Studio",
        "amostra": {
         "geral": 4,
         "extracao": 4,
         "resumo": 2
        },
-       "observacao": "Latência variou entre rodadas (resumo: 4,07 s e 0,76 s)."
+       "observacao": "Medianas desta rodada: geral 916 ms, extração 679 ms, resumo 895 ms. A latência variou entre as rodadas do dia.",
+       "commit": "debe5b86489496a4592c710aa947bfb0c96b651b"
       }
      }
     ],
@@ -182,7 +184,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -247,7 +249,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -312,7 +314,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -378,7 +380,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -443,7 +445,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -511,7 +513,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -586,7 +588,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -661,7 +663,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -737,7 +739,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -812,7 +814,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -880,7 +882,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -945,7 +947,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -1010,7 +1012,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -1076,7 +1078,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -1141,7 +1143,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -1204,7 +1206,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -1269,7 +1271,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -1334,7 +1336,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -1400,7 +1402,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -1465,7 +1467,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -1528,7 +1530,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -1593,7 +1595,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -1658,7 +1660,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -1724,7 +1726,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -1789,7 +1791,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -8786,7 +8788,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -8853,7 +8855,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -8920,7 +8922,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -8988,7 +8990,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -9055,7 +9057,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -9120,7 +9122,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -9187,7 +9189,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -9254,7 +9256,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -9322,7 +9324,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -9389,7 +9391,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -9454,7 +9456,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -9521,7 +9523,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -9588,7 +9590,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -9656,7 +9658,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -9723,7 +9725,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -9788,7 +9790,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -9855,7 +9857,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -9922,7 +9924,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -9990,7 +9992,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -10057,7 +10059,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -10122,7 +10124,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -10189,7 +10191,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -10256,7 +10258,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -10324,7 +10326,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -10391,7 +10393,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -17484,7 +17486,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -17549,7 +17551,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -17614,7 +17616,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -17680,7 +17682,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -17745,7 +17747,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -17813,7 +17815,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -17888,7 +17890,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -17963,7 +17965,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -18039,7 +18041,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -18114,7 +18116,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -18182,7 +18184,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -18247,7 +18249,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -18312,7 +18314,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -18378,7 +18380,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -18443,7 +18445,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -18506,7 +18508,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -18571,7 +18573,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -18636,7 +18638,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -18702,7 +18704,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -18767,7 +18769,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -18830,7 +18832,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -18895,7 +18897,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -18960,7 +18962,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -19026,7 +19028,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -19091,7 +19093,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -26088,7 +26090,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -26155,7 +26157,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -26222,7 +26224,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -26290,7 +26292,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -26357,7 +26359,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -26422,7 +26424,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -26489,7 +26491,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -26556,7 +26558,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -26624,7 +26626,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -26691,7 +26693,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -26756,7 +26758,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -26823,7 +26825,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -26890,7 +26892,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -26958,7 +26960,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -27025,7 +27027,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -27090,7 +27092,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -27157,7 +27159,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -27224,7 +27226,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -27292,7 +27294,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -27359,7 +27361,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -27424,7 +27426,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -27491,7 +27493,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -27558,7 +27560,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -27626,7 +27628,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -27693,7 +27695,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -34788,7 +34790,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -34855,7 +34857,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -34922,7 +34924,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -34990,7 +34992,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -35057,7 +35059,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -35122,7 +35124,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -35189,7 +35191,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -35256,7 +35258,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -35324,7 +35326,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -35391,7 +35393,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -35456,7 +35458,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -35523,7 +35525,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -35590,7 +35592,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -35658,7 +35660,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -35725,7 +35727,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -35790,7 +35792,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -35857,7 +35859,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -35924,7 +35926,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -35992,7 +35994,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -36059,7 +36061,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -36124,7 +36126,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -36191,7 +36193,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -36258,7 +36260,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -36326,7 +36328,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -36393,7 +36395,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -43486,7 +43488,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -43551,7 +43553,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -43616,7 +43618,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -43682,7 +43684,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -43747,7 +43749,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -43815,7 +43817,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -43890,7 +43892,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -43965,7 +43967,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -44041,7 +44043,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -44116,7 +44118,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -44184,7 +44186,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -44249,7 +44251,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -44314,7 +44316,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -44380,7 +44382,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -44445,7 +44447,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -44508,7 +44510,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -44573,7 +44575,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -44638,7 +44640,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -44704,7 +44706,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -44769,7 +44771,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -44832,7 +44834,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -44897,7 +44899,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -44962,7 +44964,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -45028,7 +45030,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -45093,7 +45095,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -52088,7 +52090,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -52153,7 +52155,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -52218,7 +52220,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -52284,7 +52286,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -52349,7 +52351,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -52417,7 +52419,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -52492,7 +52494,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -52567,7 +52569,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -52643,7 +52645,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -52718,7 +52720,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -52786,7 +52788,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -52851,7 +52853,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -52916,7 +52918,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -52982,7 +52984,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -53047,7 +53049,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -53110,7 +53112,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -53175,7 +53177,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -53240,7 +53242,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -53306,7 +53308,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -53371,7 +53373,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -53434,7 +53436,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -53499,7 +53501,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -53564,7 +53566,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -53630,7 +53632,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -53695,7 +53697,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -60690,7 +60692,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -60755,7 +60757,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -60820,7 +60822,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -60886,7 +60888,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -60951,7 +60953,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -61019,7 +61021,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -61094,7 +61096,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -61169,7 +61171,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -61245,7 +61247,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -61320,7 +61322,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -61388,7 +61390,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -61453,7 +61455,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -61518,7 +61520,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -61584,7 +61586,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -61649,7 +61651,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -61712,7 +61714,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -61777,7 +61779,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -61842,7 +61844,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -61908,7 +61910,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -61973,7 +61975,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -62036,7 +62038,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -62101,7 +62103,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -62166,7 +62168,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -62232,7 +62234,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -62297,7 +62299,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -69292,7 +69294,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -69357,7 +69359,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -69422,7 +69424,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -69488,7 +69490,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -69553,7 +69555,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -69621,7 +69623,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -69696,7 +69698,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -69771,7 +69773,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -69847,7 +69849,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -69922,7 +69924,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -69990,7 +69992,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -70055,7 +70057,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -70120,7 +70122,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -70186,7 +70188,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -70251,7 +70253,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -70314,7 +70316,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -70379,7 +70381,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -70444,7 +70446,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -70510,7 +70512,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -70575,7 +70577,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -70638,7 +70640,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -70703,7 +70705,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -70768,7 +70770,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -70834,7 +70836,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -70899,7 +70901,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -77894,7 +77896,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -77959,7 +77961,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -78024,7 +78026,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -78090,7 +78092,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -78155,7 +78157,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -78223,7 +78225,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -78298,7 +78300,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -78373,7 +78375,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -78449,7 +78451,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -78524,7 +78526,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -78592,7 +78594,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -78657,7 +78659,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -78722,7 +78724,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -78788,7 +78790,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -78853,7 +78855,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -78916,7 +78918,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -78981,7 +78983,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -79046,7 +79048,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -79112,7 +79114,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -79177,7 +79179,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -79240,7 +79242,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -79305,7 +79307,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -79370,7 +79372,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -79436,7 +79438,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -79501,7 +79503,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -86455,8 +86457,8 @@
   {
    "nome": "limite_do_minimo",
    "politica": {
-    "versao_politica": "2.3.0-dev.2",
-    "observacao": "Qualidades medidas na bateria real de 19 dez 2026 (docs/bateria-real-2026-12-19/), com amostra pequena e critério simples de palavras esperadas. Preço continua vazio até Gerson datar a tabela. A tarefa medico_sintetico segue sem medida de qualidade.",
+    "versao_politica": "2.3.0",
+    "observacao": "Qualidades medidas na bateria real de 19 dez 2026, commit debe5b8 (docs/bateria-real-2026-12-19-debe5b8/), com amostra pequena e critério simples de palavras esperadas. A rodada anterior, no commit 6d2c313, está em docs/bateria-real-2026-12-19/. Preço continua vazio até Gerson datar a tabela. A tarefa medico_sintetico segue sem medida de qualidade.",
     "padrao_sem_declaracao": "restrito",
     "regras_de_custodia": {
      "publico": [
@@ -86501,15 +86503,16 @@
       "preco_mil_tokens": null,
       "medicao": {
        "data": "2026-12-19",
-       "fonte": "docs/bateria-real-2026-12-19/bateria_real_completa.json",
+       "fonte": "docs/bateria-real-2026-12-19-debe5b8/bateria_real_completa.json",
        "criterio": "fração das respostas que contêm as palavras esperadas",
-       "ambiente": "Mac de Gerson Rolim, Ollama local; Gemini na faixa gratuita do AI Studio",
+       "ambiente": "MacBook Pro 14, Apple M5 Pro, 24 GB, macOS 27.2.1, zsh, Python 3.14.5, Ollama 0.40.24; Gemini 3.5 Flash Lite na faixa gratuita do AI Studio",
        "amostra": {
         "geral": 6,
         "extracao": 6,
         "resumo": 3
        },
-       "observacao": "Geral oscilou entre 0,33 e 0,50 nas rodadas por causa do critério fraco da primeira pergunta. A pergunta sobre o CNSP foi errada (resposta SUSEP) em todas as tentativas."
+       "observacao": "Na tarefa geral, a taxa variou de 0,167 a 0,50 nas rodadas de 19 dez 2026, por causa do critério fraco da primeira pergunta (exige a palavra artigo). A pergunta sobre o CNSP foi respondida SUSEP em todas as tentativas de todas as rodadas.",
+       "commit": "debe5b86489496a4592c710aa947bfb0c96b651b"
       }
      },
      {
@@ -86558,15 +86561,16 @@
       },
       "medicao": {
        "data": "2026-12-19",
-       "fonte": "docs/bateria-real-2026-12-19/bateria_real_completa.json",
+       "fonte": "docs/bateria-real-2026-12-19-debe5b8/bateria_real_completa.json",
        "criterio": "fração das respostas que contêm as palavras esperadas",
-       "ambiente": "Mac de Gerson Rolim, Ollama local; Gemini na faixa gratuita do AI Studio",
+       "ambiente": "MacBook Pro 14, Apple M5 Pro, 24 GB, macOS 27.2.1, zsh, Python 3.14.5, Ollama 0.40.24; Gemini 3.5 Flash Lite na faixa gratuita do AI Studio",
        "amostra": {
         "geral": 4,
         "extracao": 4,
         "resumo": 2
        },
-       "observacao": "Latência variou entre rodadas (resumo: 4,07 s e 0,76 s)."
+       "observacao": "Medianas desta rodada: geral 916 ms, extração 679 ms, resumo 895 ms. A latência variou entre as rodadas do dia.",
+       "commit": "debe5b86489496a4592c710aa947bfb0c96b651b"
       }
      }
     ],
@@ -93551,8 +93555,8 @@
   {
    "nome": "ordem_de_custo",
    "politica": {
-    "versao_politica": "2.3.0-dev.2",
-    "observacao": "Qualidades medidas na bateria real de 19 dez 2026 (docs/bateria-real-2026-12-19/), com amostra pequena e critério simples de palavras esperadas. Preço continua vazio até Gerson datar a tabela. A tarefa medico_sintetico segue sem medida de qualidade.",
+    "versao_politica": "2.3.0",
+    "observacao": "Qualidades medidas na bateria real de 19 dez 2026, commit debe5b8 (docs/bateria-real-2026-12-19-debe5b8/), com amostra pequena e critério simples de palavras esperadas. A rodada anterior, no commit 6d2c313, está em docs/bateria-real-2026-12-19/. Preço continua vazio até Gerson datar a tabela. A tarefa medico_sintetico segue sem medida de qualidade.",
     "padrao_sem_declaracao": "restrito",
     "regras_de_custodia": {
      "publico": [
@@ -93590,22 +93594,23 @@
        "resumo"
       ],
       "qualidade": {
-       "geral": 0.5,
+       "geral": 0.167,
        "extracao": 1.0,
        "resumo": 1.0
       },
       "preco_mil_tokens": null,
       "medicao": {
        "data": "2026-12-19",
-       "fonte": "docs/bateria-real-2026-12-19/bateria_real_completa.json",
+       "fonte": "docs/bateria-real-2026-12-19-debe5b8/bateria_real_completa.json",
        "criterio": "fração das respostas que contêm as palavras esperadas",
-       "ambiente": "Mac de Gerson Rolim, Ollama local; Gemini na faixa gratuita do AI Studio",
+       "ambiente": "MacBook Pro 14, Apple M5 Pro, 24 GB, macOS 27.2.1, zsh, Python 3.14.5, Ollama 0.40.24; Gemini 3.5 Flash Lite na faixa gratuita do AI Studio",
        "amostra": {
         "geral": 6,
         "extracao": 6,
         "resumo": 3
        },
-       "observacao": "Geral oscilou entre 0,33 e 0,50 nas rodadas por causa do critério fraco da primeira pergunta. A pergunta sobre o CNSP foi errada (resposta SUSEP) em todas as tentativas."
+       "observacao": "Na tarefa geral, a taxa variou de 0,167 a 0,50 nas rodadas de 19 dez 2026, por causa do critério fraco da primeira pergunta (exige a palavra artigo). A pergunta sobre o CNSP foi respondida SUSEP em todas as tentativas de todas as rodadas.",
+       "commit": "debe5b86489496a4592c710aa947bfb0c96b651b"
       }
      },
      {
@@ -93654,15 +93659,16 @@
       },
       "medicao": {
        "data": "2026-12-19",
-       "fonte": "docs/bateria-real-2026-12-19/bateria_real_completa.json",
+       "fonte": "docs/bateria-real-2026-12-19-debe5b8/bateria_real_completa.json",
        "criterio": "fração das respostas que contêm as palavras esperadas",
-       "ambiente": "Mac de Gerson Rolim, Ollama local; Gemini na faixa gratuita do AI Studio",
+       "ambiente": "MacBook Pro 14, Apple M5 Pro, 24 GB, macOS 27.2.1, zsh, Python 3.14.5, Ollama 0.40.24; Gemini 3.5 Flash Lite na faixa gratuita do AI Studio",
        "amostra": {
         "geral": 4,
         "extracao": 4,
         "resumo": 2
        },
-       "observacao": "Latência variou entre rodadas (resumo: 4,07 s e 0,76 s)."
+       "observacao": "Medianas desta rodada: geral 916 ms, extração 679 ms, resumo 895 ms. A latência variou entre as rodadas do dia.",
+       "commit": "debe5b86489496a4592c710aa947bfb0c96b651b"
       }
      },
      {
@@ -93697,15 +93703,16 @@
       },
       "medicao": {
        "data": "2026-12-19",
-       "fonte": "docs/bateria-real-2026-12-19/bateria_real_completa.json",
+       "fonte": "docs/bateria-real-2026-12-19-debe5b8/bateria_real_completa.json",
        "criterio": "fração das respostas que contêm as palavras esperadas",
-       "ambiente": "Mac de Gerson Rolim, Ollama local; Gemini na faixa gratuita do AI Studio",
+       "ambiente": "MacBook Pro 14, Apple M5 Pro, 24 GB, macOS 27.2.1, zsh, Python 3.14.5, Ollama 0.40.24; Gemini 3.5 Flash Lite na faixa gratuita do AI Studio",
        "amostra": {
         "geral": 4,
         "extracao": 4,
         "resumo": 2
        },
-       "observacao": "Latência variou entre rodadas (resumo: 4,07 s e 0,76 s)."
+       "observacao": "Medianas desta rodada: geral 916 ms, extração 679 ms, resumo 895 ms. A latência variou entre as rodadas do dia.",
+       "commit": "debe5b86489496a4592c710aa947bfb0c96b651b"
       }
      },
      {
@@ -93740,15 +93747,16 @@
       },
       "medicao": {
        "data": "2026-12-19",
-       "fonte": "docs/bateria-real-2026-12-19/bateria_real_completa.json",
+       "fonte": "docs/bateria-real-2026-12-19-debe5b8/bateria_real_completa.json",
        "criterio": "fração das respostas que contêm as palavras esperadas",
-       "ambiente": "Mac de Gerson Rolim, Ollama local; Gemini na faixa gratuita do AI Studio",
+       "ambiente": "MacBook Pro 14, Apple M5 Pro, 24 GB, macOS 27.2.1, zsh, Python 3.14.5, Ollama 0.40.24; Gemini 3.5 Flash Lite na faixa gratuita do AI Studio",
        "amostra": {
         "geral": 4,
         "extracao": 4,
         "resumo": 2
        },
-       "observacao": "Latência variou entre rodadas (resumo: 4,07 s e 0,76 s)."
+       "observacao": "Medianas desta rodada: geral 916 ms, extração 679 ms, resumo 895 ms. A latência variou entre as rodadas do dia.",
+       "commit": "debe5b86489496a4592c710aa947bfb0c96b651b"
       }
      }
     ],
@@ -93817,7 +93825,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -93884,7 +93892,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -93965,7 +93973,7 @@
          "nuvem-c"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0,
          "nuvem-b": 1.0,
          "nuvem-c": 1.0
@@ -94059,7 +94067,7 @@
          "nuvem-c"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0,
          "nuvem-b": 1.0,
          "nuvem-c": 1.0
@@ -94135,7 +94143,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -94202,7 +94210,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -94267,7 +94275,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -94334,7 +94342,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -94399,7 +94407,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -94466,7 +94474,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -97437,7 +97445,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -97506,7 +97514,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -97573,7 +97581,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -97642,7 +97650,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -97709,7 +97717,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -97778,7 +97786,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -97845,7 +97853,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -97914,7 +97922,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -97981,7 +97989,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -98050,7 +98058,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -100932,8 +100940,8 @@
   {
    "nome": "minimos_altos",
    "politica": {
-    "versao_politica": "2.3.0-dev.2",
-    "observacao": "Qualidades medidas na bateria real de 19 dez 2026 (docs/bateria-real-2026-12-19/), com amostra pequena e critério simples de palavras esperadas. Preço continua vazio até Gerson datar a tabela. A tarefa medico_sintetico segue sem medida de qualidade.",
+    "versao_politica": "2.3.0",
+    "observacao": "Qualidades medidas na bateria real de 19 dez 2026, commit debe5b8 (docs/bateria-real-2026-12-19-debe5b8/), com amostra pequena e critério simples de palavras esperadas. A rodada anterior, no commit 6d2c313, está em docs/bateria-real-2026-12-19/. Preço continua vazio até Gerson datar a tabela. A tarefa medico_sintetico segue sem medida de qualidade.",
     "padrao_sem_declaracao": "restrito",
     "regras_de_custodia": {
      "publico": [
@@ -100970,22 +100978,23 @@
        "resumo"
       ],
       "qualidade": {
-       "geral": 0.5,
+       "geral": 0.167,
        "extracao": 1.0,
        "resumo": 1.0
       },
       "preco_mil_tokens": null,
       "medicao": {
        "data": "2026-12-19",
-       "fonte": "docs/bateria-real-2026-12-19/bateria_real_completa.json",
+       "fonte": "docs/bateria-real-2026-12-19-debe5b8/bateria_real_completa.json",
        "criterio": "fração das respostas que contêm as palavras esperadas",
-       "ambiente": "Mac de Gerson Rolim, Ollama local; Gemini na faixa gratuita do AI Studio",
+       "ambiente": "MacBook Pro 14, Apple M5 Pro, 24 GB, macOS 27.2.1, zsh, Python 3.14.5, Ollama 0.40.24; Gemini 3.5 Flash Lite na faixa gratuita do AI Studio",
        "amostra": {
         "geral": 6,
         "extracao": 6,
         "resumo": 3
        },
-       "observacao": "Geral oscilou entre 0,33 e 0,50 nas rodadas por causa do critério fraco da primeira pergunta. A pergunta sobre o CNSP foi errada (resposta SUSEP) em todas as tentativas."
+       "observacao": "Na tarefa geral, a taxa variou de 0,167 a 0,50 nas rodadas de 19 dez 2026, por causa do critério fraco da primeira pergunta (exige a palavra artigo). A pergunta sobre o CNSP foi respondida SUSEP em todas as tentativas de todas as rodadas.",
+       "commit": "debe5b86489496a4592c710aa947bfb0c96b651b"
       }
      },
      {
@@ -101034,15 +101043,16 @@
       },
       "medicao": {
        "data": "2026-12-19",
-       "fonte": "docs/bateria-real-2026-12-19/bateria_real_completa.json",
+       "fonte": "docs/bateria-real-2026-12-19-debe5b8/bateria_real_completa.json",
        "criterio": "fração das respostas que contêm as palavras esperadas",
-       "ambiente": "Mac de Gerson Rolim, Ollama local; Gemini na faixa gratuita do AI Studio",
+       "ambiente": "MacBook Pro 14, Apple M5 Pro, 24 GB, macOS 27.2.1, zsh, Python 3.14.5, Ollama 0.40.24; Gemini 3.5 Flash Lite na faixa gratuita do AI Studio",
        "amostra": {
         "geral": 4,
         "extracao": 4,
         "resumo": 2
        },
-       "observacao": "Latência variou entre rodadas (resumo: 4,07 s e 0,76 s)."
+       "observacao": "Medianas desta rodada: geral 916 ms, extração 679 ms, resumo 895 ms. A latência variou entre as rodadas do dia.",
+       "commit": "debe5b86489496a4592c710aa947bfb0c96b651b"
       }
      }
     ],
@@ -101109,7 +101119,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -101174,7 +101184,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -101242,7 +101252,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -101317,7 +101327,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -101385,7 +101395,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -101450,7 +101460,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -101513,7 +101523,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -101578,7 +101588,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -101641,7 +101651,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -101706,7 +101716,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -104444,7 +104454,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -104511,7 +104521,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -104576,7 +104586,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -104643,7 +104653,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -104708,7 +104718,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -104775,7 +104785,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -104840,7 +104850,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -104907,7 +104917,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -104972,7 +104982,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -105039,7 +105049,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -107781,8 +107791,8 @@
   {
    "nome": "sem_medida_com_minimo",
    "politica": {
-    "versao_politica": "2.3.0-dev.2",
-    "observacao": "Qualidades medidas na bateria real de 19 dez 2026 (docs/bateria-real-2026-12-19/), com amostra pequena e critério simples de palavras esperadas. Preço continua vazio até Gerson datar a tabela. A tarefa medico_sintetico segue sem medida de qualidade.",
+    "versao_politica": "2.3.0",
+    "observacao": "Qualidades medidas na bateria real de 19 dez 2026, commit debe5b8 (docs/bateria-real-2026-12-19-debe5b8/), com amostra pequena e critério simples de palavras esperadas. A rodada anterior, no commit 6d2c313, está em docs/bateria-real-2026-12-19/. Preço continua vazio até Gerson datar a tabela. A tarefa medico_sintetico segue sem medida de qualidade.",
     "padrao_sem_declaracao": "restrito",
     "regras_de_custodia": {
      "publico": [
@@ -107820,22 +107830,23 @@
        "resumo"
       ],
       "qualidade": {
-       "geral": 0.5,
+       "geral": 0.167,
        "extracao": 1.0,
        "resumo": 1.0
       },
       "preco_mil_tokens": null,
       "medicao": {
        "data": "2026-12-19",
-       "fonte": "docs/bateria-real-2026-12-19/bateria_real_completa.json",
+       "fonte": "docs/bateria-real-2026-12-19-debe5b8/bateria_real_completa.json",
        "criterio": "fração das respostas que contêm as palavras esperadas",
-       "ambiente": "Mac de Gerson Rolim, Ollama local; Gemini na faixa gratuita do AI Studio",
+       "ambiente": "MacBook Pro 14, Apple M5 Pro, 24 GB, macOS 27.2.1, zsh, Python 3.14.5, Ollama 0.40.24; Gemini 3.5 Flash Lite na faixa gratuita do AI Studio",
        "amostra": {
         "geral": 6,
         "extracao": 6,
         "resumo": 3
        },
-       "observacao": "Geral oscilou entre 0,33 e 0,50 nas rodadas por causa do critério fraco da primeira pergunta. A pergunta sobre o CNSP foi errada (resposta SUSEP) em todas as tentativas."
+       "observacao": "Na tarefa geral, a taxa variou de 0,167 a 0,50 nas rodadas de 19 dez 2026, por causa do critério fraco da primeira pergunta (exige a palavra artigo). A pergunta sobre o CNSP foi respondida SUSEP em todas as tentativas de todas as rodadas.",
+       "commit": "debe5b86489496a4592c710aa947bfb0c96b651b"
       }
      },
      {
@@ -107884,15 +107895,16 @@
       },
       "medicao": {
        "data": "2026-12-19",
-       "fonte": "docs/bateria-real-2026-12-19/bateria_real_completa.json",
+       "fonte": "docs/bateria-real-2026-12-19-debe5b8/bateria_real_completa.json",
        "criterio": "fração das respostas que contêm as palavras esperadas",
-       "ambiente": "Mac de Gerson Rolim, Ollama local; Gemini na faixa gratuita do AI Studio",
+       "ambiente": "MacBook Pro 14, Apple M5 Pro, 24 GB, macOS 27.2.1, zsh, Python 3.14.5, Ollama 0.40.24; Gemini 3.5 Flash Lite na faixa gratuita do AI Studio",
        "amostra": {
         "geral": 4,
         "extracao": 4,
         "resumo": 2
        },
-       "observacao": "Latência variou entre rodadas (resumo: 4,07 s e 0,76 s)."
+       "observacao": "Medianas desta rodada: geral 916 ms, extração 679 ms, resumo 895 ms. A latência variou entre as rodadas do dia.",
+       "commit": "debe5b86489496a4592c710aa947bfb0c96b651b"
       }
      }
     ],
@@ -107959,7 +107971,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -108024,7 +108036,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -108092,7 +108104,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -108167,7 +108179,7 @@
          "nuvem-gemini"
         ],
         "qualidade": {
-         "slm-local": 0.5,
+         "slm-local": 0.167,
          "nuvem-gemini": 1.0
         }
        },
@@ -108235,7 +108247,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -108300,7 +108312,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -108363,7 +108375,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -108428,7 +108440,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -108491,7 +108503,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -108556,7 +108568,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -111303,7 +111315,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -111370,7 +111382,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -111435,7 +111447,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -111502,7 +111514,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -111567,7 +111579,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -111634,7 +111646,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -111699,7 +111711,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -111766,7 +111778,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -111831,7 +111843,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {
@@ -111898,7 +111910,7 @@
         ],
         "depois": [],
         "qualidade": {
-         "slm-local": 0.5
+         "slm-local": 0.167
         }
        },
        {

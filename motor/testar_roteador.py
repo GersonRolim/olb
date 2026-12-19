@@ -35,7 +35,7 @@ t('P6 a qualidade não medida aparece no registro, sem inventar número', R.deci
 t('P7 a política proíbe fallback pago e não continua local após parada', R.p['fallback_pago'] == 'proibido' and R.p['continuar_local_apos_parada'] is False)
 # Qualidade medida (bateria real de 19 dez 2026) e mínimo da tarefa geral
 dg = R.decidir('x', 'geral', 'publico')
-t('Q1 dado público em tarefa geral: o local (0,50) fica abaixo do mínimo de 0,8 e a nuvem (1,00) é escolhida', dg['escolhido'] == 'nuvem-gemini' and dg['reserva'] == [] and dg['passos'][2]['qualidade']['slm-local'] == 0.5)
+t('Q1 dado público em tarefa geral: o local (0,167) fica abaixo do mínimo de 0,8 e a nuvem (1,00) é escolhida', dg['escolhido'] == 'nuvem-gemini' and dg['reserva'] == [] and dg['passos'][2]['qualidade']['slm-local'] == 0.167)
 dr = R.decidir('x', 'geral', 'restrito')
 t('Q2 dado restrito em tarefa geral: SEM ROTA por qualidade, e a nuvem não é usada (soberania acima da qualidade)', dr['sem_rota'] and dr['motivo_sem_rota'] == 'qualidade' and dr['escolhido'] is None)
 t('Q3 dado pessoal em extração: o local atende (qualidade 1,00)', R.decidir('contribuinte %s' % CPF_OK, 'extracao')['escolhido'] == 'slm-local')
@@ -163,6 +163,16 @@ t('K11 cache exato: mudou a versão das fontes, a resposta não é reutilizada',
 t('K12 cache exato: mudou o modelo escolhido, a resposta não é reutilizada', ce.buscar('geral', 'publico', 'qual órgão?', 'nuvem-gemini|p1|fontes-2026-12') is None)
 cs = _CS(limiar=0.5); cs.guardar('geral', 'publico', 'qual órgão edita?', 'CNSP', 'a')
 t('K13 cache por similaridade respeita o contexto', cs.buscar('geral', 'publico', 'qual órgão edita?', 'b') is None and cs.buscar('geral', 'publico', 'qual órgão edita?', 'a') == 'CNSP')
+# Registro em arquivo: a cadeia continua entre execuções e recusa arquivo adulterado
+import tempfile as _tf, json as _js
+from roteador.registro import RegistroEncadeado as _RE, ler_arquivo as _la, verificar_cadeia as _vc
+_d = _tf.mkdtemp(); _p = os.path.join(_d, 'r.jsonl')
+_a = _RE(_p); _a.anexar({'n': 1}); _a.anexar({'n': 2}); _b = _RE(_p); _b.anexar({'n': 3})
+t('R10 registro em arquivo: segunda execução continua a mesma cadeia', len(_la(_p)) == 3 and _vc(_la(_p))[0])
+_l = open(_p, encoding='utf-8').read().split('\n'); _x = _js.loads(_l[1]); _x['evento']['n'] = 9; _l[1] = _js.dumps(_x); open(_p, 'w', encoding='utf-8').write('\n'.join(_l))
+try: _RE(_p); _recusou = False
+except ValueError: _recusou = True
+t('R11 registro em arquivo adulterado é recusado e nada é anexado', _recusou)
 R_ = 'r' + 'e'  # montado em partes para o teste não casar consigo mesmo
 chaves = ('import ' + R_ + '\n', 'import ' + R_ + ',', ', ' + R_ + ',', ' import ' + R_ + ' ') + tuple(R_ + '.' + f + '(' for f in ('match', 'sub', 'findall', 'compile', 'search'))
 usa_re = [os.path.basename(f) for f in fontes if any(k in open(f, encoding='utf-8').read() for k in chaves)]

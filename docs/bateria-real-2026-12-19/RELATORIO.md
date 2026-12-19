@@ -63,3 +63,7 @@ python3 motor/bateria_real.py --saida bateria_saida                      # só m
 export GEMINI_API_KEY="..."                                              # digitada no Terminal, nunca em arquivo
 python3 motor/bateria_real.py --saida bateria_saida --nuvem --roteador   # inclui a nuvem e o roteador de ponta a ponta
 ```
+
+## 10. Rodada do commit debe5b8 (fonte das qualidades da política)
+
+Depois das correções do roteador, a bateria foi repetida no commit `debe5b8`, com o ambiente registrado. Os resultados estão em `docs/bateria-real-2026-12-19-debe5b8/`. Mudanças em relação às seções anteriores: a taxa local na tarefa geral foi 0,167, a nuvem teve 1,00 nas três tarefas, e os dois casos sem rota foram executados com modelos reais, com 0 pedidos enviados. As qualidades registradas na política vêm dessa rodada.

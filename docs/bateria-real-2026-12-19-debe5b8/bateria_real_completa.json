@@ -1,0 +1,375 @@
+{
+ "inicio_unix": 1797720741.6587641,
+ "politica": "2.3.0-dev.2",
+ "etapas": {
+  "modelos": {
+   "slm-local": true,
+   "dominio-medico-local": true,
+   "embeddings": true
+  },
+  "local": {
+   "resumo": {
+    "geral": {
+     "execucoes": 6,
+     "respondidas": 6,
+     "qualidade": 0.167,
+     "latencia_mediana_ms": 256.45,
+     "tokens_medios": 52.7
+    },
+    "extracao": {
+     "execucoes": 6,
+     "respondidas": 6,
+     "qualidade": 1.0,
+     "latencia_mediana_ms": 113.75,
+     "tokens_medios": 127.0
+    },
+    "resumo": {
+     "execucoes": 3,
+     "respondidas": 3,
+     "qualidade": 1.0,
+     "latencia_mediana_ms": 544.6,
+     "tokens_medios": 155.7
+    }
+   },
+   "linhas": [
+    {
+     "tarefa": "geral",
+     "tentativa": 1,
+     "ms": 585.1,
+     "tokens": 62,
+     "passou": false,
+     "resposta_inicio": "Um dispositivo legal em uma lei é uma **disposição específica e escrita que estabelece regras, direitos, obrigações ou p"
+    },
+    {
+     "tarefa": "geral",
+     "tentativa": 2,
+     "ms": 417.4,
+     "tokens": 55,
+     "passou": false,
+     "resposta_inicio": "Um dispositivo legal em uma lei é uma **disposição escrita que estabelece uma regra, direito, dever ou procedimento espe"
+    },
+    {
+     "tarefa": "geral",
+     "tentativa": 3,
+     "ms": 440.2,
+     "tokens": 61,
+     "passou": true,
+     "resposta_inicio": "Um dispositivo legal em uma lei é uma disposição específica, regra ou artigo que estabelece direitos, obrigações, proced"
+    },
+    {
+     "tarefa": "geral",
+     "tentativa": 1,
+     "ms": 95.5,
+     "tokens": 46,
+     "passou": false,
+     "resposta_inicio": "SUSEP"
+    },
+    {
+     "tarefa": "geral",
+     "tentativa": 2,
+     "ms": 59.6,
+     "tokens": 46,
+     "passou": false,
+     "resposta_inicio": "SUSEP"
+    },
+    {
+     "tarefa": "geral",
+     "tentativa": 3,
+     "ms": 59.5,
+     "tokens": 46,
+     "passou": false,
+     "resposta_inicio": "SUSEP"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 1,
+     "ms": 156.4,
+     "tokens": 131,
+     "passou": true,
+     "resposta_inicio": "18 de agosto de 2026"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 2,
+     "ms": 112.0,
+     "tokens": 131,
+     "passou": true,
+     "resposta_inicio": "18 de agosto de 2026"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 3,
+     "ms": 115.5,
+     "tokens": 131,
+     "passou": true,
+     "resposta_inicio": "18 de agosto de 2026"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 1,
+     "ms": 151.5,
+     "tokens": 123,
+     "passou": true,
+     "resposta_inicio": "5 de janeiro de 2027"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 2,
+     "ms": 110.2,
+     "tokens": 123,
+     "passou": true,
+     "resposta_inicio": "5 de janeiro de 2027"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 3,
+     "ms": 110.6,
+     "tokens": 123,
+     "passou": true,
+     "resposta_inicio": "5 de janeiro de 2027"
+    },
+    {
+     "tarefa": "resumo",
+     "tentativa": 1,
+     "ms": 595.3,
+     "tokens": 163,
+     "passou": true,
+     "resposta_inicio": "Lei nº 15.040/2024 define normas de seguro privado. CNSP 496/2026, publicada em 18/08/2026, vigorará em 05/01/2027."
+    },
+    {
+     "tarefa": "resumo",
+     "tentativa": 2,
+     "ms": 469.7,
+     "tokens": 152,
+     "passou": true,
+     "resposta_inicio": "Lei nº 15.040/2024 normatiza seguro privado. Resolução CNSP nº 496/2026, sobre contratos, aplica-se em janeiro de 2027."
+    },
+    {
+     "tarefa": "resumo",
+     "tentativa": 3,
+     "ms": 544.6,
+     "tokens": 152,
+     "passou": true,
+     "resposta_inicio": "Lei 15.040/2024 normatiza seguro privado; Art. 50 trata contratos. Resolução CNSP 496/2026 entra em vigor em 2027."
+    }
+   ]
+  },
+  "medico": {
+   "resumo": {
+    "medico_sintetico": {
+     "execucoes": 3,
+     "respondidas": 3,
+     "qualidade": 1.0,
+     "latencia_mediana_ms": 2691.6,
+     "tokens_medios": 204.0
+    }
+   },
+   "linhas": [
+    {
+     "tarefa": "medico_sintetico",
+     "tentativa": 1,
+     "ms": 4804.3,
+     "tokens": 204,
+     "passou": true,
+     "resposta_inicio": "## Caso Inventado (Teste)\n\n**Paciente Fictício:** João da Silva\n\n**Queixa Principal:** Febre\n\n**Dados:**\n\n* **Temperatur"
+    },
+    {
+     "tarefa": "medico_sintetico",
+     "tentativa": 2,
+     "ms": 2306.1,
+     "tokens": 192,
+     "passou": true,
+     "resposta_inicio": "Aqui está o texto sintético e as duas perguntas:\n\n**Texto Sintético:** Paciente fictício, homem de 45 anos, que apresent"
+    },
+    {
+     "tarefa": "medico_sintetico",
+     "tentativa": 3,
+     "ms": 2691.6,
+     "tokens": 216,
+     "passou": true,
+     "resposta_inicio": "## Texto Sintético (Caso Inventado)\n\n**Paciente:** João da Silva, 45 anos.\n\n**Queixa Principal:** Febre.\n\n**Histórico:**"
+    }
+   ]
+  },
+  "embeddings": {
+   "dimensao": 1024,
+   "ms_tres_textos": 852.7,
+   "cosseno_perguntas_parecidas": 0.893,
+   "cosseno_assuntos_diferentes": 0.221,
+   "cosseno_trigramas_parecidas": 0.788
+  },
+  "nuvem": {
+   "resumo": {
+    "geral": {
+     "execucoes": 4,
+     "respondidas": 4,
+     "qualidade": 1.0,
+     "latencia_mediana_ms": 916.05,
+     "tokens_medios": 50.5
+    },
+    "extracao": {
+     "execucoes": 4,
+     "respondidas": 4,
+     "qualidade": 1.0,
+     "latencia_mediana_ms": 678.95,
+     "tokens_medios": 118.0
+    },
+    "resumo": {
+     "execucoes": 2,
+     "respondidas": 2,
+     "qualidade": 1.0,
+     "latencia_mediana_ms": 894.95,
+     "tokens_medios": 143.0
+    }
+   },
+   "linhas": [
+    {
+     "tarefa": "geral",
+     "tentativa": 1,
+     "ms": 1530.6,
+     "tokens": 64,
+     "passou": true,
+     "resposta_inicio": "Um dispositivo legal é cada uma das unidades de texto em que uma lei se divide (como artigos, parágrafos, incisos ou alí"
+    },
+    {
+     "tarefa": "geral",
+     "tentativa": 2,
+     "ms": 1065.0,
+     "tokens": 64,
+     "passou": true,
+     "resposta_inicio": "Um dispositivo legal é cada uma das unidades de texto em que uma lei se divide (como artigos, parágrafos, incisos e alín"
+    },
+    {
+     "tarefa": "geral",
+     "tentativa": 1,
+     "ms": 647.6,
+     "tokens": 37,
+     "passou": true,
+     "resposta_inicio": "CNSP"
+    },
+    {
+     "tarefa": "geral",
+     "tentativa": 2,
+     "ms": 767.1,
+     "tokens": 37,
+     "passou": true,
+     "resposta_inicio": "CNSP"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 1,
+     "ms": 676.3,
+     "tokens": 122,
+     "passou": true,
+     "resposta_inicio": "18 de agosto de 2026"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 2,
+     "ms": 1009.6,
+     "tokens": 122,
+     "passou": true,
+     "resposta_inicio": "18 de agosto de 2026"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 1,
+     "ms": 619.9,
+     "tokens": 114,
+     "passou": true,
+     "resposta_inicio": "5 de janeiro de 2027"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 2,
+     "ms": 681.6,
+     "tokens": 114,
+     "passou": true,
+     "resposta_inicio": "5 de janeiro de 2027"
+    },
+    {
+     "tarefa": "resumo",
+     "tentativa": 1,
+     "ms": 773.9,
+     "tokens": 148,
+     "passou": true,
+     "resposta_inicio": "A Lei nº 15.040/2024 regula seguros. A Resolução CNSP nº 496/2026, publicada em agosto de 2026, vigorará em janeiro de 2"
+    },
+    {
+     "tarefa": "resumo",
+     "tentativa": 2,
+     "ms": 1016.0,
+     "tokens": 138,
+     "passou": true,
+     "resposta_inicio": "A Lei nº 15.040/2024 regula seguros, e a Resolução CNSP nº 496/2026 vigora em janeiro de 2027."
+    }
+   ],
+   "parou_por_cota": false,
+   "pedidos": 10
+  },
+  "roteador": {
+   "minimo_geral_de_teste": 0.8,
+   "casos": {
+    "publico_geral (sem minimo)": {
+     "classe": "publico",
+     "escolhido": "slm-local",
+     "reserva": [
+      "nuvem-gemini"
+     ],
+     "modelo_usado": "slm-local",
+     "do_cache": false,
+     "respondeu": true
+    },
+    "publico_geral repetido (cache)": {
+     "classe": "publico",
+     "escolhido": "slm-local",
+     "reserva": [
+      "nuvem-gemini"
+     ],
+     "modelo_usado": "cache",
+     "do_cache": true,
+     "respondeu": true
+    },
+    "restrito_geral (nunca nuvem)": {
+     "classe": "restrito",
+     "escolhido": "slm-local",
+     "reserva": [],
+     "modelo_usado": "slm-local",
+     "do_cache": false,
+     "respondeu": true
+    },
+    "pessoal_com_CPF_ficticio": {
+     "classe": "pessoal",
+     "escolhido": "slm-local",
+     "reserva": [],
+     "modelo_usado": "slm-local",
+     "do_cache": false,
+     "respondeu": true
+    },
+    "restrito_geral (minimo, sem rota)": {
+     "classe": "restrito",
+     "sem_rota": true,
+     "motivo": "qualidade",
+     "pedidos_enviados": 0
+    },
+    "pessoal_geral (minimo, sem rota)": {
+     "classe": "pessoal",
+     "sem_rota": true,
+     "motivo": "qualidade",
+     "pedidos_enviados": 0
+    },
+    "publico_geral (minimo 0.8)": {
+     "classe": "publico",
+     "escolhido": "nuvem-gemini",
+     "reserva": [],
+     "modelo_usado": "nuvem-gemini",
+     "do_cache": false,
+     "respondeu": true
+    }
+   },
+   "cadeia_integra": true,
+   "eventos": 7
+  }
+ },
+ "fim_unix": 1797720831.801561
+}

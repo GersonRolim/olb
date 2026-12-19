@@ -1,0 +1,258 @@
+{
+ "inicio_unix": 1797720479.9762938,
+ "politica": "2.3.0-dev.2",
+ "etapas": {
+  "modelos": {
+   "slm-local": true,
+   "dominio-medico-local": true,
+   "embeddings": true
+  },
+  "local": {
+   "resumo": {
+    "geral": {
+     "execucoes": 6,
+     "respondidas": 6,
+     "qualidade": 0.333,
+     "latencia_mediana_ms": 263.15,
+     "tokens_medios": 52.2
+    },
+    "extracao": {
+     "execucoes": 6,
+     "respondidas": 6,
+     "qualidade": 1.0,
+     "latencia_mediana_ms": 112.35,
+     "tokens_medios": 127.0
+    },
+    "resumo": {
+     "execucoes": 3,
+     "respondidas": 3,
+     "qualidade": 1.0,
+     "latencia_mediana_ms": 514.6,
+     "tokens_medios": 153.0
+    }
+   },
+   "linhas": [
+    {
+     "tarefa": "geral",
+     "tentativa": 1,
+     "ms": 3105.9,
+     "tokens": 58,
+     "passou": false,
+     "resposta_inicio": "Um dispositivo legal em uma lei é uma **disposição específica que contém uma regra, determinação ou permissão** sobre um"
+    },
+    {
+     "tarefa": "geral",
+     "tentativa": 2,
+     "ms": 424.3,
+     "tokens": 58,
+     "passou": true,
+     "resposta_inicio": "Um dispositivo legal em uma lei é uma disposição ou artigo específico que estabelece uma regra, direito, obrigação, pena"
+    },
+    {
+     "tarefa": "geral",
+     "tentativa": 3,
+     "ms": 468.9,
+     "tokens": 59,
+     "passou": true,
+     "resposta_inicio": "Um dispositivo legal em uma lei é uma disposição ou um artigo específico que estabelece uma norma, direito, dever ou pro"
+    },
+    {
+     "tarefa": "geral",
+     "tentativa": 1,
+     "ms": 102.0,
+     "tokens": 46,
+     "passou": false,
+     "resposta_inicio": "SUSEP"
+    },
+    {
+     "tarefa": "geral",
+     "tentativa": 2,
+     "ms": 59.1,
+     "tokens": 46,
+     "passou": false,
+     "resposta_inicio": "SUSEP"
+    },
+    {
+     "tarefa": "geral",
+     "tentativa": 3,
+     "ms": 60.4,
+     "tokens": 46,
+     "passou": false,
+     "resposta_inicio": "SUSEP"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 1,
+     "ms": 154.7,
+     "tokens": 131,
+     "passou": true,
+     "resposta_inicio": "18 de agosto de 2026"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 2,
+     "ms": 112.2,
+     "tokens": 131,
+     "passou": true,
+     "resposta_inicio": "18 de agosto de 2026"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 3,
+     "ms": 111.6,
+     "tokens": 131,
+     "passou": true,
+     "resposta_inicio": "18 de agosto de 2026"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 1,
+     "ms": 153.5,
+     "tokens": 123,
+     "passou": true,
+     "resposta_inicio": "5 de janeiro de 2027"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 2,
+     "ms": 111.2,
+     "tokens": 123,
+     "passou": true,
+     "resposta_inicio": "5 de janeiro de 2027"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 3,
+     "ms": 112.5,
+     "tokens": 123,
+     "passou": true,
+     "resposta_inicio": "5 de janeiro de 2027"
+    },
+    {
+     "tarefa": "resumo",
+     "tentativa": 1,
+     "ms": 514.6,
+     "tokens": 155,
+     "passou": true,
+     "resposta_inicio": "Lei 15.040/2024 normatiza seguros privados (Art. 50). Resolução CNSP 496/2026 entra em vigor em 5/01/2027."
+    },
+    {
+     "tarefa": "resumo",
+     "tentativa": 2,
+     "ms": 523.8,
+     "tokens": 151,
+     "passou": true,
+     "resposta_inicio": "Lei 15.040/2024 regulamenta seguros privados. Resolução CNSP 496/2026 aplica-se a partir de 5 de janeiro de 2027."
+    },
+    {
+     "tarefa": "resumo",
+     "tentativa": 3,
+     "ms": 496.1,
+     "tokens": 153,
+     "passou": true,
+     "resposta_inicio": "Lei 15.040/2024 normatiza seguros privados (art. 50). Resolução CNSP 496/2026 vale de 5/01/2027."
+    }
+   ]
+  },
+  "medico": {
+   "resumo": {
+    "medico_sintetico": {
+     "execucoes": 3,
+     "respondidas": 3,
+     "qualidade": 1.0,
+     "latencia_mediana_ms": 3136.5,
+     "tokens_medios": 241.7
+    }
+   },
+   "linhas": [
+    {
+     "tarefa": "medico_sintetico",
+     "tentativa": 1,
+     "ms": 5829.5,
+     "tokens": 258,
+     "passou": true,
+     "resposta_inicio": "## Caso Fictício: Paciente com Febre\n\n**Paciente:** Fictício (Nome: João Silva)\n**Sintoma:** Febre (38,5°C)\n**Duração:**"
+    },
+    {
+     "tarefa": "medico_sintetico",
+     "tentativa": 2,
+     "ms": 2821.8,
+     "tokens": 223,
+     "passou": true,
+     "resposta_inicio": "## Texto Sintético (Caso Inventado para Teste)\n\n**Paciente:** João Silva, 35 anos.\n\n**Queixa Principal:** Febre.\n\n**Hist"
+    },
+    {
+     "tarefa": "medico_sintetico",
+     "tentativa": 3,
+     "ms": 3136.5,
+     "tokens": 244,
+     "passou": true,
+     "resposta_inicio": "Aqui está o texto sintético e as duas perguntas solicitadas:\n\n**Texto Sintético:**\n\nPaciente fictício, sexo não especifi"
+    }
+   ]
+  },
+  "embeddings": {
+   "dimensao": 1024,
+   "ms_tres_textos": 565.2,
+   "cosseno_perguntas_parecidas": 0.893,
+   "cosseno_assuntos_diferentes": 0.221,
+   "cosseno_trigramas_parecidas": 0.788
+  },
+  "roteador": {
+   "minimo_geral_de_teste": 0.8,
+   "casos": {
+    "publico_geral (sem minimo)": {
+     "classe": "publico",
+     "escolhido": "slm-local",
+     "reserva": [
+      "nuvem-gemini"
+     ],
+     "modelo_usado": "slm-local",
+     "do_cache": false,
+     "respondeu": true
+    },
+    "publico_geral repetido (cache)": {
+     "classe": "publico",
+     "escolhido": "slm-local",
+     "reserva": [
+      "nuvem-gemini"
+     ],
+     "modelo_usado": "cache",
+     "do_cache": true,
+     "respondeu": true
+    },
+    "restrito_geral (nunca nuvem)": {
+     "classe": "restrito",
+     "escolhido": "slm-local",
+     "reserva": [],
+     "modelo_usado": "slm-local",
+     "do_cache": false,
+     "respondeu": true
+    },
+    "pessoal_com_CPF_ficticio": {
+     "classe": "pessoal",
+     "escolhido": "slm-local",
+     "reserva": [],
+     "modelo_usado": "slm-local",
+     "do_cache": false,
+     "respondeu": true
+    },
+    "restrito_geral (minimo, sem rota)": {
+     "classe": "restrito",
+     "sem_rota": true,
+     "motivo": "qualidade",
+     "pedidos_enviados": 0
+    },
+    "pessoal_geral (minimo, sem rota)": {
+     "classe": "pessoal",
+     "sem_rota": true,
+     "motivo": "qualidade",
+     "pedidos_enviados": 0
+    }
+   },
+   "cadeia_integra": true,
+   "eventos": 6
+  }
+ },
+ "fim_unix": 1797720503.779798
+}
