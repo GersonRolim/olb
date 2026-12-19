@@ -5,7 +5,11 @@ import os, sys, json, time, argparse, urllib.request
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 from roteador.roteador import carregar_politica
 from roteador.adaptadores import criar, ParadaPorCota
-from roteador.executor import Teto
+from roteador.executor import Teto, Executor
+from roteador.roteador import Roteador
+from roteador.cache import CacheExato
+from roteador.registro import RegistroEncadeado
+import copy
 from roteador.cache import vetor_simples, cosseno
 TEXTO = ('A Lei nº 15.040, de 2024, define normas de seguro privado. O art. 50 trata dos contratos. '
          'A Resolução CNSP nº 496, de 2026, foi publicada em 18 de agosto de 2026 e passa a ser aplicada em 5 de janeiro de 2027.')
@@ -46,7 +50,7 @@ def resumo(linhas):
     return saida
 def principal(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument('--saida', default='bateria_saida'); ap.add_argument('--nuvem', action='store_true')
-    ap.add_argument('--repeticoes', type=int, default=3); ap.add_argument('--url-local'); ap.add_argument('--url-nuvem'); a = ap.parse_args(argv)
+    ap.add_argument('--repeticoes', type=int, default=3); ap.add_argument('--url-local'); ap.add_argument('--url-nuvem'); ap.add_argument('--roteador', action='store_true', help='etapa 6: o roteador de ponta a ponta com os modelos reais'); ap.add_argument('--minimo-geral', type=float, default=0.8, help='parâmetro de TESTE da etapa 6, não é decisão de política'); a = ap.parse_args(argv)
     pol = carregar_politica(); m = {x['id']: x for x in pol['modelos']}; os.makedirs(a.saida, exist_ok=True)
     rel = {'inicio_unix': time.time(), 'politica': pol['versao_politica'], 'etapas': {}}
     base_local = a.url_local or m['slm-local']['base_url']
@@ -85,6 +89,32 @@ def principal(argv=None):
             for t_, r_ in rel['etapas']['nuvem']['resumo'].items(): print('  %-9s qualidade %s, mediana %s ms' % (t_, r_['qualidade'], r_['latencia_mediana_ms']))
             for e_ in sorted({l.get('erro') for l in l if l.get('erro')}): print('  ERRO da nuvem: %s' % e_)
             if parou: print('  PAROU por cota. Nada foi repetido nem trocado de provedor.')
+    if a.roteador and 'local' in rel['etapas']:
+        print('Etapa 6: roteador de ponta a ponta, com modelos reais (política de teste com as qualidades medidas nesta rodada)')
+        pol6 = copy.deepcopy(pol); medidas = {'slm-local': rel['etapas']['local']['resumo']}
+        if 'nuvem' in rel['etapas']: medidas['nuvem-gemini'] = rel['etapas']['nuvem']['resumo']
+        for mod in pol6['modelos']:
+            for tarefa, r_ in medidas.get(mod['id'], {}).items():
+                if r_['qualidade'] is not None: mod['qualidade'][tarefa] = r_['qualidade']
+        urls = {'slm-local': base_local, 'dominio-medico-local': base_local}
+        if a.url_nuvem: urls['nuvem-gemini'] = a.url_nuvem
+        reg = RegistroEncadeado(os.path.join(a.saida, 'registro_roteador.jsonl')); casos = {}
+        E = Executor(Roteador(pol6), urls=urls, cache=CacheExato(), registro=reg, mascarar_envio=True)
+        def caso(nome, texto, tarefa, classe):
+            try: r = E.executar(texto, tarefa, classe); casos[nome] = {'classe': r['decisao']['classe'], 'escolhido': r['decisao']['escolhido'], 'reserva': r['decisao']['reserva'], 'modelo_usado': r.get('modelo_usado'), 'do_cache': r.get('do_cache', False), 'respondeu': r['resposta'] is not None}
+            except ParadaPorCota as e: casos[nome] = {'parada': e.motivo}
+            except ValueError as e: casos[nome] = {'recusado': str(e)}
+            print('  %-34s %s' % (nome, casos[nome]))
+        caso('publico_geral (sem minimo)', 'Em uma frase, o que é um dispositivo legal em uma lei?', 'geral', 'publico')
+        caso('publico_geral repetido (cache)', 'Em uma frase, o que é um dispositivo legal em uma lei?', 'geral', 'publico')
+        caso('restrito_geral (nunca nuvem)', 'Texto interno de teste, sem dado pessoal: resuma em uma frase o conceito de vigência.', 'resumo', 'restrito')
+        caso('pessoal_com_CPF_ficticio', 'Contribuinte de teste, CPF 529.982.247-25, consultou o processo. Resuma em uma frase.', 'resumo', 'pessoal')
+        if 'nuvem' in rel['etapas']:
+            pol6['qualidade_minima']['geral'] = a.minimo_geral; E.r = Roteador(pol6); E.cache = None
+            time.sleep(61)  # respeita o limite por minuto da faixa gratuita
+            caso('publico_geral (minimo %.1f)' % a.minimo_geral, 'Responda só com o nome do órgão: qual órgão edita as diretrizes da política de seguros privados no Brasil? Escolha entre CNSP e SUSEP.', 'geral', 'publico')
+        rel['etapas']['roteador'] = {'minimo_geral_de_teste': a.minimo_geral, 'casos': casos, 'cadeia_integra': reg.verificar()[0], 'eventos': len(reg.itens)}
+        print('  registro encadeado: %d eventos, cadeia %s' % (len(reg.itens), 'íntegra' if reg.verificar()[0] else 'QUEBRADA'))
     rel['fim_unix'] = time.time(); caminho = os.path.join(a.saida, 'bateria_real_%d.json' % int(rel['fim_unix']))
     texto = json.dumps(rel, ensure_ascii=False, indent=1)
     if chave_vazou(texto): print('ABORTADO: o relatório continha algo parecido com chave. Nada foi gravado.'); return 3
