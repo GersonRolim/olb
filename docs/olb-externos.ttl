@@ -1,4 +1,4 @@
-# OLB · Declarações das entidades externas (SKOS e Dublin Core Terms) · v2.2.0 · 17 de dezembro de 2026
+# OLB · Declarações das entidades externas (SKOS e Dublin Core Terms) · v2.3.0 · 19 de dezembro de 2026 (sem alteração de conteúdo desde a v2.2.0)
 # Este módulo só DECLARA, com o tipo que a especificação de cada vocabulário prevê, as entidades externas que a OLB usa.
 # Declarar uma entidade não equivale a importar a semântica do vocabulário externo: nenhum axioma do SKOS (hierarquias, simetria, disjunção, domínio, imagem) é reproduzido aqui.
 # Uso: o módulo olb-dl.ttl o importa para que o perfil OWL 2 DL reconheça as entidades. A ontologia canônica (olb.ttl) permanece sem alteração. O vocabulário (vocab.ttl) apenas passa a importar este módulo.
@@ -15,7 +15,7 @@
 
 <https://w3id.org/olb/externos> a owl:Ontology ;
     rdfs:label "Ontologia da Legislação Brasileira (OLB), declarações das entidades externas"@pt ;
-    owl:versionInfo "2.2.0" ;
+    owl:versionInfo "2.3.0" ;
     dcterms:created "2026-12-17"^^xsd:date ;
     dcterms:creator "Gerson Rolim", "Sueli Rolim" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;

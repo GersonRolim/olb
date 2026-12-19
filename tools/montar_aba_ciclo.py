@@ -1,4 +1,4 @@
-# OLB v2.2.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
+# OLB v2.3.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 """Acrescenta à demonstração no navegador (docs/demo) as abas "Ciclo de vida do ato" e "Dados inválidos".
 
 As duas leem a ABox docs/hierarquia-infralegal.ttl e as regras de docs/shapes.ttl no momento da montagem:

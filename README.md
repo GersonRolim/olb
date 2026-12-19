@@ -10,6 +10,26 @@ Artefatos da Ontologia da Legislação Brasileira (OLB). Identificadores persist
 - Em detalhe: CC BY 4.0 para o que os autores escreveram (`olb.ttl`, `vocab.ttl`, `shapes.ttl`, `caso`, `grafo-projetado`, `comunidades`, `decisoes-judiciais`, `testes-negativos`, `ht`, `correspondencia-lexml-olb`, `lexjson-exemplo` e os exemplos sintéticos de `lexjson/exemplos/`), CC0 1.0 para os fatos sobre atos oficiais (`cf`, `mh`, `pr`, `hi`) e Apache 2.0 para o código. Ver `LICENSE.md` e `NOTICE`.
 - Contato: Gerson Rolim.
 
+## Versão 2.3.0 (19 de dezembro de 2026)
+
+Acrescenta o roteador de modelos de referência, que decide para qual modelo de inteligência artificial um pedido pode ir. A ontologia, o catálogo e as 93 regras SHACL não mudam.
+
+- `motor/roteador/`: classe do dado (público, restrito ou pessoal), custódia e exigências legais, qualidade medida, custo e latência, disponibilidade e reserva, nessa ordem. Os dois primeiros passos são restrição. Sem expressão regular, só biblioteca padrão do Python.
+- Política em `motor/roteador/politica.json`: falha fechada (sem declaração, o dado é restrito), sem fallback pago, parada em erro 429 sem repetir e sem trocar de provedor. Traz as qualidades medidas na bateria real de 19 dez 2026, com data e tamanho da amostra, e o mínimo da tarefa geral (0,8), com sua justificativa e consequência.
+- Adaptadores para Ollama (local) e Gemini (nuvem, faixa gratuita), máscara de CPF e e-mail, cache exato e cache por similaridade (experimental, só dado público, limiar ainda não validado), ambos com contexto de reutilização (modelo, versão da política e versão das fontes) e registro encadeado por hash. Para dado restrito ou pessoal, o registro guarda só o hash e o tamanho do texto. Para dado público, guarda também os primeiros 80 caracteres.
+- Aba "Roteador" na interface do motor e na demonstração. No navegador ela só simula a decisão. A execução real exige servidor, modelos e `OLB_ROTEADOR_REAL=1`.
+- `motor/bateria_real.py` e os resultados da bateria real em `docs/bateria-real-2026-12-19/`, com o relatório e seus limites. A amostra é pequena e o critério de qualidade é simples.
+
+Como rodar o roteador:
+
+```
+python3 motor/testar_roteador.py
+python3 motor/testar_demo.py
+python3 motor/bateria_real.py --saida bateria_saida
+```
+
+A chave do Gemini, se usada, fica só em variável de ambiente (`GEMINI_API_KEY`) e nunca em arquivo versionado. Só texto sintético ou público vai à nuvem.
+
 ## Versão 2.2.0 (17 de dezembro de 2026)
 
 Versão corretiva, resultado da auditoria independente da 2.1.1. A 2.1.1 e seu DOI (10.5281/zenodo.25343556) permanecem intactos. Todos os achados estão no Relatório de Validação e Auditoria Ontológica (RVAO), pasta `rvao/`.
@@ -25,12 +45,15 @@ O que mudou:
 
 Escopo da conformidade OWL 2 DL: vale para a projeção `olb-dl.ttl` e seu fechamento de importações. Não vale para todos os módulos da OLB, porque as ABoxes usam `xsd:date`. Nelas, a validade vem de RDF, SHACL e SPARQL. Nos testes documentados, o HermiT não produziu inconsistência para uma propriedade funcional com duas datas `xsd:date` diferentes, e por isso a unicidade das datas é garantida pelo SHACL (regra R91). Detalhes em `rvao/ESCOPOS-E-LIMITACOES.md`.
 
-Como validar (requer o ROBOT 1.9.11, `robot.jar`, e Java 11 ou superior):
+Como validar. Requisitos: Python 3.10 ou superior com as bibliotecas de `requirements.txt` (inclui `lxml`, usada pelo conversor LexJson), Node 18 ou superior (testes de paridade do navegador), e o ROBOT 1.9.11 (`robot.jar`) com Java 11 ou superior (testado com Java 21):
 
 ```
+pip install -r requirements.txt
 export OLB_ROBOT=/caminho/para/robot.jar
 python3 tools/rodar_todos_os_testes.py
 ```
+
+O ROBOT é usado só nas etapas do perfil OWL 2 DL e do raciocinador. As demais etapas rodam por scripts e bibliotecas Python.
 
 Para o Protégé, abra `docs/olb-dl.ttl` com o catálogo `docs/catalog-v001.xml` para resolver as importações localmente.
 

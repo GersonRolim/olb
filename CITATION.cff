@@ -8,13 +8,13 @@ authors:
    orcid: "https://orcid.org/0009-0009-8108-5280"
  - family-names: Rolim
    given-names: Sueli
-version: "2.2.0"
-date-released: "2026-12-17"
+version: "2.3.0"
+date-released: "2026-12-19"
 license: CC-BY-4.0
 doi: "10.5281/zenodo.24085121"
 url: "https://w3id.org/olb"
 repository-code: "https://github.com/GersonRolim/olb"
-abstract: "TBox em OWL 2, regras SHACL, catálogo de relações em SKOS e conjuntos de dados de exemplo da Ontologia da Legislação Brasileira. Desde a 2.1.1, a decisão, a aplicação e a revogação de atos infralegais têm propriedades e dados de exemplo próprios. Desde a 2.0.0, conversores entre o LexJson e o XML do LexML, nos dois sentidos, e a camada semântica da OLB sobre o LexJson. Licenças por origem: arquivos escritos pelos autores sob CC BY 4.0, fatos sobre atos oficiais sob CC0 1.0 e código sob Apache 2.0."
+abstract: "TBox em OWL 2, regras SHACL, catálogo de relações em SKOS e conjuntos de dados de exemplo da Ontologia da Legislação Brasileira. Desde a 2.3.0, um roteador de modelos de referência, que decide para qual modelo de IA um pedido pode ir pela classe do dado, custódia, qualidade medida, custo e disponibilidade. Desde a 2.1.1, a decisão, a aplicação e a revogação de atos infralegais têm propriedades e dados de exemplo próprios. Desde a 2.0.0, conversores entre o LexJson e o XML do LexML, nos dois sentidos, e a camada semântica da OLB sobre o LexJson. Licenças por origem: arquivos escritos pelos autores sob CC BY 4.0, fatos sobre atos oficiais sob CC0 1.0 e código sob Apache 2.0."
 keywords:
  - ontologia
  - legislação brasileira

@@ -1,0 +1,134 @@
+{
+  "versao_politica": "2.3.0",
+  "observacao": "Qualidades medidas na bateria real de 19 dez 2026, commit debe5b8 (docs/bateria-real-2026-12-19-debe5b8/), com amostra pequena e critério simples de palavras esperadas. A rodada anterior, no commit 6d2c313, está em docs/bateria-real-2026-12-19/. Preço continua vazio até Gerson datar a tabela. A tarefa medico_sintetico segue sem medida de qualidade.",
+  "padrao_sem_declaracao": "restrito",
+  "regras_de_custodia": {
+    "publico": [
+      "local",
+      "nuvem_do_orgao",
+      "nuvem_contratada"
+    ],
+    "restrito": [
+      "local",
+      "nuvem_do_orgao"
+    ],
+    "pessoal": [
+      "local",
+      "nuvem_do_orgao"
+    ]
+  },
+  "qualidade_minima": {
+    "geral": 0.8,
+    "extracao": 0.0,
+    "resumo": 0.0,
+    "medico_sintetico": 0.0
+  },
+  "modelos": [
+    {
+      "id": "slm-local",
+      "rotulo": "Gemma 4 E4B (Ollama)",
+      "onde": "local",
+      "provedor": "ollama",
+      "modelo": "gemma4:e4b-it-q4_K_M",
+      "base_url": "http://127.0.0.1:11434/v1",
+      "chave_env": null,
+      "tarefas": [
+        "geral",
+        "extracao",
+        "resumo"
+      ],
+      "qualidade": {
+        "geral": 0.167,
+        "extracao": 1.0,
+        "resumo": 1.0
+      },
+      "preco_mil_tokens": null,
+      "medicao": {
+        "data": "2026-12-19",
+        "fonte": "docs/bateria-real-2026-12-19-debe5b8/bateria_real_completa.json",
+        "criterio": "fração das respostas que contêm as palavras esperadas",
+        "ambiente": "MacBook Pro 14, Apple M5 Pro, 24 GB, macOS 27.2.1, zsh, Python 3.14.5, Ollama 0.40.24; Gemini 3.5 Flash Lite na faixa gratuita do AI Studio",
+        "amostra": {
+          "geral": 6,
+          "extracao": 6,
+          "resumo": 3
+        },
+        "observacao": "Na tarefa geral, a taxa variou de 0,167 a 0,50 nas rodadas de 19 dez 2026, por causa do critério fraco da primeira pergunta (exige a palavra artigo). A pergunta sobre o CNSP foi respondida SUSEP em todas as tentativas de todas as rodadas.",
+        "commit": "debe5b86489496a4592c710aa947bfb0c96b651b"
+      }
+    },
+    {
+      "id": "dominio-medico-local",
+      "rotulo": "MedGemma 2 E4B (Ollama)",
+      "onde": "local",
+      "provedor": "ollama",
+      "modelo": "medgemma2:e4b-q4_K_M",
+      "base_url": "http://127.0.0.1:11434/v1",
+      "chave_env": null,
+      "tarefas": [
+        "medico_sintetico"
+      ],
+      "qualidade": {},
+      "preco_mil_tokens": null
+    },
+    {
+      "id": "nuvem-gemini",
+      "rotulo": "Gemini 3.5 Flash Lite (AI Studio, faixa gratuita)",
+      "onde": "nuvem_contratada",
+      "provedor": "gemini",
+      "modelo": "gemini-3.5-flash-lite",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "chave_env": "GEMINI_API_KEY",
+      "tarefas": [
+        "geral",
+        "extracao",
+        "resumo"
+      ],
+      "qualidade": {
+        "geral": 1.0,
+        "extracao": 1.0,
+        "resumo": 1.0
+      },
+      "preco_mil_tokens": null,
+      "teto_local": {
+        "requisicoes_por_minuto": 12,
+        "requisicoes_por_dia": 400,
+        "tokens_por_minuto": 200000
+      },
+      "cota_vista": {
+        "data": "2026-12-18",
+        "rpm": 15,
+        "tpm": 250000,
+        "rpd": 500
+      },
+      "medicao": {
+        "data": "2026-12-19",
+        "fonte": "docs/bateria-real-2026-12-19-debe5b8/bateria_real_completa.json",
+        "criterio": "fração das respostas que contêm as palavras esperadas",
+        "ambiente": "MacBook Pro 14, Apple M5 Pro, 24 GB, macOS 27.2.1, zsh, Python 3.14.5, Ollama 0.40.24; Gemini 3.5 Flash Lite na faixa gratuita do AI Studio",
+        "amostra": {
+          "geral": 4,
+          "extracao": 4,
+          "resumo": 2
+        },
+        "observacao": "Medianas desta rodada: geral 916 ms, extração 679 ms, resumo 895 ms. A latência variou entre as rodadas do dia.",
+        "commit": "debe5b86489496a4592c710aa947bfb0c96b651b"
+      }
+    }
+  ],
+  "embeddings": {
+    "modelo": "qwen3-embedding:0.6b",
+    "base_url": "http://127.0.0.1:11434/v1",
+    "alternativa_comparacao": "bge-m3"
+  },
+  "fallback_pago": "proibido",
+  "continuar_local_apos_parada": false,
+  "qualidade_minima_decisao": {
+    "tarefa": "geral",
+    "valor": 0.8,
+    "data": "2026-12-19",
+    "origem": "proposta de Claude, aceita por Gerson Rolim em 19 dez 2026 (pedido de definição do mínimo)",
+    "justificativa": "Exige acerto em pelo menos 4 de cada 5 respostas. Com a medição de 19 dez, o modelo local (0,50) fica fora da tarefa geral e a nuvem (1,00) fica dentro.",
+    "consequencia": "Dado restrito ou pessoal em tarefa geral fica SEM ROTA (motivo: qualidade), porque a nuvem é proibida pela custódia. O roteador falha fechado e não degrada a soberania por qualidade."
+  }
+}

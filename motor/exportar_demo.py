@@ -8,6 +8,7 @@ Gera:
   docs/demo/lexjson.js      aba LexJson (v2.0.0), montada por tools/montar_aba_lexjson.py
   docs/demo/ciclo.json e invalidos.json  abas do ciclo de vida do ato e dos dados inválidos (v2.2.0), montadas por tools/montar_aba_ciclo.py
   motor/testes/esperado.json  respostas do motor em Python, usadas pelo teste de paridade com o JavaScript
+  docs/demo/roteador.js, roteador-politica.json e motor/testes/esperado_roteador.json  aba Roteador (v2.3.0), montada por tools/montar_aba_roteador.py
 Sem expressão regular."""
 import os, sys, json, shutil, tempfile, importlib.util
 os.environ['OLB_RELOGIO_FIXO'] = '1'
@@ -23,7 +24,7 @@ def tabela(M, nome):
     return [dict(r) for r in M.bd.db.execute('SELECT * FROM %s ORDER BY rowid' % nome)]
 
 def dados(M):
-    d = {'versao_pacote': '2.2.0', 'aviso': mot.AVISO, 'data_padrao': '2024-01-10',
+    d = {'versao_pacote': '2.3.0', 'aviso': mot.AVISO, 'data_padrao': '2024-01-10',
          'tabelas': {n: tabela(M, n) for n in ('norma', 'dispositivo', 'versao', 'relacao', 'decisao_judicial', 'decisao_humana', 'ingest_log')}}
     vet = {}
     for vid, linha in zip(M.ids, M.M):
@@ -108,6 +109,8 @@ def main():
     abc = importlib.util.module_from_spec(sc); sc.loader.exec_module(abc); abc.main()   # v2.2.0: abas do ciclo de vida do ato e dos dados inválidos
     sd = importlib.util.spec_from_file_location('abas_extras', os.path.join(RAIZ, 'tools', 'montar_abas_extras.py'))
     abx = importlib.util.module_from_spec(sd); sd.loader.exec_module(abx); abx.main()   # v2.2.0: consultas, catálogo de regras e hierarquia
+    sr = importlib.util.spec_from_file_location('aba_roteador', os.path.join(RAIZ, 'tools', 'montar_aba_roteador.py'))
+    abr = importlib.util.module_from_spec(sr); sr.loader.exec_module(abr); abr.main()   # v2.3.0: aba Roteador e esperado do teste de paridade
     print('demo exportada em', DEMO)
 
 if __name__ == '__main__':

@@ -1,8 +1,14 @@
-# Motor da OLB v2.2.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
+# Motor da OLB v2.3.0 · Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 # Caso sintético. API HTTP do motor público de busca. Somente leitura, exceto a decisão humana na fila de revisão.
 import os, sys, importlib.util
 from flask import Flask, jsonify, request, send_from_directory
 AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+from roteador.roteador import Roteador, carregar_politica
+from roteador.executor import Executor
+from roteador.adaptadores import ParadaPorCota
+from roteador.cache import CacheExato
+from roteador.registro import RegistroEncadeado
 spec = importlib.util.spec_from_file_location('mot', os.path.join(AQUI, 'motor.py')); mot = importlib.util.module_from_spec(spec); sys.modules['mot'] = mot; spec.loader.exec_module(mot)
 
 def criar_app(motor=None):
@@ -35,6 +41,26 @@ def criar_app(motor=None):
         try: r = M.decidir(j.get('relacao_id', ''), j.get('autor', ''), j.get('cargo', ''), j.get('justificativa', ''), j.get('resultado', ''))
         except ValueError as e: return jsonify(erro=str(e)), 422
         return jsonify(r)
+    # ---- Roteador de modelos (v2.3.0). A decisão é sempre disponível. A execução real só com OLB_ROTEADOR_REAL=1.
+    ROT = Roteador(); REG = RegistroEncadeado(); CACHE = CacheExato()
+    def real_habilitado(): return os.environ.get('OLB_ROTEADOR_REAL') == '1'
+    @app.get('/api/roteador/politica')
+    def rot_politica(): return jsonify(ROT.p)
+    @app.get('/api/roteador/estado')
+    def rot_estado(): return jsonify({'real_habilitado': real_habilitado(), 'eventos_no_registro': len(REG.itens), 'cadeia_integra': REG.verificar()[0]})
+    @app.post('/api/roteador/decidir')
+    def rot_decidir():
+        j = request.get_json(force=True)
+        return jsonify(ROT.decidir(j.get('texto', ''), j.get('tarefa') or 'geral', j.get('classe'), j.get('saude') or {}))
+    @app.post('/api/roteador/executar')
+    def rot_executar():
+        if not real_habilitado(): return jsonify(erro='execução real desligada. Defina OLB_ROTEADOR_REAL=1 ao iniciar o servidor, com o Ollama aberto.'), 403
+        j = request.get_json(force=True); ex = Executor(ROT, cache=CACHE, registro=REG, mascarar_envio=True)
+        try: r = ex.executar(j.get('texto', ''), j.get('tarefa') or 'geral', j.get('classe'), j.get('saude') or {})
+        except ValueError as e: return jsonify(erro=str(e)), 422
+        except ParadaPorCota as e: return jsonify(erro='parada por cota: ' + e.motivo), 429
+        if r.get('resposta') is None: return jsonify(erro=r.get('erro', 'sem resposta') + (' (motivo: %s)' % r['decisao']['motivo_sem_rota'] if r['decisao'].get('motivo_sem_rota') else ''), decisao=r['decisao']), 200
+        u = REG.itens[-1]; r['registro'] = {'seq': u['seq'], 'hash': u['hash']}; return jsonify(r)
     @app.get('/api/regras')
     def regras():
         v, origem = M.regras.validacao()

@@ -1,0 +1,312 @@
+{
+ "inicio_unix": 1797685883.550999,
+ "politica": "2.3.0-dev.1",
+ "etapas": {
+  "modelos": {
+   "slm-local": true,
+   "dominio-medico-local": true,
+   "embeddings": true
+  },
+  "local": {
+   "resumo": {
+    "geral": {
+     "execucoes": 6,
+     "respondidas": 6,
+     "qualidade": 0.333,
+     "latencia_mediana_ms": 225.55,
+     "tokens_medios": 52.7
+    },
+    "extracao": {
+     "execucoes": 6,
+     "respondidas": 6,
+     "qualidade": 1.0,
+     "latencia_mediana_ms": 108.8,
+     "tokens_medios": 127.0
+    },
+    "resumo": {
+     "execucoes": 3,
+     "respondidas": 3,
+     "qualidade": 1.0,
+     "latencia_mediana_ms": 475.9,
+     "tokens_medios": 148.7
+    }
+   },
+   "linhas": [
+    {
+     "tarefa": "geral",
+     "tentativa": 1,
+     "ms": 3437.3,
+     "tokens": 63,
+     "passou": false,
+     "resposta_inicio": "Um dispositivo legal em uma lei é a **disposição escrita e específica que estabelece regras, direitos, obrigações ou pro"
+    },
+    {
+     "tarefa": "geral",
+     "tentativa": 2,
+     "ms": 385.6,
+     "tokens": 58,
+     "passou": true,
+     "resposta_inicio": "Em uma lei, um dispositivo legal é uma disposição, regra ou artigo específico que estabelece um direito, dever, sanção o"
+    },
+    {
+     "tarefa": "geral",
+     "tentativa": 3,
+     "ms": 359.1,
+     "tokens": 57,
+     "passou": true,
+     "resposta_inicio": "Em uma lei, um dispositivo legal é uma disposição ou artigo específico que estabelece uma regra, obrigação, direito ou s"
+    },
+    {
+     "tarefa": "geral",
+     "tentativa": 1,
+     "ms": 92.0,
+     "tokens": 46,
+     "passou": false,
+     "resposta_inicio": "SUSEP"
+    },
+    {
+     "tarefa": "geral",
+     "tentativa": 2,
+     "ms": 57.6,
+     "tokens": 46,
+     "passou": false,
+     "resposta_inicio": "SUSEP"
+    },
+    {
+     "tarefa": "geral",
+     "tentativa": 3,
+     "ms": 57.5,
+     "tokens": 46,
+     "passou": false,
+     "resposta_inicio": "SUSEP"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 1,
+     "ms": 151.4,
+     "tokens": 131,
+     "passou": true,
+     "resposta_inicio": "18 de agosto de 2026"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 2,
+     "ms": 108.7,
+     "tokens": 131,
+     "passou": true,
+     "resposta_inicio": "18 de agosto de 2026"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 3,
+     "ms": 108.9,
+     "tokens": 131,
+     "passou": true,
+     "resposta_inicio": "18 de agosto de 2026"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 1,
+     "ms": 148.5,
+     "tokens": 123,
+     "passou": true,
+     "resposta_inicio": "5 de janeiro de 2027"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 2,
+     "ms": 108.3,
+     "tokens": 123,
+     "passou": true,
+     "resposta_inicio": "5 de janeiro de 2027"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 3,
+     "ms": 108.7,
+     "tokens": 123,
+     "passou": true,
+     "resposta_inicio": "5 de janeiro de 2027"
+    },
+    {
+     "tarefa": "resumo",
+     "tentativa": 1,
+     "ms": 475.9,
+     "tokens": 151,
+     "passou": true,
+     "resposta_inicio": "A Lei 15.040/2024 regulamenta seguros. A Resolução CNSP 496/2026 entra em vigor em 05/01/2027."
+    },
+    {
+     "tarefa": "resumo",
+     "tentativa": 2,
+     "ms": 512.0,
+     "tokens": 151,
+     "passou": true,
+     "resposta_inicio": "Lei 15.040/2024 norma seguro privado (art. 50/contratos). Resolução CNSP 496/2026 aplica-se em 2027."
+    },
+    {
+     "tarefa": "resumo",
+     "tentativa": 3,
+     "ms": 387.7,
+     "tokens": 144,
+     "passou": true,
+     "resposta_inicio": "Lei 15.040/2024 regula seguros privados. Resolução CNSP 496/2026 entra em vigor em janeiro de 2027."
+    }
+   ]
+  },
+  "medico": {
+   "resumo": {
+    "medico_sintetico": {
+     "execucoes": 3,
+     "respondidas": 3,
+     "qualidade": 1.0,
+     "latencia_mediana_ms": 2975.4,
+     "tokens_medios": 202.3
+    }
+   },
+   "linhas": [
+    {
+     "tarefa": "medico_sintetico",
+     "tentativa": 1,
+     "ms": 4073.5,
+     "tokens": 165,
+     "passou": true,
+     "resposta_inicio": "Aqui estão duas perguntas que um profissional de saúde faria ao paciente fictício com febre de 38,5°C há dois dias:\n\n1. "
+    },
+    {
+     "tarefa": "medico_sintetico",
+     "tentativa": 2,
+     "ms": 2975.4,
+     "tokens": 236,
+     "passou": true,
+     "resposta_inicio": "Aqui está um texto sintético e duas perguntas que um profissional de saúde faria:\n\n**Texto Sintético (Caso Fictício):**\n"
+    },
+    {
+     "tarefa": "medico_sintetico",
+     "tentativa": 3,
+     "ms": 2497.3,
+     "tokens": 206,
+     "passou": true,
+     "resposta_inicio": "## Caso Fictício: Febre Aguda\n\n**Paciente:** João Silva, 35 anos.\n\n**Sintomas:** Febre de 38,5°C há 48 horas.\n\n**Duas Pe"
+    }
+   ]
+  },
+  "embeddings": {
+   "dimensao": 1024,
+   "ms_tres_textos": 552.3,
+   "cosseno_perguntas_parecidas": 0.893,
+   "cosseno_assuntos_diferentes": 0.221,
+   "cosseno_trigramas_parecidas": 0.788
+  },
+  "nuvem": {
+   "resumo": {
+    "geral": {
+     "execucoes": 4,
+     "respondidas": 4,
+     "qualidade": 1.0,
+     "latencia_mediana_ms": 1211.1,
+     "tokens_medios": 49.0
+    },
+    "extracao": {
+     "execucoes": 4,
+     "respondidas": 4,
+     "qualidade": 1.0,
+     "latencia_mediana_ms": 739.55,
+     "tokens_medios": 118.0
+    },
+    "resumo": {
+     "execucoes": 2,
+     "respondidas": 2,
+     "qualidade": 1.0,
+     "latencia_mediana_ms": 4067.4,
+     "tokens_medios": 143.5
+    }
+   },
+   "linhas": [
+    {
+     "tarefa": "geral",
+     "tentativa": 1,
+     "ms": 1324.1,
+     "tokens": 61,
+     "passou": true,
+     "resposta_inicio": "Um dispositivo legal é cada uma das unidades textuais que compõem uma lei — como artigos, parágrafos, incisos ou alíneas"
+    },
+    {
+     "tarefa": "geral",
+     "tentativa": 2,
+     "ms": 1093.4,
+     "tokens": 61,
+     "passou": true,
+     "resposta_inicio": "Um dispositivo legal é cada uma das unidades textuais que compõem uma lei — como artigos, parágrafos, incisos e alíneas "
+    },
+    {
+     "tarefa": "geral",
+     "tentativa": 1,
+     "ms": 1098.1,
+     "tokens": 37,
+     "passou": true,
+     "resposta_inicio": "CNSP"
+    },
+    {
+     "tarefa": "geral",
+     "tentativa": 2,
+     "ms": 1468.2,
+     "tokens": 37,
+     "passou": true,
+     "resposta_inicio": "CNSP"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 1,
+     "ms": 4179.8,
+     "tokens": 122,
+     "passou": true,
+     "resposta_inicio": "18 de agosto de 2026"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 2,
+     "ms": 747.5,
+     "tokens": 122,
+     "passou": true,
+     "resposta_inicio": "18 de agosto de 2026"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 1,
+     "ms": 600.2,
+     "tokens": 114,
+     "passou": true,
+     "resposta_inicio": "5 de janeiro de 2027"
+    },
+    {
+     "tarefa": "extracao",
+     "tentativa": 2,
+     "ms": 731.6,
+     "tokens": 114,
+     "passou": true,
+     "resposta_inicio": "5 de janeiro de 2027"
+    },
+    {
+     "tarefa": "resumo",
+     "tentativa": 1,
+     "ms": 1580.2,
+     "tokens": 147,
+     "passou": true,
+     "resposta_inicio": "A Lei nº 15.040/2024 regula seguros. A Resolução CNSP nº 496/2026, publicada em agosto de 2026, entra em vigor em 2027."
+    },
+    {
+     "tarefa": "resumo",
+     "tentativa": 2,
+     "ms": 6554.6,
+     "tokens": 140,
+     "passou": true,
+     "resposta_inicio": "A Lei nº 15.040/2024 regula seguros, e a Resolução CNSP nº 496/2026 vigora a partir de janeiro de 2027."
+    }
+   ],
+   "parou_por_cota": false,
+   "pedidos": 10
+  }
+ },
+ "fim_unix": 1797685919.5545018
+}
