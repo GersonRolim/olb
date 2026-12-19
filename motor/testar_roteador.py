@@ -155,6 +155,14 @@ with ServidorFalso('local') as loc2, ServidorFalso('nuvem') as nuv2:
     r1 = E9.executar('texto interno de teste', 'geral', 'restrito')
     r2 = E9.executar('Contribuinte de teste, CPF 529.982.247-25, consultou o processo.', 'geral', 'pessoal')
     t('Q9 dado restrito e dado pessoal em tarefa geral ficam sem rota e nenhum servidor, local ou nuvem, recebe pedido', r1['decisao']['sem_rota'] and r2['decisao']['sem_rota'] and not loc2.recebidos and not nuv2.recebidos)
+# Cache exato com contexto de reutilização
+from roteador.cache import CacheExato as _CE, CacheSimilaridade as _CS
+ce = _CE(); ce.guardar('geral', 'publico', 'qual órgão?', 'CNSP', 'slm-local|p1|fontes-2026-12')
+t('K10 cache exato: mesmo pedido e mesmo contexto reutiliza a resposta', ce.buscar('geral', 'publico', 'qual órgão?', 'slm-local|p1|fontes-2026-12') == 'CNSP')
+t('K11 cache exato: mudou a versão das fontes, a resposta não é reutilizada', ce.buscar('geral', 'publico', 'qual órgão?', 'slm-local|p1|fontes-2027-01') is None)
+t('K12 cache exato: mudou o modelo escolhido, a resposta não é reutilizada', ce.buscar('geral', 'publico', 'qual órgão?', 'nuvem-gemini|p1|fontes-2026-12') is None)
+cs = _CS(limiar=0.5); cs.guardar('geral', 'publico', 'qual órgão edita?', 'CNSP', 'a')
+t('K13 cache por similaridade respeita o contexto', cs.buscar('geral', 'publico', 'qual órgão edita?', 'b') is None and cs.buscar('geral', 'publico', 'qual órgão edita?', 'a') == 'CNSP')
 R_ = 'r' + 'e'  # montado em partes para o teste não casar consigo mesmo
 chaves = ('import ' + R_ + '\n', 'import ' + R_ + ',', ', ' + R_ + ',', ' import ' + R_ + ' ') + tuple(R_ + '.' + f + '(' for f in ('match', 'sub', 'findall', 'compile', 'search'))
 usa_re = [os.path.basename(f) for f in fontes if any(k in open(f, encoding='utf-8').read() for k in chaves)]

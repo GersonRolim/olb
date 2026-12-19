@@ -18,10 +18,14 @@ class Teto:
         if sum(r[1] for r in ult_min) + tokens_previstos > self.lim.get('tokens_por_minuto', 10 ** 9): raise ParadaPorCota('', 'teto local de tokens por minuto')
     def registrar(self, tokens): self.reg.append((self.agora(), tokens))
 class Executor:
-    def __init__(self, roteador=None, urls=None, agora=time.time, cache=None, registro=None, mascarar_envio=False):
+    def __init__(self, roteador=None, urls=None, agora=time.time, cache=None, registro=None, mascarar_envio=False, versao_fontes=''):
+        self.versao_fontes = versao_fontes  # versão das fontes consultadas (por exemplo, do pacote ou do acervo normativo); entra no contexto do cache
         self.r = roteador or Roteador(); self.urls = urls or {}; self.agora = agora; self.eventos = []
         self.cache, self.registro, self.mascarar_envio = cache, registro, mascarar_envio
         self.tetos = {m['id']: Teto(m.get('teto_local'), agora) for m in self.r.p['modelos'] if m.get('teto_local')}
+    def _contexto_cache(self, d):
+        # Condições de reutilização: modelo escolhido, versão da política e versão das fontes. Permissões por usuário não são modeladas nesta versão.
+        return '%s|%s|%s' % (d['escolhido'], self.r.p.get('versao_politica', ''), self.versao_fontes)
     def _evento(self, texto, d, resultado, **extra):
         # Só hash e tamanho do texto. O trecho do texto aparece apenas quando a classe é pública.
         e = {'texto_sha256': sha256_texto(texto), 'caracteres': len(texto), 'classe': d['classe'], 'tarefa': d['tarefa'],
@@ -35,7 +39,7 @@ class Executor:
         if d['sem_rota']:
             self._evento(texto, d, 'sem_rota'); return {'decisao': d, 'resposta': None, 'erro': 'sem rota permitida', 'tentativas': tentativas}
         if self.cache:
-            achado = self.cache.buscar(tarefa, d['classe'], texto)
+            achado = self.cache.buscar(tarefa, d['classe'], texto, self._contexto_cache(d))
             if achado is not None:
                 self._evento(texto, d, 'cache'); return {'decisao': d, 'modelo_usado': 'cache', 'resposta': achado, 'uso': {}, 'latencia_ms': 0.0, 'tentativas': tentativas, 'do_cache': True}
         enviado, mapa = (mascarar(texto) if self.mascarar_envio else (texto, {}))
@@ -53,7 +57,7 @@ class Executor:
                 if teto: teto.registrar(uso.get('total_tokens', 0))
                 tentativas.append({'modelo': mid, 'resultado': 'ok'})
                 resposta = restaurar(j['texto'], mapa) if mapa else j['texto']
-                if self.cache: self.cache.guardar(tarefa, d['classe'], texto, resposta)
+                if self.cache: self.cache.guardar(tarefa, d['classe'], texto, resposta, self._contexto_cache(d))
                 self._evento(texto, d, 'ok', modelo=mid, uso=uso, latencia_ms=ms, mascarado=bool(mapa))
                 return {'decisao': d, 'modelo_usado': mid, 'resposta': resposta, 'uso': uso, 'latencia_ms': ms, 'tentativas': tentativas}
             except ParadaPorCota as e:

@@ -9,6 +9,7 @@ Acrescenta o roteador de modelos de referência. Funcionalidade nova retrocompat
 - Acrescentado: `motor/roteador/` (classe do dado, cinco passos ordenados, adaptadores Ollama e Gemini, máscara, caches exato e por similaridade, registro encadeado por hash, política versionada, porta em JavaScript `roteador.js`).
 - Acrescentado: qualidades medidas na política, com data e amostra, e mínimo de 0,8 para a tarefa geral. Efeito: dado restrito ou pessoal em tarefa geral fica sem rota por qualidade, e a nuvem não é usada.
 - Acrescentado: aba "Roteador" (`motor/static/index.html`, `docs/demo/`), rotas `/api/roteador/*` em `motor/api.py`, `tools/montar_aba_roteador.py` e o teste de paridade `motor/testes/paridade_roteador.js` (1650 decisões, com variantes de política para o limite do mínimo e a ordem de custo).
+- Corrigido: o cache exato e o cache por similaridade só reutilizam uma resposta com o mesmo contexto (modelo escolhido, versão da política e versão das fontes). Testes K10 a K13. Permissões por usuário não são modeladas nesta versão.
 - Corrigido: com mínimo de qualidade maior que zero, modelo sem medida não passa mais pelo passo 3 (falha fechada). Testes Q7 a Q9 e variante de paridade `sem_medida_com_minimo`, com controle positivo.
 - Acrescentado: na etapa 6 da bateria, dois casos sem rota (dado restrito e dado pessoal em tarefa geral, com o mínimo), com a contagem de pedidos enviados.
 - Acrescentado: `motor/bateria_real.py` e `docs/bateria-real-2026-12-19/` (relatório, medições e registro encadeado).
