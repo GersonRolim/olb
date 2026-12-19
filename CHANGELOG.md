@@ -2,6 +2,19 @@
 
 O formato segue a ordem cronológica inversa. Cada versão tem DOI próprio no Zenodo (DOI de conceito: 10.5281/zenodo.24085121).
 
+## 2.3.0 (em preparação, 19 de dezembro de 2026)
+
+Acrescenta o roteador de modelos de referência. Funcionalidade nova retrocompatível, numeração a confirmar pelos autores na publicação. DOI: a atribuir pelo Zenodo.
+
+- Acrescentado: `motor/roteador/` (classe do dado, cinco passos ordenados, adaptadores Ollama e Gemini, máscara, caches exato e por similaridade, registro encadeado por hash, política versionada, porta em JavaScript `roteador.js`).
+- Acrescentado: qualidades medidas na política, com data e amostra, e mínimo de 0,8 para a tarefa geral. Efeito: dado restrito ou pessoal em tarefa geral fica sem rota por qualidade, e a nuvem não é usada.
+- Acrescentado: aba "Roteador" (`motor/static/index.html`, `docs/demo/`), rotas `/api/roteador/*` em `motor/api.py`, `tools/montar_aba_roteador.py` e o teste de paridade `motor/testes/paridade_roteador.js` (1550 decisões, com variantes de política para o limite do mínimo e a ordem de custo).
+- Acrescentado: `motor/bateria_real.py` e `docs/bateria-real-2026-12-19/` (relatório, medições e registro encadeado).
+- Acrescentado: etapa "roteador de modelos" em `tools/rodar_todos_os_testes.py`, e `requirements.txt` na raiz.
+- Corrigido (documentação): o README informava Java 11 ou superior sem dizer a versão testada (Java 21) e não listava as dependências Python (inclui `lxml`).
+- Inalterado: classes, propriedades e as 93 regras SHACL. Nenhum arquivo de `docs/` na raiz foi alterado, e `SHA256SUMS.txt` segue com as mesmas somas.
+- Limites: a amostra da bateria é pequena (3 repetições no modelo local, 2 na nuvem, uma rodada por configuração, texto sintético ou público) e o critério de qualidade é a presença de palavras esperadas. A qualidade do modelo médico não foi medida.
+
 ## 2.2.0 (18 de dezembro de 2026)
 
 Corretiva, decorrente da auditoria independente da 2.1.1 (RVAO, pasta `rvao/`). Numeração 2.2.0 decidida pelos autores: funcionalidade nova retrocompatível (três módulos, catálogo, porta de qualidade) e mudança no fechamento de importações.

@@ -1,0 +1,9 @@
+# Dependências Python do pacote OLB (versões mínimas testadas). O roteador de modelos (motor/roteador) usa só a biblioteca padrão.
+rdflib>=7.0
+pyshacl>=0.26
+numpy>=1.26
+lxml>=5.0
+lark>=1.1
+flask>=3.0
+# Só para capturar as telas (motor/telas.py). Opcional:
+# playwright>=1.45
