@@ -24,4 +24,4 @@ Limites que a leitura exige:
 - A pergunta "qual órgão edita as diretrizes da política de seguros privados" o modelo local errou em todas as tentativas das quatro rodadas (resposta SUSEP, correta CNSP). O Gemini acertou todas.
 - A variação da qualidade local na tarefa geral entre as rodadas (0,33 a 0,50) vem do critério de palavra esperada da primeira pergunta, que é fraco: uma definição correta pode não conter a palavra "artigo".
 - A latência da nuvem variou entre rodadas (resumo: 4,07 s em uma, 0,76 s em outra). A do local é estável depois da primeira chamada, que carrega o modelo (cerca de 3,5 s).
-- O mínimo de 0,8 é parâmetro de teste. Nenhum valor aqui é decisão de política.
+- Na etapa 6, o mínimo de 0,8 é parâmetro de teste. A decisão de política (mínimo 0,8 na tarefa geral, aceita por Gerson Rolim em 19 dez 2026) está registrada em `motor/roteador/politica.json`, com data e consequência.
