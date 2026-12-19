@@ -143,6 +143,18 @@ with ServidorFalso('lg') as lg:
 pol = open(os.path.join(AQUI, 'roteador', 'politica.json'), encoding='utf-8').read()
 t('S1 a política versionada não contém chave de API', not contem_chave(pol) and 'AIza' not in pol.replace('AIza"', ''))
 fontes = [os.path.join(AQUI, 'roteador', f) for f in os.listdir(os.path.join(AQUI, 'roteador')) if f.endswith('.py')] + [os.path.abspath(__file__)]
+# Qualidade não medida com mínimo exigido: falha fechada
+import copy as _cp
+Pq = _cp.deepcopy(carregar_politica()); Pq['qualidade_minima']['medico_sintetico'] = 0.5
+dq = Roteador(Pq).decidir('caso sintético', 'medico_sintetico', 'publico')
+t('Q7 com mínimo maior que zero, modelo sem medida não passa e o pedido fica sem rota por qualidade', dq['sem_rota'] and dq['motivo_sem_rota'] == 'qualidade')
+t('Q8 com mínimo zero, modelo sem medida segue e o registro diz não medida', Roteador().decidir('caso sintético', 'medico_sintetico', 'publico')['escolhido'] == 'dominio-medico-local')
+# Sem rota: nenhum servidor recebe pedido
+with ServidorFalso('local') as loc2, ServidorFalso('nuvem') as nuv2:
+    E9 = Executor(urls={'slm-local': loc2.url, 'dominio-medico-local': loc2.url, 'nuvem-gemini': nuv2.url})
+    r1 = E9.executar('texto interno de teste', 'geral', 'restrito')
+    r2 = E9.executar('Contribuinte de teste, CPF 529.982.247-25, consultou o processo.', 'geral', 'pessoal')
+    t('Q9 dado restrito e dado pessoal em tarefa geral ficam sem rota e nenhum servidor, local ou nuvem, recebe pedido', r1['decisao']['sem_rota'] and r2['decisao']['sem_rota'] and not loc2.recebidos and not nuv2.recebidos)
 R_ = 'r' + 'e'  # montado em partes para o teste não casar consigo mesmo
 chaves = ('import ' + R_ + '\n', 'import ' + R_ + ',', ', ' + R_ + ',', ' import ' + R_ + ' ') + tuple(R_ + '.' + f + '(' for f in ('match', 'sub', 'findall', 'compile', 'search'))
 usa_re = [os.path.basename(f) for f in fontes if any(k in open(f, encoding='utf-8').read() for k in chaves)]

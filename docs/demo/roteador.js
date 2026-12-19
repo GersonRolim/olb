@@ -78,7 +78,7 @@
     for (const m of c2t) {
       const q = (m.qualidade && m.qualidade[tarefa] !== undefined) ? m.qualidade[tarefa] : null;
       notas[m.id] = q !== null ? q : 'nao_medida';
-      if (q === null || q >= minimo) c3.push(m);
+      if ((q === null && minimo <= 0) || (q !== null && q >= minimo)) c3.push(m);
     }
     passos.push({ passo: 3, nome: 'qualidade medida', tarefa: tarefa, antes: c2.map(m => m.id), aptos_para_tarefa: c2t.map(m => m.id), depois: c3.map(m => m.id), qualidade: notas });
     const c4 = c3.slice().sort((a, b) => compararChaves(chaveCusto(a), chaveCusto(b)));

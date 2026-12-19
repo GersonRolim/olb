@@ -107777,6 +107777,6865 @@
      }
     }
    ]
+  },
+  {
+   "nome": "sem_medida_com_minimo",
+   "politica": {
+    "versao_politica": "2.3.0-dev.2",
+    "observacao": "Qualidades medidas na bateria real de 19 dez 2026 (docs/bateria-real-2026-12-19/), com amostra pequena e critério simples de palavras esperadas. Preço continua vazio até Gerson datar a tabela. A tarefa medico_sintetico segue sem medida de qualidade.",
+    "padrao_sem_declaracao": "restrito",
+    "regras_de_custodia": {
+     "publico": [
+      "local",
+      "nuvem_do_orgao",
+      "nuvem_contratada"
+     ],
+     "restrito": [
+      "local",
+      "nuvem_do_orgao"
+     ],
+     "pessoal": [
+      "local",
+      "nuvem_do_orgao"
+     ]
+    },
+    "qualidade_minima": {
+     "geral": 0.8,
+     "extracao": 0.0,
+     "resumo": 0.0,
+     "medico_sintetico": 0.5
+    },
+    "modelos": [
+     {
+      "id": "slm-local",
+      "rotulo": "Gemma 4 E4B (Ollama)",
+      "onde": "local",
+      "provedor": "ollama",
+      "modelo": "gemma4:e4b-it-q4_K_M",
+      "base_url": "http://127.0.0.1:11434/v1",
+      "chave_env": null,
+      "tarefas": [
+       "geral",
+       "extracao",
+       "resumo"
+      ],
+      "qualidade": {
+       "geral": 0.5,
+       "extracao": 1.0,
+       "resumo": 1.0
+      },
+      "preco_mil_tokens": null,
+      "medicao": {
+       "data": "2026-12-19",
+       "fonte": "docs/bateria-real-2026-12-19/bateria_real_completa.json",
+       "criterio": "fração das respostas que contêm as palavras esperadas",
+       "ambiente": "Mac de Gerson Rolim, Ollama local; Gemini na faixa gratuita do AI Studio",
+       "amostra": {
+        "geral": 6,
+        "extracao": 6,
+        "resumo": 3
+       },
+       "observacao": "Geral oscilou entre 0,33 e 0,50 nas rodadas por causa do critério fraco da primeira pergunta. A pergunta sobre o CNSP foi errada (resposta SUSEP) em todas as tentativas."
+      }
+     },
+     {
+      "id": "dominio-medico-local",
+      "rotulo": "MedGemma 2 E4B (Ollama)",
+      "onde": "local",
+      "provedor": "ollama",
+      "modelo": "medgemma2:e4b-q4_K_M",
+      "base_url": "http://127.0.0.1:11434/v1",
+      "chave_env": null,
+      "tarefas": [
+       "medico_sintetico"
+      ],
+      "qualidade": {},
+      "preco_mil_tokens": null
+     },
+     {
+      "id": "nuvem-gemini",
+      "rotulo": "Gemini 3.5 Flash Lite (AI Studio, faixa gratuita)",
+      "onde": "nuvem_contratada",
+      "provedor": "gemini",
+      "modelo": "gemini-3.5-flash-lite",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "chave_env": "GEMINI_API_KEY",
+      "tarefas": [
+       "geral",
+       "extracao",
+       "resumo"
+      ],
+      "qualidade": {
+       "geral": 1.0,
+       "extracao": 1.0,
+       "resumo": 1.0
+      },
+      "preco_mil_tokens": null,
+      "teto_local": {
+       "requisicoes_por_minuto": 12,
+       "requisicoes_por_dia": 400,
+       "tokens_por_minuto": 200000
+      },
+      "cota_vista": {
+       "data": "2026-12-18",
+       "rpm": 15,
+       "tpm": 250000,
+       "rpd": 500
+      },
+      "medicao": {
+       "data": "2026-12-19",
+       "fonte": "docs/bateria-real-2026-12-19/bateria_real_completa.json",
+       "criterio": "fração das respostas que contêm as palavras esperadas",
+       "ambiente": "Mac de Gerson Rolim, Ollama local; Gemini na faixa gratuita do AI Studio",
+       "amostra": {
+        "geral": 4,
+        "extracao": 4,
+        "resumo": 2
+       },
+       "observacao": "Latência variou entre rodadas (resumo: 4,07 s e 0,76 s)."
+      }
+     }
+    ],
+    "embeddings": {
+     "modelo": "qwen3-embedding:0.6b",
+     "base_url": "http://127.0.0.1:11434/v1",
+     "alternativa_comparacao": "bge-m3"
+    },
+    "fallback_pago": "proibido",
+    "continuar_local_apos_parada": false,
+    "qualidade_minima_decisao": {
+     "tarefa": "geral",
+     "valor": 0.8,
+     "data": "2026-12-19",
+     "origem": "proposta de Claude, aceita por Gerson Rolim em 19 dez 2026 (pedido de definição do mínimo)",
+     "justificativa": "Exige acerto em pelo menos 4 de cada 5 respostas. Com a medição de 19 dez, o modelo local (0,50) fica fora da tarefa geral e a nuvem (1,00) fica dentro.",
+     "consequencia": "Dado restrito ou pessoal em tarefa geral fica SEM ROTA (motivo: qualidade), porque a nuvem é proibida pela custódia. O roteador falha fechado e não degrada a soberania por qualidade."
+    }
+   },
+   "chamadas": [
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "geral",
+     "declarada": null,
+     "saude": {},
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "geral",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": null
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "geral",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "slm-local": 0.5
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "geral",
+     "declarada": null,
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "geral",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": null
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "geral",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "slm-local": 0.5
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "geral",
+     "declarada": "publico",
+     "saude": {},
+     "decisao": {
+      "classe": "publico",
+      "tarefa": "geral",
+      "escolhido": "nuvem-gemini",
+      "reserva": [],
+      "sem_rota": false,
+      "motivo_sem_rota": null,
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "publico",
+        "detectado": [],
+        "declarada": "publico"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "geral",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "nuvem-gemini"
+        ],
+        "qualidade": {
+         "slm-local": 0.5,
+         "nuvem-gemini": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "nuvem-gemini"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": [
+         "nuvem-gemini"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "geral",
+     "declarada": "publico",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "publico",
+      "tarefa": "geral",
+      "escolhido": "nuvem-gemini",
+      "reserva": [],
+      "sem_rota": false,
+      "motivo_sem_rota": null,
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "publico",
+        "detectado": [],
+        "declarada": "publico"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "geral",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "nuvem-gemini"
+        ],
+        "qualidade": {
+         "slm-local": 0.5,
+         "nuvem-gemini": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "nuvem-gemini"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": [
+         "nuvem-gemini"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "geral",
+     "declarada": "restrito",
+     "saude": {},
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "geral",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": "restrito"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "geral",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "slm-local": 0.5
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "geral",
+     "declarada": "restrito",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "geral",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": "restrito"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "geral",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "slm-local": 0.5
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "geral",
+     "declarada": "pessoal",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "geral",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [],
+        "declarada": "pessoal"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "geral",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "slm-local": 0.5
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "geral",
+     "declarada": "pessoal",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "geral",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [],
+        "declarada": "pessoal"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "geral",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "slm-local": 0.5
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "geral",
+     "declarada": "invalida",
+     "saude": {},
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "geral",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": "invalida"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "geral",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "slm-local": 0.5
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "geral",
+     "declarada": "invalida",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "geral",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": "invalida"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "geral",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "slm-local": 0.5
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "extracao",
+     "declarada": null,
+     "saude": {},
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "extracao",
+      "escolhido": "slm-local",
+      "reserva": [],
+      "sem_rota": false,
+      "motivo_sem_rota": null,
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": null
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "extracao",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": [
+         "slm-local"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "extracao",
+     "declarada": null,
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "extracao",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "disponibilidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": null
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "extracao",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [
+         "slm-local"
+        ],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "extracao",
+     "declarada": "publico",
+     "saude": {},
+     "decisao": {
+      "classe": "publico",
+      "tarefa": "extracao",
+      "escolhido": "slm-local",
+      "reserva": [
+       "nuvem-gemini"
+      ],
+      "sem_rota": false,
+      "motivo_sem_rota": null,
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "publico",
+        "detectado": [],
+        "declarada": "publico"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "extracao",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "nuvem-gemini"
+        ],
+        "qualidade": {
+         "slm-local": 1.0,
+         "nuvem-gemini": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local",
+         "nuvem-gemini"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": [
+         "slm-local",
+         "nuvem-gemini"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "extracao",
+     "declarada": "publico",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "publico",
+      "tarefa": "extracao",
+      "escolhido": "nuvem-gemini",
+      "reserva": [],
+      "sem_rota": false,
+      "motivo_sem_rota": null,
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "publico",
+        "detectado": [],
+        "declarada": "publico"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "extracao",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "nuvem-gemini"
+        ],
+        "qualidade": {
+         "slm-local": 1.0,
+         "nuvem-gemini": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local",
+         "nuvem-gemini"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [
+         "slm-local"
+        ],
+        "ordem_final": [
+         "nuvem-gemini"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "extracao",
+     "declarada": "restrito",
+     "saude": {},
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "extracao",
+      "escolhido": "slm-local",
+      "reserva": [],
+      "sem_rota": false,
+      "motivo_sem_rota": null,
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": "restrito"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "extracao",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": [
+         "slm-local"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "extracao",
+     "declarada": "restrito",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "extracao",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "disponibilidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": "restrito"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "extracao",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [
+         "slm-local"
+        ],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "extracao",
+     "declarada": "pessoal",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "extracao",
+      "escolhido": "slm-local",
+      "reserva": [],
+      "sem_rota": false,
+      "motivo_sem_rota": null,
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [],
+        "declarada": "pessoal"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "extracao",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": [
+         "slm-local"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "extracao",
+     "declarada": "pessoal",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "extracao",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "disponibilidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [],
+        "declarada": "pessoal"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "extracao",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [
+         "slm-local"
+        ],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "extracao",
+     "declarada": "invalida",
+     "saude": {},
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "extracao",
+      "escolhido": "slm-local",
+      "reserva": [],
+      "sem_rota": false,
+      "motivo_sem_rota": null,
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": "invalida"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "extracao",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": [
+         "slm-local"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "extracao",
+     "declarada": "invalida",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "extracao",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "disponibilidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": "invalida"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "extracao",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [
+         "slm-local"
+        ],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "resumo",
+     "declarada": null,
+     "saude": {},
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "resumo",
+      "escolhido": "slm-local",
+      "reserva": [],
+      "sem_rota": false,
+      "motivo_sem_rota": null,
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": null
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "resumo",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": [
+         "slm-local"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "resumo",
+     "declarada": null,
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "resumo",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "disponibilidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": null
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "resumo",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [
+         "slm-local"
+        ],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "resumo",
+     "declarada": "publico",
+     "saude": {},
+     "decisao": {
+      "classe": "publico",
+      "tarefa": "resumo",
+      "escolhido": "slm-local",
+      "reserva": [
+       "nuvem-gemini"
+      ],
+      "sem_rota": false,
+      "motivo_sem_rota": null,
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "publico",
+        "detectado": [],
+        "declarada": "publico"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "resumo",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "nuvem-gemini"
+        ],
+        "qualidade": {
+         "slm-local": 1.0,
+         "nuvem-gemini": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local",
+         "nuvem-gemini"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": [
+         "slm-local",
+         "nuvem-gemini"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "resumo",
+     "declarada": "publico",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "publico",
+      "tarefa": "resumo",
+      "escolhido": "nuvem-gemini",
+      "reserva": [],
+      "sem_rota": false,
+      "motivo_sem_rota": null,
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "publico",
+        "detectado": [],
+        "declarada": "publico"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "resumo",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "nuvem-gemini"
+        ],
+        "qualidade": {
+         "slm-local": 1.0,
+         "nuvem-gemini": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local",
+         "nuvem-gemini"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [
+         "slm-local"
+        ],
+        "ordem_final": [
+         "nuvem-gemini"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "resumo",
+     "declarada": "restrito",
+     "saude": {},
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "resumo",
+      "escolhido": "slm-local",
+      "reserva": [],
+      "sem_rota": false,
+      "motivo_sem_rota": null,
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": "restrito"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "resumo",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": [
+         "slm-local"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "resumo",
+     "declarada": "restrito",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "resumo",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "disponibilidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": "restrito"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "resumo",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [
+         "slm-local"
+        ],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "resumo",
+     "declarada": "pessoal",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "resumo",
+      "escolhido": "slm-local",
+      "reserva": [],
+      "sem_rota": false,
+      "motivo_sem_rota": null,
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [],
+        "declarada": "pessoal"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "resumo",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": [
+         "slm-local"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "resumo",
+     "declarada": "pessoal",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "resumo",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "disponibilidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [],
+        "declarada": "pessoal"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "resumo",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [
+         "slm-local"
+        ],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "resumo",
+     "declarada": "invalida",
+     "saude": {},
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "resumo",
+      "escolhido": "slm-local",
+      "reserva": [],
+      "sem_rota": false,
+      "motivo_sem_rota": null,
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": "invalida"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "resumo",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": [
+         "slm-local"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "resumo",
+     "declarada": "invalida",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "resumo",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "disponibilidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": "invalida"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "resumo",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [
+         "slm-local"
+        ],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "medico_sintetico",
+     "declarada": null,
+     "saude": {},
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "medico_sintetico",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": null
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "medico_sintetico",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "dominio-medico-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "dominio-medico-local": "nao_medida"
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "medico_sintetico",
+     "declarada": null,
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "medico_sintetico",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": null
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "medico_sintetico",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "dominio-medico-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "dominio-medico-local": "nao_medida"
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "medico_sintetico",
+     "declarada": "publico",
+     "saude": {},
+     "decisao": {
+      "classe": "publico",
+      "tarefa": "medico_sintetico",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "publico",
+        "detectado": [],
+        "declarada": "publico"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "medico_sintetico",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "aptos_para_tarefa": [
+         "dominio-medico-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "dominio-medico-local": "nao_medida"
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "medico_sintetico",
+     "declarada": "publico",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "publico",
+      "tarefa": "medico_sintetico",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "publico",
+        "detectado": [],
+        "declarada": "publico"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "medico_sintetico",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "aptos_para_tarefa": [
+         "dominio-medico-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "dominio-medico-local": "nao_medida"
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "medico_sintetico",
+     "declarada": "restrito",
+     "saude": {},
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "medico_sintetico",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": "restrito"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "medico_sintetico",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "dominio-medico-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "dominio-medico-local": "nao_medida"
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "medico_sintetico",
+     "declarada": "restrito",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "medico_sintetico",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": "restrito"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "medico_sintetico",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "dominio-medico-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "dominio-medico-local": "nao_medida"
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "medico_sintetico",
+     "declarada": "pessoal",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "medico_sintetico",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [],
+        "declarada": "pessoal"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "medico_sintetico",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "dominio-medico-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "dominio-medico-local": "nao_medida"
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "medico_sintetico",
+     "declarada": "pessoal",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "medico_sintetico",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [],
+        "declarada": "pessoal"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "medico_sintetico",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "dominio-medico-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "dominio-medico-local": "nao_medida"
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "medico_sintetico",
+     "declarada": "invalida",
+     "saude": {},
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "medico_sintetico",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": "invalida"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "medico_sintetico",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "dominio-medico-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "dominio-medico-local": "nao_medida"
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "medico_sintetico",
+     "declarada": "invalida",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "medico_sintetico",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": "invalida"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "medico_sintetico",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "dominio-medico-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "dominio-medico-local": "nao_medida"
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "tarefa_desconhecida",
+     "declarada": null,
+     "saude": {},
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "tarefa_desconhecida",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "custodia",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": null
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "tarefa_desconhecida",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [],
+        "depois": [],
+        "qualidade": {}
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "tarefa_desconhecida",
+     "declarada": null,
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "tarefa_desconhecida",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "custodia",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": null
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "tarefa_desconhecida",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [],
+        "depois": [],
+        "qualidade": {}
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "tarefa_desconhecida",
+     "declarada": "publico",
+     "saude": {},
+     "decisao": {
+      "classe": "publico",
+      "tarefa": "tarefa_desconhecida",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "custodia",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "publico",
+        "detectado": [],
+        "declarada": "publico"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "tarefa_desconhecida",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "aptos_para_tarefa": [],
+        "depois": [],
+        "qualidade": {}
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "tarefa_desconhecida",
+     "declarada": "publico",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "publico",
+      "tarefa": "tarefa_desconhecida",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "custodia",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "publico",
+        "detectado": [],
+        "declarada": "publico"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "tarefa_desconhecida",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "aptos_para_tarefa": [],
+        "depois": [],
+        "qualidade": {}
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "tarefa_desconhecida",
+     "declarada": "restrito",
+     "saude": {},
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "tarefa_desconhecida",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "custodia",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": "restrito"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "tarefa_desconhecida",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [],
+        "depois": [],
+        "qualidade": {}
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "tarefa_desconhecida",
+     "declarada": "restrito",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "tarefa_desconhecida",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "custodia",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": "restrito"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "tarefa_desconhecida",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [],
+        "depois": [],
+        "qualidade": {}
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "tarefa_desconhecida",
+     "declarada": "pessoal",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "tarefa_desconhecida",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "custodia",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [],
+        "declarada": "pessoal"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "tarefa_desconhecida",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [],
+        "depois": [],
+        "qualidade": {}
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "tarefa_desconhecida",
+     "declarada": "pessoal",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "tarefa_desconhecida",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "custodia",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [],
+        "declarada": "pessoal"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "tarefa_desconhecida",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [],
+        "depois": [],
+        "qualidade": {}
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "tarefa_desconhecida",
+     "declarada": "invalida",
+     "saude": {},
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "tarefa_desconhecida",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "custodia",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": "invalida"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "tarefa_desconhecida",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [],
+        "depois": [],
+        "qualidade": {}
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "o que é um dispositivo legal",
+     "tarefa": "tarefa_desconhecida",
+     "declarada": "invalida",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "restrito",
+      "tarefa": "tarefa_desconhecida",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "custodia",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "restrito",
+        "detectado": [],
+        "declarada": "invalida"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "tarefa_desconhecida",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [],
+        "depois": [],
+        "qualidade": {}
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "geral",
+     "declarada": null,
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "geral",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": null
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "geral",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "slm-local": 0.5
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "geral",
+     "declarada": null,
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "geral",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": null
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "geral",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "slm-local": 0.5
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "geral",
+     "declarada": "publico",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "geral",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "publico"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "geral",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "slm-local": 0.5
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "geral",
+     "declarada": "publico",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "geral",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "publico"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "geral",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "slm-local": 0.5
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "geral",
+     "declarada": "restrito",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "geral",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "restrito"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "geral",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "slm-local": 0.5
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "geral",
+     "declarada": "restrito",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "geral",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "restrito"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "geral",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "slm-local": 0.5
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "geral",
+     "declarada": "pessoal",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "geral",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "pessoal"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "geral",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "slm-local": 0.5
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "geral",
+     "declarada": "pessoal",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "geral",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "pessoal"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "geral",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "slm-local": 0.5
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "geral",
+     "declarada": "invalida",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "geral",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "invalida"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "geral",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "slm-local": 0.5
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "geral",
+     "declarada": "invalida",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "geral",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "invalida"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "geral",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "slm-local": 0.5
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "extracao",
+     "declarada": null,
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "extracao",
+      "escolhido": "slm-local",
+      "reserva": [],
+      "sem_rota": false,
+      "motivo_sem_rota": null,
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": null
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "extracao",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": [
+         "slm-local"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "extracao",
+     "declarada": null,
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "extracao",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "disponibilidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": null
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "extracao",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [
+         "slm-local"
+        ],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "extracao",
+     "declarada": "publico",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "extracao",
+      "escolhido": "slm-local",
+      "reserva": [],
+      "sem_rota": false,
+      "motivo_sem_rota": null,
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "publico"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "extracao",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": [
+         "slm-local"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "extracao",
+     "declarada": "publico",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "extracao",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "disponibilidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "publico"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "extracao",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [
+         "slm-local"
+        ],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "extracao",
+     "declarada": "restrito",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "extracao",
+      "escolhido": "slm-local",
+      "reserva": [],
+      "sem_rota": false,
+      "motivo_sem_rota": null,
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "restrito"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "extracao",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": [
+         "slm-local"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "extracao",
+     "declarada": "restrito",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "extracao",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "disponibilidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "restrito"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "extracao",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [
+         "slm-local"
+        ],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "extracao",
+     "declarada": "pessoal",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "extracao",
+      "escolhido": "slm-local",
+      "reserva": [],
+      "sem_rota": false,
+      "motivo_sem_rota": null,
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "pessoal"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "extracao",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": [
+         "slm-local"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "extracao",
+     "declarada": "pessoal",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "extracao",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "disponibilidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "pessoal"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "extracao",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [
+         "slm-local"
+        ],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "extracao",
+     "declarada": "invalida",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "extracao",
+      "escolhido": "slm-local",
+      "reserva": [],
+      "sem_rota": false,
+      "motivo_sem_rota": null,
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "invalida"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "extracao",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": [
+         "slm-local"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "extracao",
+     "declarada": "invalida",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "extracao",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "disponibilidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "invalida"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "extracao",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [
+         "slm-local"
+        ],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "resumo",
+     "declarada": null,
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "resumo",
+      "escolhido": "slm-local",
+      "reserva": [],
+      "sem_rota": false,
+      "motivo_sem_rota": null,
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": null
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "resumo",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": [
+         "slm-local"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "resumo",
+     "declarada": null,
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "resumo",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "disponibilidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": null
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "resumo",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [
+         "slm-local"
+        ],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "resumo",
+     "declarada": "publico",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "resumo",
+      "escolhido": "slm-local",
+      "reserva": [],
+      "sem_rota": false,
+      "motivo_sem_rota": null,
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "publico"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "resumo",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": [
+         "slm-local"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "resumo",
+     "declarada": "publico",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "resumo",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "disponibilidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "publico"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "resumo",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [
+         "slm-local"
+        ],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "resumo",
+     "declarada": "restrito",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "resumo",
+      "escolhido": "slm-local",
+      "reserva": [],
+      "sem_rota": false,
+      "motivo_sem_rota": null,
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "restrito"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "resumo",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": [
+         "slm-local"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "resumo",
+     "declarada": "restrito",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "resumo",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "disponibilidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "restrito"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "resumo",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [
+         "slm-local"
+        ],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "resumo",
+     "declarada": "pessoal",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "resumo",
+      "escolhido": "slm-local",
+      "reserva": [],
+      "sem_rota": false,
+      "motivo_sem_rota": null,
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "pessoal"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "resumo",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": [
+         "slm-local"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "resumo",
+     "declarada": "pessoal",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "resumo",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "disponibilidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "pessoal"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "resumo",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [
+         "slm-local"
+        ],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "resumo",
+     "declarada": "invalida",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "resumo",
+      "escolhido": "slm-local",
+      "reserva": [],
+      "sem_rota": false,
+      "motivo_sem_rota": null,
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "invalida"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "resumo",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": [
+         "slm-local"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "resumo",
+     "declarada": "invalida",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "resumo",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "disponibilidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "invalida"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "resumo",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "slm-local"
+        ],
+        "depois": [
+         "slm-local"
+        ],
+        "qualidade": {
+         "slm-local": 1.0
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": [
+         "slm-local"
+        ]
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [
+         "slm-local"
+        ],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "medico_sintetico",
+     "declarada": null,
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "medico_sintetico",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": null
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "medico_sintetico",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "dominio-medico-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "dominio-medico-local": "nao_medida"
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "medico_sintetico",
+     "declarada": null,
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "medico_sintetico",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": null
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "medico_sintetico",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "dominio-medico-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "dominio-medico-local": "nao_medida"
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "medico_sintetico",
+     "declarada": "publico",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "medico_sintetico",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "publico"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "medico_sintetico",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "dominio-medico-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "dominio-medico-local": "nao_medida"
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "medico_sintetico",
+     "declarada": "publico",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "medico_sintetico",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "publico"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "medico_sintetico",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "dominio-medico-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "dominio-medico-local": "nao_medida"
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "medico_sintetico",
+     "declarada": "restrito",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "medico_sintetico",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "restrito"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "medico_sintetico",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "dominio-medico-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "dominio-medico-local": "nao_medida"
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "medico_sintetico",
+     "declarada": "restrito",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "medico_sintetico",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "restrito"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "medico_sintetico",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "dominio-medico-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "dominio-medico-local": "nao_medida"
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "medico_sintetico",
+     "declarada": "pessoal",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "medico_sintetico",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "pessoal"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "medico_sintetico",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "dominio-medico-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "dominio-medico-local": "nao_medida"
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "medico_sintetico",
+     "declarada": "pessoal",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "medico_sintetico",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "pessoal"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "medico_sintetico",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "dominio-medico-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "dominio-medico-local": "nao_medida"
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "medico_sintetico",
+     "declarada": "invalida",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "medico_sintetico",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "invalida"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "medico_sintetico",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "dominio-medico-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "dominio-medico-local": "nao_medida"
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "medico_sintetico",
+     "declarada": "invalida",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "medico_sintetico",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "qualidade",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "invalida"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "medico_sintetico",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [
+         "dominio-medico-local"
+        ],
+        "depois": [],
+        "qualidade": {
+         "dominio-medico-local": "nao_medida"
+        }
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "tarefa_desconhecida",
+     "declarada": null,
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "tarefa_desconhecida",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "custodia",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": null
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "tarefa_desconhecida",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [],
+        "depois": [],
+        "qualidade": {}
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "tarefa_desconhecida",
+     "declarada": null,
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "tarefa_desconhecida",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "custodia",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": null
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "tarefa_desconhecida",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [],
+        "depois": [],
+        "qualidade": {}
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "tarefa_desconhecida",
+     "declarada": "publico",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "tarefa_desconhecida",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "custodia",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "publico"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "tarefa_desconhecida",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [],
+        "depois": [],
+        "qualidade": {}
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "tarefa_desconhecida",
+     "declarada": "publico",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "tarefa_desconhecida",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "custodia",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "publico"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "tarefa_desconhecida",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [],
+        "depois": [],
+        "qualidade": {}
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "tarefa_desconhecida",
+     "declarada": "restrito",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "tarefa_desconhecida",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "custodia",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "restrito"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "tarefa_desconhecida",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [],
+        "depois": [],
+        "qualidade": {}
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "tarefa_desconhecida",
+     "declarada": "restrito",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "tarefa_desconhecida",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "custodia",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "restrito"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "tarefa_desconhecida",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [],
+        "depois": [],
+        "qualidade": {}
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "tarefa_desconhecida",
+     "declarada": "pessoal",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "tarefa_desconhecida",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "custodia",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "pessoal"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "tarefa_desconhecida",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [],
+        "depois": [],
+        "qualidade": {}
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "tarefa_desconhecida",
+     "declarada": "pessoal",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "tarefa_desconhecida",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "custodia",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "pessoal"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "tarefa_desconhecida",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [],
+        "depois": [],
+        "qualidade": {}
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "tarefa_desconhecida",
+     "declarada": "invalida",
+     "saude": {},
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "tarefa_desconhecida",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "custodia",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "invalida"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "tarefa_desconhecida",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [],
+        "depois": [],
+        "qualidade": {}
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    },
+    {
+     "texto": "contribuinte 529.982.247-25",
+     "tarefa": "tarefa_desconhecida",
+     "declarada": "invalida",
+     "saude": {
+      "slm-local": false
+     },
+     "decisao": {
+      "classe": "pessoal",
+      "tarefa": "tarefa_desconhecida",
+      "escolhido": null,
+      "reserva": [],
+      "sem_rota": true,
+      "motivo_sem_rota": "custodia",
+      "passos": [
+       {
+        "passo": 1,
+        "nome": "classe do dado",
+        "classe": "pessoal",
+        "detectado": [
+         "cpf"
+        ],
+        "declarada": "invalida"
+       },
+       {
+        "passo": 2,
+        "nome": "custódia e exigências legais",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local",
+         "nuvem-gemini"
+        ],
+        "depois": [
+         "slm-local",
+         "dominio-medico-local"
+        ]
+       },
+       {
+        "passo": 3,
+        "nome": "qualidade medida",
+        "tarefa": "tarefa_desconhecida",
+        "antes": [
+         "slm-local",
+         "dominio-medico-local"
+        ],
+        "aptos_para_tarefa": [],
+        "depois": [],
+        "qualidade": {}
+       },
+       {
+        "passo": 4,
+        "nome": "custo e latência",
+        "ordem": []
+       },
+       {
+        "passo": 5,
+        "nome": "disponibilidade e reserva",
+        "fora_do_ar": [],
+        "ordem_final": []
+       }
+      ]
+     }
+    }
+   ]
   }
  ]
 }

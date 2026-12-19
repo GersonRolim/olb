@@ -109,6 +109,13 @@ def principal(argv=None):
         caso('publico_geral repetido (cache)', 'Em uma frase, o que é um dispositivo legal em uma lei?', 'geral', 'publico')
         caso('restrito_geral (nunca nuvem)', 'Texto interno de teste, sem dado pessoal: resuma em uma frase o conceito de vigência.', 'resumo', 'restrito')
         caso('pessoal_com_CPF_ficticio', 'Contribuinte de teste, CPF 529.982.247-25, consultou o processo. Resuma em uma frase.', 'resumo', 'pessoal')
+        # Sem rota: com o mínimo da tarefa geral, dado restrito e dado pessoal não podem ir a nenhum modelo
+        pol_sr = copy.deepcopy(pol6); pol_sr['qualidade_minima']['geral'] = a.minimo_geral; E_sr = Executor(Roteador(pol_sr), urls=urls, registro=reg, mascarar_envio=True)
+        for nome_, txt_, cl_ in (('restrito_geral (minimo, sem rota)', 'Texto interno de teste, sem dado pessoal: o que é vigência?', 'restrito'),
+                                 ('pessoal_geral (minimo, sem rota)', 'Contribuinte de teste, CPF 529.982.247-25, perguntou o que é vigência.', 'pessoal')):
+            r_ = E_sr.executar(txt_, 'geral', cl_)
+            casos[nome_] = {'classe': r_['decisao']['classe'], 'sem_rota': r_['decisao']['sem_rota'], 'motivo': r_['decisao'].get('motivo_sem_rota'), 'pedidos_enviados': len(r_.get('tentativas', []))}
+            print('  %-34s %s' % (nome_, casos[nome_]))
         if 'nuvem' in rel['etapas']:
             pol6['qualidade_minima']['geral'] = a.minimo_geral; E.r = Roteador(pol6); E.cache = None
             time.sleep(61)  # respeita o limite por minuto da faixa gratuita

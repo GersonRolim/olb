@@ -43,7 +43,7 @@ Mínimo de 0,8 para a tarefa geral, proposto por Claude e aceito por Gerson Roli
 ## 7. Verificações do código
 
 - 52 verificações em `motor/testar_roteador.py`, com 0 falhas, incluindo propriedade (dado restrito ou pessoal nunca chega à nuvem contratada, em todas as combinações) e controle positivo (um roteador sem o passo de custódia viola a propriedade e o teste acusa).
-- Paridade entre a decisão em Python e em JavaScript (aba Roteador): 1550 decisões, 0 falhas. Controle positivo: três alterações propositais na porta em JavaScript (limite do mínimo, dígito verificador do CPF, ordem do preço desconhecido) são detectadas.
+- Paridade entre a decisão em Python e em JavaScript (aba Roteador): 1650 decisões, 0 falhas. Controle positivo: três alterações propositais na porta em JavaScript (limite do mínimo, dígito verificador do CPF, ordem do preço desconhecido) são detectadas.
 - Nenhum código do roteador usa expressão regular. Um teste varre os arquivos.
 
 ## 8. Limites

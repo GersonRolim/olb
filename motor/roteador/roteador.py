@@ -11,13 +11,14 @@ class Roteador:
     def passo_custodia(self, classe, candidatos):
         permitidos = self.p['regras_de_custodia'][classe]
         return [m for m in candidatos if m['onde'] in permitidos]
-    # Passo 3: qualidade medida. Sem medida, o modelo segue e o registro diz que não foi medido.
+    # Passo 3: qualidade medida. Com mínimo maior que zero, modelo sem medida não passa (falha fechada).
+    # Sem exigência (mínimo zero), o modelo sem medida segue e o registro diz que não foi medido.
     def passo_qualidade(self, tarefa, candidatos):
         minimo = self.p['qualidade_minima'].get(tarefa, 0.0); saida = []; notas = {}
         for m in candidatos:
             q = m.get('qualidade', {}).get(tarefa)
             notas[m['id']] = q if q is not None else 'nao_medida'
-            if q is None or q >= minimo: saida.append(m)
+            if (q is None and minimo <= 0) or (q is not None and q >= minimo): saida.append(m)
         return saida, notas
     # Passo 4: custo e latência. Local não tem cobrança por token. Preço da nuvem vem de tabela datada, ou fica desconhecido.
     def _chave_custo(self, m):

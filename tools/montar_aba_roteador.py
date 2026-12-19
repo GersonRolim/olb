@@ -26,7 +26,8 @@ def variantes(P):
     nc = copy.deepcopy(P['modelos'][2]); nc['id'] = 'nuvem-c'; nc['preco_mil_tokens'] = None
     custo['modelos'][2]['preco_mil_tokens'] = 0.2; custo['modelos'] += [nb, nc]
     alto = copy.deepcopy(P); alto['qualidade_minima'] = {'geral': 0.51, 'extracao': 1.0, 'resumo': 1.0001}
-    return [('real', P), ('limite_do_minimo', lim), ('ordem_de_custo', custo), ('minimos_altos', alto)]
+    semm = copy.deepcopy(P); semm['qualidade_minima']['medico_sintetico'] = 0.5   # modelo sem medida com mínimo exigido
+    return [('real', P), ('limite_do_minimo', lim), ('ordem_de_custo', custo), ('minimos_altos', alto), ('sem_medida_com_minimo', semm)]
 
 def esperado(P):
     saida = []
