@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 # Roteador de referência: cinco passos ordenados. Soberania (passos 1 e 2) é restrição. Custo (passo 4) é otimização.
 import json, os
 from .classificador import classificar

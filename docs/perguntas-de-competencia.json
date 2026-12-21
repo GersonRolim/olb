@@ -1,0 +1,537 @@
+{
+ "versao": "0.1 (proposta)",
+ "nota": "Valores esperados congelados a partir da ABox sintética em 2026-12-21 e conferidos por leitura. Servem como regressão e como cobertura de domínio, não como oráculo independente. CQ-H01 a CQ-H09 são as conferências 1 a 9 de tools/testar_hierarquia_infralegal.py e são perguntas de competência. As demais conferências desse script (10 a 12: conformidade SHACL, dados inválidos, severidades do catálogo) são verificações de validação, não perguntas de competência.",
+ "arquivos": [
+  "caso.ttl",
+  "decisoes-judiciais.ttl",
+  "producao-da-norma.ttl",
+  "linhagem-constitucional.ttl",
+  "marcos-historicos.ttl",
+  "comunidades.ttl",
+  "olb.ttl",
+  "vocab.ttl"
+ ],
+ "perguntas": [
+  {
+   "id": "CQ-01",
+   "pergunta": "Quais versões existem para um dispositivo e em que períodos cada uma vigorou?",
+   "dominio": "versionamento temporal",
+   "consulta": "SELECT ?v ?ini ?fim WHERE { ?v a olb:Versao ; olb:versaoDe <https://w3id.org/olb/comunidades#E_art2_cpt> ; olb:inicioVigencia ?ini . OPTIONAL { ?v olb:fimVigencia ?fim } } ORDER BY ?ini",
+   "esperado": [
+    [
+     "https://w3id.org/olb/comunidades#vE2a",
+     "2018-01-11",
+     "2020-06-02"
+    ],
+    [
+     "https://w3id.org/olb/comunidades#vE2b",
+     "2020-06-02",
+     "2022-08-02"
+    ],
+    [
+     "https://w3id.org/olb/comunidades#vE2c",
+     "2022-08-02",
+     null
+    ]
+   ],
+   "origem": "nova, a partir do caso sintético"
+  },
+  {
+   "id": "CQ-02",
+   "pergunta": "Que tipos de relação normativa existem no grafo e quantas há de cada tipo?",
+   "dominio": "relações normativas",
+   "consulta": "SELECT ?t (COUNT(?r) AS ?n) WHERE { ?r a olb:RelacaoNormativa ; olb:tipoRelacao ?t } GROUP BY ?t ORDER BY ?t",
+   "esperado": [
+    [
+     "https://w3id.org/olb/vocab#altera",
+     "8"
+    ],
+    [
+     "https://w3id.org/olb/vocab#alteracao_vetada",
+     "1"
+    ],
+    [
+     "https://w3id.org/olb/vocab#conflita_com",
+     "2"
+    ],
+    [
+     "https://w3id.org/olb/vocab#converte_em_lei",
+     "1"
+    ],
+    [
+     "https://w3id.org/olb/vocab#distingue",
+     "1"
+    ],
+    [
+     "https://w3id.org/olb/vocab#interpreta",
+     "2"
+    ],
+    [
+     "https://w3id.org/olb/vocab#referencia",
+     "5"
+    ],
+    [
+     "https://w3id.org/olb/vocab#regulamenta",
+     "5"
+    ],
+    [
+     "https://w3id.org/olb/vocab#revoga",
+     "2"
+    ],
+    [
+     "https://w3id.org/olb/vocab#revoga_dispositivo",
+     "2"
+    ],
+    [
+     "https://w3id.org/olb/vocab#revoga_tacitamente",
+     "1"
+    ],
+    [
+     "https://w3id.org/olb/vocab#sucessor_logico_de",
+     "7"
+    ],
+    [
+     "https://w3id.org/olb/vocab#supera",
+     "1"
+    ]
+   ],
+   "origem": "nova, a partir do caso sintético"
+  },
+  {
+   "id": "CQ-03",
+   "pergunta": "Quais relações aguardam decisão humana, isto é, estão no estado proposta?",
+   "dominio": "governança da inferência",
+   "consulta": "SELECT ?r WHERE { ?r a olb:RelacaoNormativa ; olb:estado olbv:proposta } ORDER BY ?r",
+   "esperado": [
+    [
+     "https://w3id.org/olb/caso#R5"
+    ],
+    [
+     "https://w3id.org/olb/caso#R6"
+    ],
+    [
+     "https://w3id.org/olb/cf#L8"
+    ],
+    [
+     "https://w3id.org/olb/comunidades#Rp1"
+    ],
+    [
+     "https://w3id.org/olb/decisoes#R_Ac3_supera_Ac1"
+    ],
+    [
+     "https://w3id.org/olb/decisoes#R_Dec4_distingue_Ac2"
+    ],
+    [
+     "https://w3id.org/olb/mh#R5"
+    ]
+   ],
+   "origem": "nova, a partir do caso sintético"
+  },
+  {
+   "id": "CQ-04",
+   "pergunta": "Quais relações foram inferidas por inteligência artificial?",
+   "dominio": "governança da inferência",
+   "consulta": "SELECT ?r WHERE { ?r olb:camadaOrigem olbv:camadaInferidaIA } ORDER BY ?r",
+   "esperado": [
+    [
+     "https://w3id.org/olb/caso#R5"
+    ],
+    [
+     "https://w3id.org/olb/caso#R6"
+    ],
+    [
+     "https://w3id.org/olb/decisoes#R_Ac3_supera_Ac1"
+    ],
+    [
+     "https://w3id.org/olb/decisoes#R_Dec4_distingue_Ac2"
+    ]
+   ],
+   "origem": "nova, a partir do caso sintético"
+  },
+  {
+   "id": "CQ-05",
+   "pergunta": "Existe relação inferida por inteligência artificial sem evidência registrada?",
+   "dominio": "governança da inferência",
+   "consulta": "SELECT ?r WHERE { ?r olb:camadaOrigem olbv:camadaInferidaIA . FILTER NOT EXISTS { ?r olb:evidencia ?e } }",
+   "esperado": [],
+   "origem": "nova, a partir do caso sintético"
+  },
+  {
+   "id": "CQ-06",
+   "pergunta": "Quais atos revogam outros atos, e que ato é o revogado?",
+   "dominio": "revogação",
+   "consulta": "SELECT ?o ?d WHERE { ?r olb:tipoRelacao olbv:revoga ; olb:origem ?o ; olb:destino ?d } ORDER BY ?o",
+   "esperado": [
+    [
+     "https://w3id.org/olb/mh#CC2002",
+     "https://w3id.org/olb/mh#CC1916"
+    ],
+    [
+     "https://w3id.org/olb/mh#EC11_1978",
+     "https://w3id.org/olb/mh#AI5_1968"
+    ]
+   ],
+   "origem": "nova, a partir do caso sintético"
+  },
+  {
+   "id": "CQ-07",
+   "pergunta": "Quais conflitos entre normas estão registrados?",
+   "dominio": "conflito normativo",
+   "consulta": "SELECT ?o ?d WHERE { ?r olb:tipoRelacao olbv:conflita_com ; olb:origem ?o ; olb:destino ?d } ORDER BY ?o ?d",
+   "esperado": [
+    [
+     "https://w3id.org/olb/caso#LeiB_art1_cpt",
+     "https://w3id.org/olb/caso#DecD_art2_cpt"
+    ],
+    [
+     "https://w3id.org/olb/comunidades#P_art1_cpt",
+     "https://w3id.org/olb/comunidades#E_art2_cpt"
+    ]
+   ],
+   "origem": "nova, a partir do caso sintético"
+  },
+  {
+   "id": "CQ-08",
+   "pergunta": "Quais comandos de alteração existem e que dispositivo cada um tem como alvo?",
+   "dominio": "alteração textual",
+   "consulta": "SELECT ?c ?alvo WHERE { ?c a olb:ComandoAlteracao ; olb:alvo ?alvo } ORDER BY ?c",
+   "esperado": [
+    [
+     "https://w3id.org/olb/caso#C1",
+     "https://w3id.org/olb/caso#LeiA_art5_cpt"
+    ],
+    [
+     "https://w3id.org/olb/caso#C2",
+     "https://w3id.org/olb/caso#LeiA_art7_cpt"
+    ],
+    [
+     "https://w3id.org/olb/caso#C3",
+     "https://w3id.org/olb/caso#LeiC_art9"
+    ]
+   ],
+   "origem": "nova, a partir do caso sintético"
+  },
+  {
+   "id": "CQ-09",
+   "pergunta": "Quais decisões judiciais constam e de que tipo é cada uma?",
+   "dominio": "decisões judiciais",
+   "consulta": "SELECT ?d ?t WHERE { ?d a olb:DecisaoJudicial ; olb:tipoDecisaoJudicial ?t } ORDER BY ?d",
+   "esperado": [
+    [
+     "https://w3id.org/olb/decisoes#Ac1",
+     "https://w3id.org/olb/vocab#acordao"
+    ],
+    [
+     "https://w3id.org/olb/decisoes#Ac2",
+     "https://w3id.org/olb/vocab#acordao"
+    ],
+    [
+     "https://w3id.org/olb/decisoes#Ac3",
+     "https://w3id.org/olb/vocab#acordao"
+    ],
+    [
+     "https://w3id.org/olb/decisoes#Dec4",
+     "https://w3id.org/olb/vocab#decisaoMonocratica"
+    ]
+   ],
+   "origem": "nova, a partir do caso sintético"
+  },
+  {
+   "id": "CQ-10",
+   "pergunta": "Que dispositivos têm mais de uma versão?",
+   "dominio": "versionamento temporal",
+   "consulta": "SELECT ?d (COUNT(?v) AS ?n) WHERE { ?v a olb:Versao ; olb:versaoDe ?d } GROUP BY ?d HAVING (COUNT(?v) > 1) ORDER BY ?d",
+   "esperado": [
+    [
+     "https://w3id.org/olb/caso#LeiA_art5_cpt",
+     "2"
+    ],
+    [
+     "https://w3id.org/olb/caso#LeiA_art7_cpt",
+     "2"
+    ],
+    [
+     "https://w3id.org/olb/comunidades#E_art2_cpt",
+     "3"
+    ]
+   ],
+   "origem": "nova, a partir do caso sintético"
+  },
+  {
+   "id": "CQ-11",
+   "pergunta": "Quantas normas há de cada tipo de norma primária?",
+   "dominio": "tipologia das normas",
+   "consulta": "SELECT ?c (COUNT(?x) AS ?n) WHERE { ?x a ?c . ?c rdfs:subClassOf olb:NormaJuridica } GROUP BY ?c ORDER BY ?c",
+   "esperado": [
+    [
+     "https://w3id.org/olb#AtoInstitucional",
+     "1"
+    ],
+    [
+     "https://w3id.org/olb#Constituicao",
+     "7"
+    ],
+    [
+     "https://w3id.org/olb#DecretoLei",
+     "2"
+    ],
+    [
+     "https://w3id.org/olb#EmendaConstitucional",
+     "2"
+    ],
+    [
+     "https://w3id.org/olb#LeiComplementar",
+     "1"
+    ],
+    [
+     "https://w3id.org/olb#LeiOrdinaria",
+     "17"
+    ],
+    [
+     "https://w3id.org/olb#MedidaProvisoria",
+     "1"
+    ]
+   ],
+   "origem": "nova, a partir do caso sintético"
+  },
+  {
+   "id": "CQ-12",
+   "pergunta": "Que decretos regulamentam que leis?",
+   "dominio": "regulamentação",
+   "consulta": "SELECT ?o ?d WHERE { ?r olb:tipoRelacao olbv:regulamenta ; olb:origem ?o ; olb:destino ?d } ORDER BY ?o ?d",
+   "esperado": [
+    [
+     "https://w3id.org/olb/caso#DecretoD",
+     "https://w3id.org/olb/caso#LeiA"
+    ],
+    [
+     "https://w3id.org/olb/comunidades#DecretoF",
+     "https://w3id.org/olb/comunidades#LeiE"
+    ],
+    [
+     "https://w3id.org/olb/comunidades#InH",
+     "https://w3id.org/olb/comunidades#PortariaG"
+    ],
+    [
+     "https://w3id.org/olb/comunidades#PortariaG",
+     "https://w3id.org/olb/comunidades#DecretoF"
+    ],
+    [
+     "https://w3id.org/olb/mh#Dec1318_1854",
+     "https://w3id.org/olb/mh#Lei601_1850"
+    ]
+   ],
+   "origem": "nova, a partir do caso sintético"
+  },
+  {
+   "id": "CQ-13",
+   "pergunta": "Qual lei é a origem de uma medida provisória convertida em lei?",
+   "dominio": "produção da norma",
+   "consulta": "SELECT ?o ?d WHERE { ?r olb:tipoRelacao olbv:converte_em_lei ; olb:origem ?o ; olb:destino ?d }",
+   "esperado": [
+    [
+     "https://w3id.org/olb/pr#Lei15352",
+     "https://w3id.org/olb/pr#MP1317"
+    ]
+   ],
+   "origem": "nova, a partir do caso sintético"
+  },
+  {
+   "id": "CQ-14",
+   "pergunta": "Quais decisões humanas foram registradas sobre o grafo?",
+   "dominio": "governança da inferência",
+   "consulta": "SELECT ?x WHERE { ?x a olb:Decisao } ORDER BY ?x",
+   "esperado": [
+    [
+     "https://w3id.org/olb/caso#Dec1"
+    ],
+    [
+     "https://w3id.org/olb/caso#Dec2"
+    ]
+   ],
+   "origem": "nova, a partir do caso sintético"
+  },
+  {
+   "id": "CQ-15",
+   "pergunta": "Quantas relações há em cada camada de origem (declarada, inferida por regra, inferida por IA, doutrinária, comunidade)?",
+   "dominio": "proveniência",
+   "consulta": "SELECT ?c (COUNT(?r) AS ?n) WHERE { ?r a olb:RelacaoNormativa ; olb:camadaOrigem ?c } GROUP BY ?c ORDER BY ?c",
+   "esperado": [
+    [
+     "https://w3id.org/olb/vocab#camadaComunidade",
+     "1"
+    ],
+    [
+     "https://w3id.org/olb/vocab#camadaDeclarada",
+     "30"
+    ],
+    [
+     "https://w3id.org/olb/vocab#camadaDoutrinaria",
+     "1"
+    ],
+    [
+     "https://w3id.org/olb/vocab#camadaInferidaIA",
+     "4"
+    ],
+    [
+     "https://w3id.org/olb/vocab#camadaInferidaRegra",
+     "2"
+    ]
+   ],
+   "origem": "nova, a partir do caso sintético"
+  },
+  {
+   "id": "CQ-16",
+   "pergunta": "Quantas relações estão em cada estado do ciclo de vida?",
+   "dominio": "governança da inferência",
+   "consulta": "SELECT ?e (COUNT(?r) AS ?n) WHERE { ?r a olb:RelacaoNormativa ; olb:estado ?e } GROUP BY ?e ORDER BY ?e",
+   "esperado": [
+    [
+     "https://w3id.org/olb/vocab#canonica",
+     "24"
+    ],
+    [
+     "https://w3id.org/olb/vocab#declarada",
+     "6"
+    ],
+    [
+     "https://w3id.org/olb/vocab#pendente",
+     "1"
+    ],
+    [
+     "https://w3id.org/olb/vocab#proposta",
+     "7"
+    ]
+   ],
+   "origem": "nova, a partir do caso sintético"
+  },
+  {
+   "id": "CQ-17",
+   "pergunta": "Que teses e súmulas existem e que decisão ou texto cada uma sintetiza?",
+   "dominio": "precedentes",
+   "consulta": "SELECT ?x WHERE { { ?x a olb:Tese } UNION { ?x a olb:Sumula } } ORDER BY ?x",
+   "esperado": [
+    [
+     "https://w3id.org/olb/decisoes#Sumula100"
+    ],
+    [
+     "https://w3id.org/olb/decisoes#Tese1"
+    ]
+   ],
+   "origem": "nova, a partir do caso sintético"
+  },
+  {
+   "id": "CQ-18",
+   "pergunta": "Que comunidades emergentes foram identificadas?",
+   "dominio": "comunidades",
+   "consulta": "SELECT ?c WHERE { ?c a olb:Comunidade } ORDER BY ?c",
+   "esperado": [
+    [
+     "https://w3id.org/olb/comunidades#ComCadeia"
+    ],
+    [
+     "https://w3id.org/olb/comunidades#ComCompetencia"
+    ],
+    [
+     "https://w3id.org/olb/comunidades#ComLinhagem"
+    ],
+    [
+     "https://w3id.org/olb/comunidades#ComRemissao"
+    ],
+    [
+     "https://w3id.org/olb/comunidades#ComRemissao_a"
+    ]
+   ],
+   "origem": "nova, a partir do caso sintético"
+  },
+  {
+   "id": "CQ-19",
+   "pergunta": "Que constituições compõem a linhagem constitucional registrada?",
+   "dominio": "linhagem constitucional",
+   "consulta": "SELECT ?c WHERE { ?c a olb:Constituicao } ORDER BY ?c",
+   "esperado": [
+    [
+     "https://w3id.org/olb/cf#CF1824"
+    ],
+    [
+     "https://w3id.org/olb/cf#CF1891"
+    ],
+    [
+     "https://w3id.org/olb/cf#CF1934"
+    ],
+    [
+     "https://w3id.org/olb/cf#CF1937"
+    ],
+    [
+     "https://w3id.org/olb/cf#CF1946"
+    ],
+    [
+     "https://w3id.org/olb/cf#CF1967"
+    ],
+    [
+     "https://w3id.org/olb/cf#CF1988"
+    ]
+   ],
+   "origem": "nova, a partir do caso sintético"
+  },
+  {
+   "id": "CQ-20",
+   "pergunta": "Há artigo sem caput registrado?",
+   "dominio": "estrutura do dispositivo",
+   "consulta": "SELECT ?a WHERE { ?a a olb:Artigo . FILTER NOT EXISTS { ?c a olb:Caput ; olb:temPaiImediato ?a } } ORDER BY ?a",
+   "esperado": [
+    [
+     "https://w3id.org/olb/caso#LeiC_art9"
+    ]
+   ],
+   "origem": "nova, a partir do caso sintético"
+  }
+ ],
+ "perguntas_hierarquia": [
+  {
+   "id": "CQ-H01",
+   "pergunta": "A deliberação de um ato é distinta da epígrafe e da publicação? (CNSP 496)",
+   "passo": 1
+  },
+  {
+   "id": "CQ-H02",
+   "pergunta": "Quais são as quatro datas da SUSEP 81 e da SUSEP 67?",
+   "passo": 2
+  },
+  {
+   "id": "CQ-H03",
+   "pergunta": "A deliberação vem antes ou no mesmo dia da epígrafe e da publicação nos quatro atos?",
+   "passo": 3
+  },
+  {
+   "id": "CQ-H04",
+   "pergunta": "Qual a data de aplicação obrigatória da CNSP 496 e sua condição?",
+   "passo": 4
+  },
+  {
+   "id": "CQ-H05",
+   "pergunta": "A SUSEP 81 tem marco de aplicação separado?",
+   "passo": 5
+  },
+  {
+   "id": "CQ-H06",
+   "pergunta": "A aplicação obrigatória da CNSP 496 vem depois da vigência?",
+   "passo": 6
+  },
+  {
+   "id": "CQ-H07",
+   "pergunta": "Que revogações existem entre as quatro resoluções?",
+   "passo": 7
+  },
+  {
+   "id": "CQ-H08",
+   "pergunta": "O fim de vigência do revogado coincide com o início do revogador?",
+   "passo": 8
+  },
+  {
+   "id": "CQ-H09",
+   "pergunta": "Que órgão emite e que órgão publica cada ato?",
+   "passo": 9
+  }
+ ]
+}

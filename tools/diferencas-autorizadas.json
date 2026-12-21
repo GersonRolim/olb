@@ -1,45 +1,45 @@
 {
- "aceite": "100% das triplas não afetadas preservadas e 100% das diferenças justificadas e rastreáveis. Comparação da 2.3.0 contra a v2.2.0 (decisão de Gerson Rolim sobre o número 2.3.0, 19 dez. 2026).",
+ "aceite": "100% das triplas não afetadas preservadas e 100% das diferenças justificadas e rastreáveis. Comparação da 2.3.1 (candidata) contra a v2.3.0. Versão corretiva: sem alteração de classes, propriedades, regras ou ABox.",
  "entradas": [
   {
    "arquivo": "olb.ttl",
    "natureza": "valor alterado",
    "sujeito": "https://w3id.org/olb",
    "predicado": "http://www.w3.org/2002/07/owl#versionInfo",
-   "justificativa": "Versão da OLB: 2.2.0 para 2.3.0 (numeração decidida pelos autores, 19 dez. 2026: o pacote acrescenta o roteador de modelos de referência). Nenhuma classe, propriedade ou regra alterada.",
+   "justificativa": "Versão da OLB: 2.3.0 para 2.3.1 (versão corretiva: testes, documentação, licenças, reprodutibilidade e governança). Nenhuma classe, propriedade ou regra alterada.",
    "impacto": "Nenhum.",
-   "valor_anterior": "\"2.2.0\"",
-   "valor_posterior": "\"2.3.0\""
+   "valor_anterior": "\"2.3.0\"",
+   "valor_posterior": "\"2.3.1\""
   },
   {
    "arquivo": "olb.ttl",
    "natureza": "valor alterado",
    "sujeito": "https://w3id.org/olb",
    "predicado": "http://purl.org/dc/terms/modified",
-   "justificativa": "Data de modificação: 2026-12-17 para 2026-12-19, pela mudança de versão.",
+   "justificativa": "Data de modificação: 2026-12-19 para 2026-12-21, pela mudança de versão (2.3.1).",
    "impacto": "Nenhum.",
-   "valor_anterior": "\"2026-12-17\"^^<http://www.w3.org/2001/XMLSchema#date>",
-   "valor_posterior": "\"2026-12-19\"^^<http://www.w3.org/2001/XMLSchema#date>"
+   "valor_anterior": "\"2026-12-19\"^^<http://www.w3.org/2001/XMLSchema#date>",
+   "valor_posterior": "\"2026-12-21\"^^<http://www.w3.org/2001/XMLSchema#date>"
   },
   {
    "arquivo": "shapes.ttl",
    "natureza": "valor alterado",
    "sujeito": "https://w3id.org/olb/shapes",
    "predicado": "http://www.w3.org/2002/07/owl#versionInfo",
-   "justificativa": "Versão da OLB: 2.2.0 para 2.3.0. Nenhuma regra SHACL alterada.",
+   "justificativa": "Versão da OLB: 2.3.0 para 2.3.1. Nenhuma regra SHACL alterada.",
    "impacto": "Nenhum.",
-   "valor_anterior": "\"2.2.0\"",
-   "valor_posterior": "\"2.3.0\""
+   "valor_anterior": "\"2.3.0\"",
+   "valor_posterior": "\"2.3.1\""
   },
   {
    "arquivo": "olb-externos.ttl",
    "natureza": "valor alterado",
    "sujeito": "https://w3id.org/olb/externos",
    "predicado": "http://www.w3.org/2002/07/owl#versionInfo",
-   "justificativa": "Versão da OLB: 2.2.0 para 2.3.0. Nenhuma declaração alterada.",
+   "justificativa": "Versão da OLB: 2.3.0 para 2.3.1. Nenhuma entidade externa alterada.",
    "impacto": "Nenhum.",
-   "valor_anterior": "\"2.2.0\"",
-   "valor_posterior": "\"2.3.0\""
+   "valor_anterior": "\"2.3.0\"",
+   "valor_posterior": "\"2.3.1\""
   },
   {
    "arquivo": "olb-dl.ttl",
@@ -48,28 +48,28 @@
    "predicado": "http://www.w3.org/2002/07/owl#versionInfo",
    "justificativa": "Projeção OWL 2 DL regerada por tools/gerar_projecao_dl.py a partir de olb.ttl 2.3.0: versão, data e resumo SHA-256 da ontologia canônica acompanham a mudança de versão. Nenhum axioma alterado.",
    "impacto": "Nenhum.",
-   "valor_anterior": "\"2.2.0\"",
-   "valor_posterior": "\"2.3.0\""
+   "valor_anterior": "\"2.3.0\"",
+   "valor_posterior": "\"2.3.1\""
   },
   {
    "arquivo": "olb-dl.ttl",
    "natureza": "valor alterado",
    "sujeito": "https://w3id.org/olb/dl",
    "predicado": "http://www.w3.org/2000/01/rdf-schema#comment",
-   "justificativa": "Projeção OWL 2 DL regerada por tools/gerar_projecao_dl.py a partir de olb.ttl 2.3.0: versão, data e resumo SHA-256 da ontologia canônica acompanham a mudança de versão. Nenhum axioma alterado.",
+   "justificativa": "Projeção OWL 2 DL regerada por tools/gerar_projecao_dl.py a partir de olb.ttl 2.3.1: versão e resumo SHA-256 da ontologia canônica acompanham a mudança de versão. Nenhum axioma alterado.",
    "impacto": "Nenhum.",
-   "valor_anterior": "\"Projeção gerada automaticamente da ontologia canônica (https://w3id.org/olb, versão 2.2.0, SHA-256 6b7d032f17418e3d9a1e9a5202da8c7329bf1780987ac2ae3db84a8ad89669a3). Remove 15 axiomas de imagem de propriedades de dados cujo tipo de dado (xsd:date) não consta do mapa de tipos de dados da OWL 2. Todo o resto é idêntico à canônica. A conformidade OWL 2 DL vale para esta projeção e seu fechamento de importações, e não para todos os módulos da OLB (as ABoxes usam xsd:date). Detalhes e consequências inferenciais: docs/olb-dl-transformacoes.md.\"@pt",
-   "valor_posterior": "\"Projeção gerada automaticamente da ontologia canônica (https://w3id.org/olb, versão 2.3.0, SHA-256 8420c8849acc1850795579f7593484535189f747a0fa6b7996448d7f7f16fed7). Remove 15 axiomas de imagem de propriedades de dados cujo tipo de dado (xsd:date) não consta do mapa de tipos de dados da OWL 2. Todo o resto é idêntico à canônica. A conformidade OWL 2 DL vale para esta projeção e seu fechamento de importações, e não para todos os módulos da OLB (as ABoxes usam xsd:date). Detalhes e consequências inferenciais: docs/olb-dl-transformacoes.md.\"@pt"
+   "valor_anterior": "\"Projeção gerada automaticamente da ontologia canônica (https://w3id.org/olb, versão 2.3.0, SHA-256 8420c8849acc1850795579f7593484535189f747a0fa6b7996448d7f7f16fed7). Remove 15 axiomas de imagem de propriedades de dados cujo tipo de dado (xsd:date) não consta do mapa de tipos de dados da OWL 2. Todo o resto é idêntico à canônica. A conformidade OWL 2 DL vale para esta projeção e seu fechamento de importações, e não para todos os módulos da OLB (as ABoxes usam xsd:date). Detalhes e consequências inferenciais: docs/olb-dl-transformacoes.md.\"@pt",
+   "valor_posterior": "\"Projeção gerada automaticamente da ontologia canônica (https://w3id.org/olb, versão 2.3.1, SHA-256 8c0a57e7b41da2041dd0b47fb63b2f964671557695f0fb32c42f4ac7e1e61c68). Remove 15 axiomas de imagem de propriedades de dados cujo tipo de dado (xsd:date) não consta do mapa de tipos de dados da OWL 2. Todo o resto é idêntico à canônica. A conformidade OWL 2 DL vale para esta projeção e seu fechamento de importações, e não para todos os módulos da OLB (as ABoxes usam xsd:date). Detalhes e consequências inferenciais: docs/olb-dl-transformacoes.md.\"@pt"
   },
   {
    "arquivo": "olb-dl.ttl",
    "natureza": "valor alterado",
    "sujeito": "https://w3id.org/olb/dl",
    "predicado": "http://purl.org/dc/terms/modified",
-   "justificativa": "Projeção OWL 2 DL regerada por tools/gerar_projecao_dl.py a partir de olb.ttl 2.3.0: versão, data e resumo SHA-256 da ontologia canônica acompanham a mudança de versão. Nenhum axioma alterado.",
+   "justificativa": "Data de modificação: 2026-12-19 para 2026-12-21, pela mudança de versão (2.3.1).",
    "impacto": "Nenhum.",
-   "valor_anterior": "\"2026-12-17\"^^<http://www.w3.org/2001/XMLSchema#date>",
-   "valor_posterior": "\"2026-12-19\"^^<http://www.w3.org/2001/XMLSchema#date>"
+   "valor_anterior": "\"2026-12-19\"^^<http://www.w3.org/2001/XMLSchema#date>",
+   "valor_posterior": "\"2026-12-21\"^^<http://www.w3.org/2001/XMLSchema#date>"
   }
  ]
 }

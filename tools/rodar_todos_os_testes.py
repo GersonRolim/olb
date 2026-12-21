@@ -6,10 +6,13 @@ import os, subprocess, sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ant = sys.argv[1] if len(sys.argv) > 1 else None
 etapas = [('manifesto SHA-256 atualizado', ['python3', 'tools/gerar_somas.py', '--conferir']),
+          ('manifesto integral da árvore atualizado', ['python3', 'tools/gerar_manifesto_integral.py', '--conferir']),
           ('motor: testes', ['python3', 'motor/testar.py']), ('motor: demonstração e porta do roteador em JavaScript', ['python3', 'motor/testar_demo.py']),
-          ('roteador de modelos: testes (classe do dado, cinco passos, adaptadores, máscara, caches, registro)', ['python3', 'motor/testar_roteador.py']), ('LexJson', ['python3', 'lexjson/testar.py']), ('conformidade da ABox às 93 regras e testes negativos', ['python3', 'motor/validar.py']),
+          ('roteador de modelos: testes (classe do dado, cinco passos, adaptadores, máscara, caches, registro)', ['python3', 'motor/testar_roteador.py']), ('LexJson', ['python3', 'lexjson/testar.py']), ('conformidade da ABox sintética às 93 regras (motor/validar.py)', ['python3', 'motor/validar.py']),
           ('hierarquia infralegal (13 conferências, catálogo de regras)', ['python3', 'tools/testar_hierarquia_infralegal.py']),
           ('pacote: sintaxe, catálogo, externos, art. 50, temporalidade', ['python3', 'tools/testar_pacote.py']),
+          ('testes negativos: 93 regras, blocos isolados, regra, nó em foco e severidade', ['python3', 'tools/testar_negativos.py']),
+          ('perguntas de competência (catálogo executável e conferências de hierarquia)', ['python3', 'tools/testar_perguntas_competencia.py']),
           ('aciclicidade da precedência', ['python3', 'tools/testar_aciclicidade.py']),
           ('perfil OWL 2 DL (ROBOT) e geração determinística', ['python3', 'tools/validar_perfil_dl.py']),
           ('raciocinador (HermiT): tipos de dados, classes insatisfatíveis', ['python3', 'tools/testar_raciocinio.py'])]

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 # Caches do roteador. O cache exato é o padrão. O cache por similaridade é experimental e só vale para dado público.
 # Nenhum cache guarda dado pessoal. Sem expressão regular.
 import hashlib, math

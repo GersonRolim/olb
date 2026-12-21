@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 # Executor: roteia, aplica o teto local, chama o modelo escolhido por adaptador e, em falha comum, passa à reserva (sempre dentro dos passos 1 e 2).
 # Cota esgotada (429) ou teto local atingido: PARA. Não repete em laço, não troca de provedor, não usa perfil pago.
 # Opcionais: cache (exato ou por similaridade), mascaramento antes do envio e registro encadeado por hash. Sem expressão regular.

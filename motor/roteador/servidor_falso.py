@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 # Servidor de teste compatível com a API de chat da OpenAI (usada por Ollama, vLLM, LiteLLM e Gemini). Só biblioteca padrão.
 # Serve para provar o roteador sem rede e sem modelo. Cada instância guarda os pedidos que recebeu.
 import json, threading, hashlib

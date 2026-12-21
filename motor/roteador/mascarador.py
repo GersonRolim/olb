@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 # Mascaramento de dados pessoais: troca CPF e e-mail por marcadores e restaura depois. Sem expressão regular.
 # A chave de API nunca entra no mapa de restauração: é removida e não volta.
 from .classificador import trechos_cpf, trechos_email, trechos_chave

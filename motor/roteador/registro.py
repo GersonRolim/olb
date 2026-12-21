@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 # Registro encadeado por hash: cada evento guarda o hash do anterior. Alterar ou apagar um evento quebra a cadeia.
 # O registro guarda o hash e o tamanho do texto. Para dado público, o executor acrescenta um trecho de até 80 caracteres. Sem expressão regular.
 # Se o arquivo já existe, a cadeia continua a partir do último evento gravado, depois de verificada. Cadeia quebrada no arquivo: erro, nada é anexado.
