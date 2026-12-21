@@ -93,7 +93,7 @@ sem_teste = sorted(declaradas - cobertas)
 for r in res: print('%-5s %-5s esperadas=%s%s%s' % ('ok' if r['ok'] else 'FALHA', r['bloco'], ','.join(r['esperadas']), (' sem ' + ','.join(r['proibidas'])) if r['proibidas'] else '', '' if r['ok'] else ' · ' + '; '.join(r['falhas'])))
 print('\n%d blocos, %d com falha. Regras declaradas: %d. Cobertas: %d. Sem teste negativo: %s' % (len(res), sum(1 for r in res if not r['ok']), len(declaradas), len(cobertas & declaradas), sem_teste or 'nenhuma'))
 if GERAR:
-    json.dump({'nota': 'Valores esperados escritos por pessoa e conferidos por leitura: regra, IRI completo do nó em foco e severidade. O executor NÃO os deriva de shapes.ttl.', 'casos': ESPERADOS_NOVOS}, open(os.path.join(D, 'testes-negativos-esperados.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1); sys.exit(0)
+    json.dump({'nota': 'Valores esperados gerados do comportamento observado (preencher a origem e a revisão antes de usar). O executor NÃO os deriva de shapes.ttl na verificação.', 'casos': ESPERADOS_NOVOS}, open(os.path.join(D, 'testes-negativos-esperados.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1); sys.exit(0)
 saida = [a for a in sys.argv[1:] if not a.startswith('--')]
 if saida: json.dump(res, open(saida[0], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 sys.exit(1 if (sem_teste or any(not r['ok'] for r in res)) else 0)

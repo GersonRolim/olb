@@ -1,5 +1,5 @@
 {
- "nota": "Valores esperados escritos por pessoa e conferidos por leitura: regra, IRI completo do nó em foco e severidade. O executor NÃO os deriva de shapes.ttl.",
+ "nota": "Valores esperados (regra, IRI completo do nó em foco e severidade) por bloco. Origem: gerados UMA vez por tools/testar_negativos.py --gerar-esperados a partir do comportamento observado em 21 dez 2026, e depois conferidos por leitura contra o catálogo da demonstração (11 avisos) e contra os comentários dos blocos. Não são um gabarito escrito antes do teste nem revisado por segunda pessoa. O executor não os deriva de shapes.ttl durante a verificação: qualquer mudança de regra, nó ou severidade faz o teste falhar até que o arquivo seja alterado de forma deliberada e registrada.",
  "casos": {
   "T01": [
    {
