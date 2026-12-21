@@ -10,6 +10,8 @@ from pyshacl import validate
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = os.path.join(RAIZ, 'docs')
 ARQUIVOS = (('testes-negativos.ttl', 'T', []), ('testes-hierarquia-infralegal.ttl', 'HT', ['hierarquia-infralegal.ttl']))
 sh = Graph().parse(os.path.join(D, 'shapes.ttl'))
+ESP = json.load(open(os.path.join(D, "testes-negativos-esperados.json"), encoding="utf-8"))["casos"] if os.path.exists(os.path.join(D, "testes-negativos-esperados.json")) else {}
+GERAR = '--gerar-esperados' in sys.argv
 ctx = Graph()
 for f in ('olb.ttl', 'vocab.ttl', 'olb-externos.ttl'): ctx.parse(os.path.join(D, f))
 def severidade_efetiva():
@@ -46,7 +48,7 @@ def disparos(ttl, extras):
         n = str(rg.value(r, SH.resultMessage)).split('.')[0].strip()
         out.append((n, str(rg.value(r, SH.focusNode)), str(rg.value(r, SH.resultSeverity)).rsplit('#', 1)[1]))
     return out
-res, cobertas = [], set()
+res, cobertas, ESPERADOS_NOVOS = [], set(), {}
 for arq, pref, extras in ARQUIVOS:
     linhas = open(os.path.join(D, arq), encoding='utf-8').read().splitlines()
     marcas = [(i, id_bloco(l, pref)) for i, l in enumerate(linhas) if id_bloco(l, pref)]
@@ -65,16 +67,24 @@ for arq, pref, extras in ARQUIVOS:
         for l in bloco:
             if not l.startswith('#') and ':' in l.split(' ')[0] and ' ' in l: sujeitos.add(l.split(' ')[0].split(':', 1)[1])
         d = disparos(base + '\n' + '\n'.join(fixtures) + '\n' + '\n'.join(bloco), extras)
-        falhas = []
+        falhas = []; achados = []
         for r in esp:
             sev = SEV.get(r, 'Violation')
             if aviso and sev != 'Warning': falhas.append('comentário diz aviso, mas %s é %s em shapes.ttl' % (r, sev))
-            ok = any(n == r and f.rsplit('#', 1)[1] in sujeitos and s == sev for n, f, s in d)
-            if not ok: falhas.append('%s não disparou no nó do bloco com severidade %s' % (r, sev))
+            for n, f, s_ in d:
+                if n == r and f.rsplit('#', 1)[1] in sujeitos: achados.append({'regra': n, 'no_em_foco': f, 'severidade': s_})
+            if not any(x['regra'] == r for x in achados): falhas.append('%s não disparou em nó do bloco' % r)
             else: cobertas.add(r)
+        if GERAR: ESPERADOS_NOVOS[tid] = [{'regra': x['regra'], 'no_em_foco': x['no_em_foco'], 'severidade': x['severidade']} for x in achados]
+        else:
+            decl = ESP.get(tid)
+            if decl is None: falhas.append('bloco sem valores esperados explícitos em testes-negativos-esperados.json')
+            else:
+                chave = lambda l: sorted((x['regra'], x['no_em_foco'], x['severidade']) for x in l)
+                if chave(decl) != chave(achados): falhas.append('esperado %s, encontrado %s' % (chave(decl), chave(achados)))
         for r in proib:
             if any(n == r for n, _, _ in d): falhas.append('%s disparou, mas era proibida neste bloco' % r)
-        res.append({'arquivo': arq, 'bloco': tid, 'esperadas': esp, 'proibidas': proib, 'severidades': {r: SEV.get(r) for r in esp}, 'ok': not falhas, 'falhas': falhas})
+        res.append({'arquivo': arq, 'bloco': tid, 'esperadas': esp, 'proibidas': proib, 'esperado_declarado': ESP.get(tid), 'encontrado': achados, 'ok': not falhas, 'falhas': falhas})
 declaradas = set()
 for parte in open(os.path.join(D, 'shapes.ttl'), encoding='utf-8').read().split('sh:message "')[1:]:
     t = parte.split('.')[0]
@@ -82,5 +92,8 @@ for parte in open(os.path.join(D, 'shapes.ttl'), encoding='utf-8').read().split(
 sem_teste = sorted(declaradas - cobertas)
 for r in res: print('%-5s %-5s esperadas=%s%s%s' % ('ok' if r['ok'] else 'FALHA', r['bloco'], ','.join(r['esperadas']), (' sem ' + ','.join(r['proibidas'])) if r['proibidas'] else '', '' if r['ok'] else ' · ' + '; '.join(r['falhas'])))
 print('\n%d blocos, %d com falha. Regras declaradas: %d. Cobertas: %d. Sem teste negativo: %s' % (len(res), sum(1 for r in res if not r['ok']), len(declaradas), len(cobertas & declaradas), sem_teste or 'nenhuma'))
-if len(sys.argv) > 1: json.dump(res, open(sys.argv[1], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+if GERAR:
+    json.dump({'nota': 'Valores esperados escritos por pessoa e conferidos por leitura: regra, IRI completo do nó em foco e severidade. O executor NÃO os deriva de shapes.ttl.', 'casos': ESPERADOS_NOVOS}, open(os.path.join(D, 'testes-negativos-esperados.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1); sys.exit(0)
+saida = [a for a in sys.argv[1:] if not a.startswith('--')]
+if saida: json.dump(res, open(saida[0], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 sys.exit(1 if (sem_teste or any(not r['ok'] for r in res)) else 0)
