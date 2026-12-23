@@ -2,9 +2,9 @@
 
 O formato segue a ordem cronológica inversa. Cada versão tem DOI próprio no Zenodo (DOI de conceito: 10.5281/zenodo.24085121).
 
-## 2.3.1 (21 de dezembro de 2026, candidata local, ainda não publicada)
+## 2.3.1 (23 de dezembro de 2026)
 
-Corretiva, decorrente da auditoria retrospectiva das versões 2.2.0 e 2.3.0. Numeração 2.3.1 sugerida e dependente de decisão dos autores. Sem alteração de classes, propriedades, regras SHACL, catálogo ou ABox.
+Corretiva, decorrente da auditoria retrospectiva das versões 2.2.0 e 2.3.0. Candidata montada em 21 de dezembro de 2026 e publicada em 23 de dezembro de 2026 por decisão dos autores. Sem alteração de classes, propriedades, regras SHACL, catálogo ou ABox.
 
 - Acrescentado: `tools/testar_negativos.py`, que executa os 101 blocos de teste negativo isolados e confere, em cada um, a regra anunciada, o nó em foco e a severidade efetiva em `shapes.ttl`. As 93 regras têm ao menos um bloco (inclui R88, nos testes HT1 a HT4). Fixtures de seção entram em todo bloco da seção, e nenhum bloco depende de outro. Passa a fazer parte da porta de qualidade.
 - Acrescentado: `docs/perguntas-de-competencia.json` e `tools/testar_perguntas_competencia.py`: catálogo com 20 perguntas executáveis em SPARQL, com resultado esperado, e as nove perguntas de competência das conferências de hierarquia infralegal. Valores esperados congelados da ABox sintética, como regressão e cobertura de domínio, não como oráculo independente.
@@ -15,7 +15,7 @@ Corretiva, decorrente da auditoria retrospectiva das versões 2.2.0 e 2.3.0. Num
 - Alterado: a etapa 10 do gate passa a ser descrita como conformidade da ABox às 93 regras, e os testes negativos são etapa própria.
 - Alterado: `tools/diferencas-autorizadas.json` (comparação 2.3.1 contra 2.3.0: só versão, data de modificação e resumo da projeção).
 - Alterado: só a versão (owl:versionInfo 2.3.1) em `olb.ttl`, `shapes.ttl` e `olb-externos.ttl`, a data de modificação de `olb.ttl` e a projeção `olb-dl.ttl`, regerada.
-- Limites: não repetido em macOS. Bateria real com modelo local e nuvem não reexecutada. Fontes normativas dos exemplos reais não conferidas por esta versão. DOI a atribuir pelo Zenodo. O controle de publicação com assinatura e lista de versões publicadas é externo ao repositório.
+- Limites: não repetido em macOS. Bateria real com modelo local e nuvem não reexecutada. Fontes normativas dos exemplos reais não conferidas por esta versão. DOI a atribuir pelo Zenodo. O controle de publicação com assinatura e lista de versões publicadas é externo ao repositório. Publicada por decisão dos autores com pendências registradas no último relatório de validação e auditoria: critérios de aceitação da conferência documental (achado I2), verificação dos identificadores persistentes e DOI, ativação do processo de publicação e relatórios retrospectivos. A publicação não encerra essas pendências.
 
 ## 2.3.0 (19 de dezembro de 2026)
 
