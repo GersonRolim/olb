@@ -10,6 +10,10 @@ Artefatos da Ontologia da Legislação Brasileira (OLB). Identificadores persist
 - Em detalhe: CC BY 4.0 para o que os autores escreveram (`olb.ttl`, `vocab.ttl`, `shapes.ttl`, `caso`, `grafo-projetado`, `comunidades`, `decisoes-judiciais`, `testes-negativos`, `ht`, `correspondencia-lexml-olb`, `lexjson-exemplo` e os exemplos sintéticos de `lexjson/exemplos/`), CC0 1.0 para os fatos sobre atos oficiais (`cf`, `mh`, `pr`, `hi`) e Apache 2.0 para o código. Ver `LICENSE.md` e `NOTICE`.
 - Contato: Gerson Rolim.
 
+## Versão 2.3.1 (candidata local, 21 de dezembro de 2026)
+
+Corretiva. Sem mudança no modelo. Acrescenta testes negativos isolados para as 93 regras (`tools/testar_negativos.py`), catálogo executável de perguntas de competência (`docs/perguntas-de-competencia.json`), cabeçalhos SPDX completos, `requirements.lock` e manifesto integral. Detalhes e limites no `CHANGELOG.md`. Instalação reproduzível: `pip install -r requirements.lock`.
+
 ## Versão 2.3.0 (19 de dezembro de 2026)
 
 Acrescenta o roteador de modelos de referência, que decide para qual modelo de inteligência artificial um pedido pode ir. A ontologia, o catálogo e as 93 regras SHACL não mudam.

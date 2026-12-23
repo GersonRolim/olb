@@ -8,5 +8,11 @@ for n in sorted(os.listdir(D)):
     c = os.path.join(D, n)
     if os.path.isfile(c) and n != '.nojekyll':
         linhas.append('%s  %s' % (hashlib.sha256(open(c, 'rb').read()).hexdigest(), 'docs/' + n))
-open(os.path.join(RAIZ, 'SHA256SUMS.txt'), 'w', encoding='utf-8').write('\n'.join(linhas) + '\n')
+import sys
+texto = '\n'.join(linhas) + '\n'
+if '--conferir' in sys.argv:
+    c = os.path.join(RAIZ, 'SHA256SUMS.txt')
+    ok = os.path.exists(c) and open(c, encoding='utf-8').read() == texto
+    print('SHA256SUMS.txt %s' % ('confere' if ok else 'DIVERGE')); sys.exit(0 if ok else 1)
+open(os.path.join(RAIZ, 'SHA256SUMS.txt'), 'w', encoding='utf-8').write(texto)
 print(len(linhas), 'arquivos')

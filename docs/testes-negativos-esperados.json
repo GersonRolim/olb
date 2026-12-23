@@ -1,0 +1,752 @@
+{
+ "nota": "Valores esperados (regra, IRI completo do nó em foco e severidade) por bloco. Origem: gerados UMA vez por tools/testar_negativos.py --gerar-esperados a partir do comportamento observado em 21 dez 2026, e depois conferidos por leitura contra o catálogo da demonstração (11 avisos) e contra os comentários dos blocos. Não são um gabarito escrito antes do teste nem revisado por segunda pessoa. O executor não os deriva de shapes.ttl durante a verificação: qualquer mudança de regra, nó ou severidade faz o teste falhar até que o arquivo seja alterado de forma deliberada e registrada.",
+ "casos": {
+  "T01": [
+   {
+    "regra": "R01",
+    "no_em_foco": "https://w3id.org/olb/teste#T01",
+    "severidade": "Violation"
+   }
+  ],
+  "T02": [
+   {
+    "regra": "R09",
+    "no_em_foco": "https://w3id.org/olb/teste#T02",
+    "severidade": "Violation"
+   }
+  ],
+  "T03": [
+   {
+    "regra": "R04",
+    "no_em_foco": "https://w3id.org/olb/teste#T03b",
+    "severidade": "Violation"
+   },
+   {
+    "regra": "R04",
+    "no_em_foco": "https://w3id.org/olb/teste#T03a",
+    "severidade": "Violation"
+   }
+  ],
+  "T04": [
+   {
+    "regra": "R22",
+    "no_em_foco": "https://w3id.org/olb/teste#vT04",
+    "severidade": "Violation"
+   }
+  ],
+  "T05": [
+   {
+    "regra": "R20",
+    "no_em_foco": "https://w3id.org/olb/teste#vT05",
+    "severidade": "Violation"
+   }
+  ],
+  "T06": [
+   {
+    "regra": "R31",
+    "no_em_foco": "https://w3id.org/olb/teste#T06",
+    "severidade": "Violation"
+   }
+  ],
+  "T07": [
+   {
+    "regra": "R33",
+    "no_em_foco": "https://w3id.org/olb/teste#T07",
+    "severidade": "Violation"
+   }
+  ],
+  "T08": [
+   {
+    "regra": "R36",
+    "no_em_foco": "https://w3id.org/olb/teste#T08",
+    "severidade": "Warning"
+   }
+  ],
+  "T09": [
+   {
+    "regra": "R41",
+    "no_em_foco": "https://w3id.org/olb/teste#T09",
+    "severidade": "Violation"
+   }
+  ],
+  "T10": [
+   {
+    "regra": "R43",
+    "no_em_foco": "https://w3id.org/olb/teste#T10",
+    "severidade": "Violation"
+   }
+  ],
+  "T11": [
+   {
+    "regra": "R12",
+    "no_em_foco": "https://w3id.org/olb/teste#T11",
+    "severidade": "Violation"
+   },
+   {
+    "regra": "R14",
+    "no_em_foco": "https://w3id.org/olb/teste#T11",
+    "severidade": "Violation"
+   }
+  ],
+  "T12": [
+   {
+    "regra": "R45",
+    "no_em_foco": "https://w3id.org/olb/teste#T12",
+    "severidade": "Violation"
+   }
+  ],
+  "T13": [
+   {
+    "regra": "R32",
+    "no_em_foco": "https://w3id.org/olb/teste#T13",
+    "severidade": "Violation"
+   }
+  ],
+  "T14": [
+   {
+    "regra": "R35",
+    "no_em_foco": "https://w3id.org/olb/teste#T14",
+    "severidade": "Violation"
+   }
+  ],
+  "T15": [
+   {
+    "regra": "R23",
+    "no_em_foco": "https://w3id.org/olb/teste#vT15",
+    "severidade": "Violation"
+   }
+  ],
+  "T16": [
+   {
+    "regra": "R49",
+    "no_em_foco": "https://w3id.org/olb/teste#T16",
+    "severidade": "Violation"
+   }
+  ],
+  "T17": [
+   {
+    "regra": "R51",
+    "no_em_foco": "https://w3id.org/olb/teste#vT17",
+    "severidade": "Violation"
+   }
+  ],
+  "T18": [
+   {
+    "regra": "R50",
+    "no_em_foco": "https://w3id.org/olb/teste#vT18",
+    "severidade": "Violation"
+   }
+  ],
+  "T19": [
+   {
+    "regra": "R31",
+    "no_em_foco": "https://w3id.org/olb/teste#T19",
+    "severidade": "Violation"
+   }
+  ],
+  "T20": [
+   {
+    "regra": "R53",
+    "no_em_foco": "https://w3id.org/olb/teste#T20",
+    "severidade": "Violation"
+   }
+  ],
+  "T21": [
+   {
+    "regra": "R54",
+    "no_em_foco": "https://w3id.org/olb/teste#T21",
+    "severidade": "Violation"
+   }
+  ],
+  "T22": [
+   {
+    "regra": "R55",
+    "no_em_foco": "https://w3id.org/olb/teste#T22",
+    "severidade": "Violation"
+   }
+  ],
+  "T23": [
+   {
+    "regra": "R56",
+    "no_em_foco": "https://w3id.org/olb/teste#T23",
+    "severidade": "Violation"
+   }
+  ],
+  "T24": [
+   {
+    "regra": "R58",
+    "no_em_foco": "https://w3id.org/olb/teste#T24",
+    "severidade": "Violation"
+   }
+  ],
+  "T25": [
+   {
+    "regra": "R59",
+    "no_em_foco": "https://w3id.org/olb/teste#T25",
+    "severidade": "Violation"
+   },
+   {
+    "regra": "R59",
+    "no_em_foco": "https://w3id.org/olb/teste#T25",
+    "severidade": "Violation"
+   }
+  ],
+  "T26": [
+   {
+    "regra": "R60",
+    "no_em_foco": "https://w3id.org/olb/teste#T26",
+    "severidade": "Violation"
+   }
+  ],
+  "T27": [
+   {
+    "regra": "R61",
+    "no_em_foco": "https://w3id.org/olb/teste#T27",
+    "severidade": "Violation"
+   }
+  ],
+  "T28": [
+   {
+    "regra": "R62",
+    "no_em_foco": "https://w3id.org/olb/teste#T28",
+    "severidade": "Violation"
+   }
+  ],
+  "T29": [
+   {
+    "regra": "R63",
+    "no_em_foco": "https://w3id.org/olb/teste#T29",
+    "severidade": "Warning"
+   }
+  ],
+  "T30": [
+   {
+    "regra": "R64",
+    "no_em_foco": "https://w3id.org/olb/teste#T30",
+    "severidade": "Violation"
+   },
+   {
+    "regra": "R64",
+    "no_em_foco": "https://w3id.org/olb/teste#T30",
+    "severidade": "Violation"
+   },
+   {
+    "regra": "R64",
+    "no_em_foco": "https://w3id.org/olb/teste#T30",
+    "severidade": "Violation"
+   }
+  ],
+  "T31": [
+   {
+    "regra": "R65",
+    "no_em_foco": "https://w3id.org/olb/teste#T31",
+    "severidade": "Violation"
+   }
+  ],
+  "T32": [
+   {
+    "regra": "R66",
+    "no_em_foco": "https://w3id.org/olb/teste#T32",
+    "severidade": "Violation"
+   }
+  ],
+  "T33": [
+   {
+    "regra": "R67",
+    "no_em_foco": "https://w3id.org/olb/teste#T33",
+    "severidade": "Violation"
+   }
+  ],
+  "T34": [
+   {
+    "regra": "R68",
+    "no_em_foco": "https://w3id.org/olb/teste#T34",
+    "severidade": "Warning"
+   }
+  ],
+  "T35": [
+   {
+    "regra": "R69",
+    "no_em_foco": "https://w3id.org/olb/teste#T35",
+    "severidade": "Violation"
+   },
+   {
+    "regra": "R69",
+    "no_em_foco": "https://w3id.org/olb/teste#T35",
+    "severidade": "Violation"
+   }
+  ],
+  "T36": [
+   {
+    "regra": "R70",
+    "no_em_foco": "https://w3id.org/olb/teste#T36",
+    "severidade": "Violation"
+   }
+  ],
+  "T37": [
+   {
+    "regra": "R71",
+    "no_em_foco": "https://w3id.org/olb/teste#T37",
+    "severidade": "Violation"
+   }
+  ],
+  "T38": [
+   {
+    "regra": "R72",
+    "no_em_foco": "https://w3id.org/olb/teste#T38",
+    "severidade": "Violation"
+   },
+   {
+    "regra": "R72",
+    "no_em_foco": "https://w3id.org/olb/teste#T38",
+    "severidade": "Violation"
+   }
+  ],
+  "T39": [
+   {
+    "regra": "R73",
+    "no_em_foco": "https://w3id.org/olb/teste#T39",
+    "severidade": "Violation"
+   }
+  ],
+  "T40": [
+   {
+    "regra": "R73",
+    "no_em_foco": "https://w3id.org/olb/teste#T40",
+    "severidade": "Violation"
+   }
+  ],
+  "T41": [
+   {
+    "regra": "R74",
+    "no_em_foco": "https://w3id.org/olb/teste#vT41b",
+    "severidade": "Warning"
+   }
+  ],
+  "T42": [
+   {
+    "regra": "R75",
+    "no_em_foco": "https://w3id.org/olb/teste#T42",
+    "severidade": "Warning"
+   }
+  ],
+  "T43": [
+   {
+    "regra": "R76",
+    "no_em_foco": "https://w3id.org/olb/teste#vT43",
+    "severidade": "Violation"
+   }
+  ],
+  "T44": [
+   {
+    "regra": "R77",
+    "no_em_foco": "https://w3id.org/olb/teste#T44",
+    "severidade": "Violation"
+   }
+  ],
+  "T45": [
+   {
+    "regra": "R78",
+    "no_em_foco": "https://w3id.org/olb/teste#T45",
+    "severidade": "Violation"
+   }
+  ],
+  "T46": [
+   {
+    "regra": "R79",
+    "no_em_foco": "https://w3id.org/olb/teste#T46",
+    "severidade": "Violation"
+   }
+  ],
+  "T47": [
+   {
+    "regra": "R80",
+    "no_em_foco": "https://w3id.org/olb/teste#T47",
+    "severidade": "Violation"
+   },
+   {
+    "regra": "R80",
+    "no_em_foco": "https://w3id.org/olb/teste#T47",
+    "severidade": "Violation"
+   }
+  ],
+  "T48": [
+   {
+    "regra": "R81",
+    "no_em_foco": "https://w3id.org/olb/teste#T48",
+    "severidade": "Violation"
+   }
+  ],
+  "T49": [
+   {
+    "regra": "R82",
+    "no_em_foco": "https://w3id.org/olb/teste#T49",
+    "severidade": "Warning"
+   }
+  ],
+  "T50": [
+   {
+    "regra": "R83",
+    "no_em_foco": "https://w3id.org/olb/teste#T50",
+    "severidade": "Violation"
+   }
+  ],
+  "T51": [
+   {
+    "regra": "R84",
+    "no_em_foco": "https://w3id.org/olb/teste#T51",
+    "severidade": "Violation"
+   }
+  ],
+  "T52": [
+   {
+    "regra": "R85",
+    "no_em_foco": "https://w3id.org/olb/teste#T52",
+    "severidade": "Violation"
+   }
+  ],
+  "T53": [
+   {
+    "regra": "R85",
+    "no_em_foco": "https://w3id.org/olb/teste#T53",
+    "severidade": "Violation"
+   }
+  ],
+  "T54": [
+   {
+    "regra": "R86",
+    "no_em_foco": "https://w3id.org/olb/teste#T54",
+    "severidade": "Violation"
+   }
+  ],
+  "T55": [
+   {
+    "regra": "R87",
+    "no_em_foco": "https://w3id.org/olb/teste#T55",
+    "severidade": "Warning"
+   }
+  ],
+  "T56": [
+   {
+    "regra": "R89",
+    "no_em_foco": "https://w3id.org/olb/teste#T56",
+    "severidade": "Violation"
+   }
+  ],
+  "T57": [
+   {
+    "regra": "R02",
+    "no_em_foco": "https://w3id.org/olb/teste#T57",
+    "severidade": "Violation"
+   }
+  ],
+  "T58": [
+   {
+    "regra": "R03",
+    "no_em_foco": "https://w3id.org/olb/teste#T58",
+    "severidade": "Violation"
+   }
+  ],
+  "T59": [
+   {
+    "regra": "R05",
+    "no_em_foco": "https://w3id.org/olb/teste#T59",
+    "severidade": "Violation"
+   }
+  ],
+  "T60": [
+   {
+    "regra": "R06",
+    "no_em_foco": "https://w3id.org/olb/teste#T60_art",
+    "severidade": "Violation"
+   }
+  ],
+  "T61": [
+   {
+    "regra": "R07",
+    "no_em_foco": "https://w3id.org/olb/teste#T61",
+    "severidade": "Violation"
+   }
+  ],
+  "T62": [
+   {
+    "regra": "R08",
+    "no_em_foco": "https://w3id.org/olb/teste#T62",
+    "severidade": "Violation"
+   }
+  ],
+  "T63": [
+   {
+    "regra": "R10",
+    "no_em_foco": "https://w3id.org/olb/teste#T63",
+    "severidade": "Violation"
+   }
+  ],
+  "T64": [
+   {
+    "regra": "R11",
+    "no_em_foco": "https://w3id.org/olb/teste#T64",
+    "severidade": "Violation"
+   }
+  ],
+  "T65": [
+   {
+    "regra": "R13",
+    "no_em_foco": "https://w3id.org/olb/teste#T65",
+    "severidade": "Violation"
+   }
+  ],
+  "T66": [
+   {
+    "regra": "R14",
+    "no_em_foco": "https://w3id.org/olb/teste#T66",
+    "severidade": "Violation"
+   }
+  ],
+  "T67": [
+   {
+    "regra": "R15",
+    "no_em_foco": "https://w3id.org/olb/teste#T67",
+    "severidade": "Violation"
+   }
+  ],
+  "T68": [
+   {
+    "regra": "R16",
+    "no_em_foco": "https://w3id.org/olb/teste#T68",
+    "severidade": "Violation"
+   }
+  ],
+  "T69": [
+   {
+    "regra": "R17",
+    "no_em_foco": "https://w3id.org/olb/teste#T69",
+    "severidade": "Violation"
+   }
+  ],
+  "T70": [
+   {
+    "regra": "R18",
+    "no_em_foco": "https://w3id.org/olb/teste#T70",
+    "severidade": "Violation"
+   }
+  ],
+  "T71": [
+   {
+    "regra": "R19",
+    "no_em_foco": "https://w3id.org/olb/teste#T71",
+    "severidade": "Violation"
+   }
+  ],
+  "T72": [
+   {
+    "regra": "R21",
+    "no_em_foco": "https://w3id.org/olb/teste#T72",
+    "severidade": "Violation"
+   }
+  ],
+  "T73": [
+   {
+    "regra": "R24",
+    "no_em_foco": "https://w3id.org/olb/teste#T73",
+    "severidade": "Violation"
+   }
+  ],
+  "T74": [
+   {
+    "regra": "R25",
+    "no_em_foco": "https://w3id.org/olb/teste#T74",
+    "severidade": "Violation"
+   }
+  ],
+  "T75": [
+   {
+    "regra": "R26",
+    "no_em_foco": "https://w3id.org/olb/teste#T75",
+    "severidade": "Violation"
+   }
+  ],
+  "T76": [
+   {
+    "regra": "R27",
+    "no_em_foco": "https://w3id.org/olb/teste#T76",
+    "severidade": "Violation"
+   }
+  ],
+  "T77": [
+   {
+    "regra": "R28",
+    "no_em_foco": "https://w3id.org/olb/teste#T77",
+    "severidade": "Violation"
+   }
+  ],
+  "T78": [
+   {
+    "regra": "R29",
+    "no_em_foco": "https://w3id.org/olb/teste#T78",
+    "severidade": "Violation"
+   }
+  ],
+  "T79": [
+   {
+    "regra": "R30",
+    "no_em_foco": "https://w3id.org/olb/teste#T79",
+    "severidade": "Violation"
+   }
+  ],
+  "T80": [
+   {
+    "regra": "R34",
+    "no_em_foco": "https://w3id.org/olb/teste#T80",
+    "severidade": "Violation"
+   }
+  ],
+  "T81": [
+   {
+    "regra": "R37",
+    "no_em_foco": "https://w3id.org/olb/teste#T81",
+    "severidade": "Warning"
+   }
+  ],
+  "T82": [
+   {
+    "regra": "R38",
+    "no_em_foco": "https://w3id.org/olb/teste#T82",
+    "severidade": "Violation"
+   }
+  ],
+  "T83": [
+   {
+    "regra": "R39",
+    "no_em_foco": "https://w3id.org/olb/teste#T83",
+    "severidade": "Violation"
+   }
+  ],
+  "T84": [
+   {
+    "regra": "R40",
+    "no_em_foco": "https://w3id.org/olb/teste#T84",
+    "severidade": "Violation"
+   }
+  ],
+  "T85": [
+   {
+    "regra": "R42",
+    "no_em_foco": "https://w3id.org/olb/teste#T85",
+    "severidade": "Violation"
+   }
+  ],
+  "T86": [
+   {
+    "regra": "R44",
+    "no_em_foco": "https://w3id.org/olb/teste#T86",
+    "severidade": "Violation"
+   }
+  ],
+  "T87": [
+   {
+    "regra": "R46",
+    "no_em_foco": "https://w3id.org/olb/teste#T87",
+    "severidade": "Violation"
+   }
+  ],
+  "T88": [
+   {
+    "regra": "R47",
+    "no_em_foco": "https://w3id.org/olb/teste#T88",
+    "severidade": "Violation"
+   }
+  ],
+  "T89": [
+   {
+    "regra": "R48",
+    "no_em_foco": "https://w3id.org/olb/teste#T89",
+    "severidade": "Violation"
+   }
+  ],
+  "T90": [
+   {
+    "regra": "R52",
+    "no_em_foco": "https://w3id.org/olb/teste#T90",
+    "severidade": "Violation"
+   }
+  ],
+  "T91": [
+   {
+    "regra": "R90",
+    "no_em_foco": "https://w3id.org/olb/teste#T91",
+    "severidade": "Violation"
+   }
+  ],
+  "T92": [
+   {
+    "regra": "R93",
+    "no_em_foco": "https://w3id.org/olb/teste#T92",
+    "severidade": "Warning"
+   }
+  ],
+  "T93": [
+   {
+    "regra": "R92",
+    "no_em_foco": "https://w3id.org/olb/teste#T93",
+    "severidade": "Violation"
+   }
+  ],
+  "T94": [
+   {
+    "regra": "R94",
+    "no_em_foco": "https://w3id.org/olb/teste#T94",
+    "severidade": "Warning"
+   }
+  ],
+  "T95": [
+   {
+    "regra": "R91",
+    "no_em_foco": "https://w3id.org/olb/teste#T95",
+    "severidade": "Violation"
+   }
+  ],
+  "T96": [
+   {
+    "regra": "R92",
+    "no_em_foco": "https://w3id.org/olb/teste#T96",
+    "severidade": "Violation"
+   }
+  ],
+  "T97": [
+   {
+    "regra": "R92",
+    "no_em_foco": "https://w3id.org/olb/teste#T97",
+    "severidade": "Violation"
+   }
+  ],
+  "T98": [
+   {
+    "regra": "R92",
+    "no_em_foco": "https://w3id.org/olb/teste#T98",
+    "severidade": "Violation"
+   }
+  ],
+  "T99": [
+   {
+    "regra": "R92",
+    "no_em_foco": "https://w3id.org/olb/teste#T99",
+    "severidade": "Violation"
+   }
+  ],
+  "HT1": [
+   {
+    "regra": "R88",
+    "no_em_foco": "https://w3id.org/olb/ht#HT1",
+    "severidade": "Warning"
+   }
+  ],
+  "HT4": [
+   {
+    "regra": "R36",
+    "no_em_foco": "https://w3id.org/olb/ht#HT4",
+    "severidade": "Warning"
+   }
+  ]
+ }
+}

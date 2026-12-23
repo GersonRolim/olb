@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 # Passo 1 do roteador: classe do dado (publico, restrito ou pessoal). Sem expressão regular: varredura por caracteres.
 ORDEM = {'publico': 0, 'restrito': 1, 'pessoal': 2}
 def _cpf_valido(d):

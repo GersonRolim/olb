@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 # Adaptadores de provedor: cada um sabe montar o pedido do seu provedor e ler a resposta. Só biblioteca padrão, sem regex.
 # Ollama (local) e Gemini (nuvem, faixa gratuita) falam a API de chat compatível com a da OpenAI.
 import json, urllib.request, urllib.error

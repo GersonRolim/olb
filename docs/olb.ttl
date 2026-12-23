@@ -19,10 +19,10 @@
 
 <https://w3id.org/olb> a owl:Ontology ;
     rdfs:label "Ontologia da Legislação Brasileira (OLB), TBox"@pt ;
-    owl:versionInfo "2.3.0" ;
+    owl:versionInfo "2.3.1" ;
     owl:imports <https://w3id.org/olb/vocab> ;
     dcterms:created "2026-10-02"^^xsd:date ;
-    dcterms:modified "2026-12-19"^^xsd:date ;
+    dcterms:modified "2026-12-21"^^xsd:date ;
     dcterms:creator "Gerson Rolim", "Sueli Rolim" ;
     rdfs:comment "Classes e propriedades das cinco distinções da obra: norma, documento e versão; dispositivo; relação; tempo; genealogia e hierarquia. Licença: CC BY 4.0. Os conjuntos de dados reais, que são fatos sobre atos oficiais, estão sob CC0 1.0. O motor e a gramática são código e estão sob a Apache 2.0."@pt ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> .

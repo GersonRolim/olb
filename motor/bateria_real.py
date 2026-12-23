@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Gerson Rolim e Sueli Rolim. Licença Apache 2.0 (SPDX: Apache-2.0).
 # Bateria real do roteador da OLB 2.3.0. Roda no Mac do Gerson, com Ollama local e, se houver chave no ambiente, a nuvem do Gemini.
 # Só texto SINTÉTICO ou PÚBLICO. A chave vem só da variável de ambiente GEMINI_API_KEY e nunca é gravada. Sem expressão regular.
 # Uso: python3 motor/bateria_real.py --saida bateria_saida [--nuvem] [--repeticoes 3]

@@ -15,7 +15,7 @@
 
 <https://w3id.org/olb/externos> a owl:Ontology ;
     rdfs:label "Ontologia da Legislação Brasileira (OLB), declarações das entidades externas"@pt ;
-    owl:versionInfo "2.3.0" ;
+    owl:versionInfo "2.3.1" ;
     dcterms:created "2026-12-17"^^xsd:date ;
     dcterms:creator "Gerson Rolim", "Sueli Rolim" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;

@@ -1,0 +1,9 @@
+# Versões exatas usadas na auditoria da OLB (Linux, Python 3.13). Instale com: pip install -r requirements.lock
+# Não há suporte a versões fora desta lista para a reprodução do RVAO. Ferramenta externa: ROBOT 1.9.11 (OLB_ROBOT), OpenJDK 21.
+rdflib==7.6.0
+pyshacl==0.40.2
+owlrl==7.6.2
+numpy==2.5.3
+lxml==6.1.3
+lark==1.3.1
+flask==3.1.3

@@ -25,10 +25,10 @@ def remover(arq): return lambda d: os.remove(os.path.join(d, 'docs', arq))
 casos = [
   ('comparação normal da candidata', lambda d: None, None, 0, 'RESULTADO: 14 diferenças, 0 sem justificativa, 0 entradas sem uso'),
   ('arquivo antigo removido (caso.ttl)', remover('caso.ttl'), None, 1, 'REMOÇÃO SEM JUSTIFICATIVA REGISTRADA'),
-  ('versão da TBox trocada por valor não autorizado', trocar('olb.ttl', 'owl:versionInfo "2.3.0"', 'owl:versionInfo "999.0.0"'), None, 1, 'SEM JUSTIFICATIVA REGISTRADA'),
+  ('versão da TBox trocada por valor não autorizado', trocar('olb.ttl', 'owl:versionInfo "2.3.1"', 'owl:versionInfo "999.0.0"'), None, 1, 'SEM JUSTIFICATIVA REGISTRADA'),
   ('comentário jurídico com valor posterior não autorizado', trocar('hierarquia-infralegal.ttl', 'observam a Resolução quando vinculados', 'podem observar a Resolução quando vinculados'), None, 1, 'SEM JUSTIFICATIVA REGISTRADA'),
   ('arquivo novo sem registro (Turtle acrescentado sem justificativa)', novo('extra.ttl', '@prefix ex: <https://exemplo.org/> .\nex:a ex:b ex:c .\n'), None, 1, 'SEM JUSTIFICATIVA REGISTRADA'),
-  ('valor autorizado com idioma acrescentado (somente o idioma muda)', trocar('olb.ttl', 'owl:versionInfo "2.3.0"', 'owl:versionInfo "2.3.0"@pt'), None, 1, 'SEM JUSTIFICATIVA REGISTRADA'),
+  ('valor autorizado com idioma acrescentado (somente o idioma muda)', trocar('olb.ttl', 'owl:versionInfo "2.3.1"', 'owl:versionInfo "2.3.1"@pt'), None, 1, 'SEM JUSTIFICATIVA REGISTRADA'),
   ('valor autorizado com tipo de dado alterado (somente o tipo muda)', trocar('vocab.ttl', 'dcterms:modified "2026-12-17"^^xsd:date', 'dcterms:modified "2026-12-17"'), None, 1, 'SEM JUSTIFICATIVA REGISTRADA'),
   ('revisão anterior inexistente', lambda d: None, 'revisao-que-nao-existe', 2, 'revisão anterior inexistente'),
 ]
