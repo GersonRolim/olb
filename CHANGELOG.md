@@ -15,11 +15,11 @@ Corretiva, decorrente da auditoria retrospectiva das versões 2.2.0 e 2.3.0. Can
 - Alterado: a etapa 10 do gate passa a ser descrita como conformidade da ABox às 93 regras, e os testes negativos são etapa própria.
 - Alterado: `tools/diferencas-autorizadas.json` (comparação 2.3.1 contra 2.3.0: só versão, data de modificação e resumo da projeção).
 - Alterado: só a versão (owl:versionInfo 2.3.1) em `olb.ttl`, `shapes.ttl` e `olb-externos.ttl`, a data de modificação de `olb.ttl` e a projeção `olb-dl.ttl`, regerada.
-- Limites: não repetido em macOS. Bateria real com modelo local e nuvem não reexecutada. Fontes normativas dos exemplos reais não conferidas por esta versão. DOI a atribuir pelo Zenodo. O controle de publicação com assinatura e lista de versões publicadas é externo ao repositório. Publicada por decisão dos autores com pendências registradas no último relatório de validação e auditoria: critérios de aceitação da conferência documental (achado I2), verificação dos identificadores persistentes e DOI, ativação do processo de publicação e relatórios retrospectivos. A publicação não encerra essas pendências.
+- Limites: não repetido em macOS. Bateria real com modelo local e nuvem não reexecutada. Fontes normativas dos exemplos reais não conferidas por esta versão. DOI da versão atribuído pelo Zenodo após a publicação: 10.5281/zenodo.25601827. O controle de publicação com assinatura e lista de versões publicadas é externo ao repositório. Publicada por decisão dos autores com pendências registradas no último relatório de validação e auditoria: critérios de aceitação da conferência documental (achado I2), verificação dos identificadores persistentes e DOI, ativação do processo de publicação e relatórios retrospectivos. A publicação não encerra essas pendências.
 
 ## 2.3.0 (19 de dezembro de 2026)
 
-Acrescenta o roteador de modelos de referência. Funcionalidade nova retrocompatível. DOI: a atribuir pelo Zenodo.
+Acrescenta o roteador de modelos de referência. Funcionalidade nova retrocompatível. DOI da versão: 10.5281/zenodo.25432766.
 
 - Acrescentado: `motor/roteador/` (classe do dado, cinco passos ordenados, adaptadores Ollama e Gemini, máscara, caches exato e por similaridade, registro encadeado por hash, política versionada, porta em JavaScript `roteador.js`).
 - Acrescentado: qualidades medidas na política, com data e amostra, e mínimo de 0,8 para a tarefa geral. Efeito: dado restrito ou pessoal em tarefa geral fica sem rota por qualidade, e a nuvem não é usada.
@@ -39,6 +39,8 @@ Acrescenta o roteador de modelos de referência. Funcionalidade nova retrocompat
 ## 2.2.0 (18 de dezembro de 2026)
 
 Corretiva, decorrente da auditoria independente da 2.1.1 (RVAO, pasta `rvao/`). Numeração 2.2.0 decidida pelos autores: funcionalidade nova retrocompatível (três módulos, catálogo, porta de qualidade) e mudança no fechamento de importações.
+
+DOI da versão: 10.5281/zenodo.25395137.
 
 - Corrigido (AUD-07): descrição do parágrafo único do art. 50 da Resolução CNSP 496/2026 na ABox de hierarquia infralegal e na aba "Ciclo de vida do ato" da demonstração. De faculdade para observância obrigatória condicionada.
 - Acrescentado: `docs/olb-externos.ttl` (declarações das entidades SKOS e Dublin Core Terms), importado por `docs/vocab.ttl` (versão 1.1.1 do catálogo).
