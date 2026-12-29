@@ -8,9 +8,9 @@ nav{flex-wrap:wrap}nav button{flex:1 1 100px}#onde,select,textarea{width:100%;di
 <p>Uma carta, dois cartões e uma pasta incompleta. Em cada parada, mude um detalhe e observe o que você ainda pode afirmar.</p>
 <nav aria-label="Experiências"></nav>
 <article><small>CAPÍTULOS 1, 5 E 11　 /　 A CARTA</small><h2>Quem afirmou que havia ouro?</h2>
-<p>Na narrativa de Caminha, um visitante faz um gesto em direção à terra e ao colar do capitão. Leia a paráfrase nas duas versões.</p>
+<p>Na narrativa de Caminha, um indígena faz um gesto em direção à terra e ao colar do capitão. Leia a paráfrase nas duas versões.</p>
 <blockquote id="carta"></blockquote><button id="troca">Retirar “como se”</button>
-<details><summary>O que mudou na autoria da afirmação?</summary><p>A segunda redação atribui ao visitante uma certeza que o relato não fornece. Para conferir, procure o episódio do colar e depois o do rosário na Carta.</p></details></article>
+<details><summary>O que mudou na autoria da afirmação?</summary><p>A segunda redação atribui ao indígena uma certeza que o relato não fornece. Para conferir, procure o episódio do colar e depois o do rosário na Carta.</p></details></article>
 <article hidden><small>CAPÍTULOS 5 E 6　 /　 LOJA ALFA</small><h2>Se Ana saiu, por que ainda são três?</h2><p>Vire cada cartão. Depois escolha a mesma unidade de contagem nas duas datas.</p>
 <div class="row" id="cards"><button>1º de maio<strong>3</strong><span>Virar cartão</span></button><button>15 de junho<strong>3</strong><span>Virar cartão</span></button></div>
 <div class="row" id="unid"><button>Clientes</button><button>Cadastros vigentes</button><button>Voltar aos cartões do início</button></div><aside id="loja" aria-live="polite">Duas datas, dois números iguais. Que informação falta na frente do cartão?</aside>
@@ -74,7 +74,7 @@ const certos=b=>bateria(b).filter((e,n)=>e===ESPERADO[n>>1]).length;
 const parts=['carta','loja','seguros','agente','autores','cego','conteste'];
 function abrir(){let i=Math.max(0,parts.indexOf(location.hash.slice(1)));$$('article').forEach((a,j)=>a.hidden=i!==j);$$('nav button').forEach((a,j)=>a.setAttribute('aria-pressed',i===j))}
 ;['01 Carta','02 Loja Alfa','03 Seguros','04 Agente','05 Autores','06 Teste cego','07 Conteste'].forEach((n,i)=>{let a=document.createElement('button');a.textContent=n;a.onclick=()=>location.hash=parts[i];document.querySelector('nav').append(a)});onhashchange=abrir;abrir();
-let corte=false;function carta(){$('carta').textContent=corte?'O visitante afirmou que havia ouro na terra.':'O visitante acenou como se quisesse dizer que havia ouro na terra.';$('troca').textContent=(corte?'Repor':'Retirar')+' “como se”'}
+let corte=false;function carta(){$('carta').textContent=corte?'O indígena afirmou que havia ouro na terra.':'O indígena acenou como se quisesse dizer que havia ouro na terra.';$('troca').textContent=(corte?'Repor':'Retirar')+' “como se”'}
 $('troca').onclick=()=>{corte=!corte;carta()};carta();
 let cards=$$('#cards button'),faces=['Clientes','Cadastros com vínculo vigente'];function mostrar(i,j){cards[i].querySelector('span').textContent=faces[j];cards[i].querySelector('strong').textContent=3-i+j}
 cards.forEach((a,i)=>a.onclick=()=>{mostrar(i,i);$('loja').textContent='Agora compare a mesma coluna nas duas datas.'})
