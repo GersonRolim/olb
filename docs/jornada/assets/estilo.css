@@ -3,4 +3,5 @@
 @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.hero svg{width:51%}.hero p{font-size:15px}}@media(max-width:650px){.hero{padding:28px 21px 0}.hero svg{position:relative;width:110%;margin:-9px -5% -9px}.hero p{max-width:100%}.list,.grid{grid-template-columns:1fr}.logo{font-size:21px}header{gap:10px;padding:15px 0}h2{font-size:30px}.tile{padding:16px}.tile h3{font-size:22px}.tile span{margin-bottom:8px}.sheet p{font-size:19px}.row{gap:10px}nav{width:100%}}
 iframe{min-height:70vh}
 .hero h1{font-size:clamp(54px,7.4vw,98px);line-height:1}.hero .sub{display:block;margin-top:.25em;font-size:.42em;letter-spacing:-.02em;line-height:1.3}
-@media(max-width:650px){.hero{padding-bottom:28px}}
+@media(max-width:650px){.hero{padding-bottom:28px}.hero svg{width:calc(100% + 42px);max-width:none;margin:-9px -21px 14px}}
+.hero .tema{display:block;font:400 21px/1.3 F,Georgia;margin:3px 0 22px}.hero h1+p{margin-top:20px}
