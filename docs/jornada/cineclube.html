@@ -48,6 +48,7 @@ function start(i){
  pick.selectedIndex=i
  let [en,y,d,t,q,c,p,k,a,m,u,s]=rows[i],n=String(i+1).padStart(2,'0')
  el('card').innerHTML='<small>'+n+'　/　'+c+'</small><h2>'+t+'</h2>'+d+' · '+y+'<p>'+a+'</p><blockquote>'+q+'</blockquote><a class="go" href="https://gersonrolim.github.io/olb/jornada/capitulo-'+n+'.html">Exercício '+n+'</a> <a class="go" href="https://letterboxd.com/search/films/'+encodeURIComponent(en+' '+y)+'/">Buscar filme ↗</a><p>Trilha do capítulo · <a href="https://open.spotify.com/track/'+u.split(':')[2]+'">'+m+' · '+s+'</a></p>'
+ if(i===23)el('card').insertAdjacentHTML('beforeend','<aside><strong>Capacidade não implica autorização.</strong><p>Gerson e Sueli Rolim · Capítulo 24</p><a class="go" href="https://letterboxd.com/gersonrolim/film/2001-a-space-odyssey/">Ler o review de 2001 ↗</a> <a href="https://letterboxd.com/gersonrolim/">Perfil de Gerson ↗</a></aside>')
  el('root').textContent=t
  el('nodes').replaceChildren()
  el('links').textContent='Escolha uma conexão para explorar.'
@@ -90,6 +91,8 @@ function syncDiary(i){
 pick.addEventListener('change',()=>syncDiary(pick.selectedIndex))
 new MutationObserver(()=>syncDiary(pick.selectedIndex)).observe(el('root'),{childList:true})
 syncDiary(0)
+function abrir2001(){if(location.hash==="#2001"){start(23);pick.scrollIntoView()}}
+abrir2001();window.addEventListener("hashchange",abrir2001)
 let film,asked,uri
 function session(i){
  v.pause();film=i;asked=false;el('pausa').hidden=true;el('hip').value=read('f'+i);el('titulo').textContent=titles[i]+(i===3?' · 48 s · sem áudio':i===0?' · 72 s':' · 48 s')
