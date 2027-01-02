@@ -5,3 +5,13 @@ iframe{min-height:70vh}
 .hero h1{font-size:clamp(54px,7.4vw,98px);line-height:1}.hero .sub{display:block;margin-top:.25em;font-size:.42em;letter-spacing:-.02em;line-height:1.3}
 @media(max-width:650px){.hero{padding-bottom:28px}.hero svg{width:calc(100% + 42px);max-width:none;margin:-9px -21px 14px}}
 .hero .livro{display:block;font:400 clamp(22.7px,3.1vw,41px)/1.12 F,Georgia;color:#ffca87;letter-spacing:-.01em;white-space:nowrap}.hero .tema{display:block;font:400 clamp(18px,2vw,25px)/1.3 F,Georgia;margin:8px 0 24px}.hero h1+p{margin-top:20px}
+
+/* A Bordo • abertura contínua da Home */
+@media(max-width:650px){
+ body[data-rota="inicio"] > aside[aria-label="Outros percursos"]{background:#0e343b!important}
+ body[data-rota="inicio"] > aside[aria-label="Outros percursos"] > div{padding:10px 0!important;gap:6px!important;font-size:15px}
+ body[data-rota="inicio"] > aside[aria-label="Outros percursos"] > div > div:last-child{gap:2px 16px!important}
+ body[data-rota="inicio"] > aside[aria-label="Outros percursos"] a{display:flex;align-items:center;min-height:40px}
+ body[data-rota="inicio"] #app > div.hero:first-child{margin-inline:calc(-450% / 91);border-radius:0}
+ body[data-rota="inicio"] #app > div.hero:first-child .livro{white-space:normal}
+}
